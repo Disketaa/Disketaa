@@ -22,3 +22,10 @@ The checked-in DesignRegistry.json records each approved CSS selector/property p
 Case data stays independent of TSX. Use text fields for content and declarative React markup; only checked-in SVG artwork may be inlined as trusted markup. Keep native links and disclosure elements. Evaluate React Bits one component at a time; no effects are included by default.
 
 For a later, separately approved design pass, prefer semantic spacing and motion aliases, and align structural geometry to the 4 px grid. Keep optical typography exceptions explicit. The registry tracks approved declarations, not the semantic correctness of changed token values; review changes against the visual baseline.
+
+## React Bits integration workflow
+
+- Official registry: https://reactbits.dev/r/{name}.json; registry-only components.json. No Tailwind, shadcn theme, or sample UI is initialized.
+- Search with MCP and inspect the TS-CSS entry. Use `npx --yes shadcn@4.24.1 view @react-bits/Component-TS-CSS` to read full source, files and dependency declarations without installing. Consult the official component page for props and usage.
+- Treat imported CSS as a proposal, not an approved style: map it to existing tokens/components and request permission for every genuinely new style/token/dependency. Do not weaken the registry or linter.
+- For a future approved visual effect, preserve the current static rendition and prerender safety, support reduced motion, scope pointer/animation listeners, clean up animation loops and verify desktop/mobile actual rendering. Avoid offscreen work and unnecessary runtime dependencies.

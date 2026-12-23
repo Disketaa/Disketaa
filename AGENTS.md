@@ -9,3 +9,9 @@
 - Add regression tests for demonstrated high-risk failures and key invariants, not for coverage counts. Parameterize equivalent cases rather than cloning tests. Track actual wall time: target tests within 5 seconds and prefer full check within 30 seconds. When a budget is exceeded, explain and profile the bottleneck; do not remove necessary checks to meet a target.
 - Before branch push, the local pre-push hook requires a clean checkout of the outgoing commit and passing format/lint checks. Do not bypass the hook.
 - Preserve unrelated work. Do not change global Git settings. Commit only task-owned files.
+
+## React Bits registry workflow
+
+- Use the official shadcn MCP for read-only registry discovery. Prefer the TS-CSS variant (TypeScript with plain CSS), not Tailwind. For complete source use the read-only CLI view command if MCP returns only metadata.
+- Before installing or copying a component, review its source, dependencies, SSR/hydration, cleanup, reduced-motion and performance. Present the proposed integration and obtain the owner's approval before adding source, dependencies, styles or tokens. Do not execute generated add commands, shadcn init, or install a demo without approval.
+- Reuse the approved design registry and tokens, keep new permitted names PascalCase, and run the existing checks. See Docs/Design.md. The components.json registry entry is for discovery; this is not a shadcn UI/Tailwind project.
