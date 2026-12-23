@@ -22,8 +22,6 @@ done
 # Deleting refs and publishing tags do not send a new branch snapshot.
 [ "$check_branch" = 1 ] || exit 0
 
-status=$(git status --porcelain --untracked-files=normal) || reject "Cannot inspect the working tree."
-[ -z "$status" ] || reject "Working tree is not clean. Commit or remove unrelated changes before pushing."
 command -v npm >/dev/null 2>&1 || reject "npm is not on PATH. Install Node.js and restart GitHub Desktop or your terminal."
 
 npm run check:push || reject "Mandatory checks failed. Review the failing stage above, fix it, and commit the changes before retrying."

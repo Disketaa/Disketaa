@@ -8,7 +8,8 @@
     "**/generated/**",
     "**/ReactBits/**",
     "**/.reports/**",
-    "**/.venv-fonts/**"
+    "**/.venv-fonts/**",
+    "**/Source/Assets/Media/**"
   ],
   "reporters": ["console", "json"],
   "output": ".reports/jscpd"

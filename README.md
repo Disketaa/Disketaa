@@ -34,7 +34,7 @@ Keep meaningful regression tests for real high-risk failures and key invariants,
 
 ## Push checks
 
-The repository-local `.githooks/pre-push` hook rejects branch pushes when the outgoing commit is not the checked-out HEAD, the checkout is dirty, or `npm run check:push` fails. It reports the failing stage and a recovery command without modifying files. Install dependencies through `npm ci` (which also enables the hooks) and ensure Node.js/npm are on PATH for GitHub Desktop and terminals. Any nonzero check exit code rejects the push; do not use `--no-verify`.
+The repository-local `.githooks/pre-push` hook rejects branch pushes when the outgoing commit is not the checked-out HEAD or `npm run check:push` fails. Dirty working-tree changes are allowed. It reports the failing stage and a recovery command without modifying files. Install dependencies through `npm ci` (which also enables the hooks) and ensure Node.js/npm are on PATH for GitHub Desktop and terminals. Any nonzero check exit code rejects the push; do not use `--no-verify`.
 
 This guard checks branch snapshots from the current checkout; tag-only pushes and ref removals are outside that scope. It is local protection, not GitHub server-side enforcement: a clone without installed hooks or a push with `--no-verify` can bypass it. The `Quality / check:push` GitHub Actions workflow runs the same pipeline after `npm ci` on every branch push and on pull requests targeting `main`.
 
@@ -49,3 +49,7 @@ See [Performance](Docs/Performance.md) for profiles, measurement methods, thresh
 `npm run fonts` analyzes characters in the React/CSS/SVG sources. Put reviewed TTF/OTF originals in `Source/Assets/Fonts/Originals` and record the license plus explicit modification/redistribution permission in `Source/Assets/Fonts/LICENSES.md`. The command creates an isolated `.venv-fonts` environment when needed and writes WOFF2 files to `Source/Assets/Fonts/Prepared`; originals are never overwritten. It preserves Latin, Cyrillic, digits, common interface ranges and all OpenType layout features. Font processing is manual, not part of `check:push`.
 
 `npm run react:diagnose` runs static React Doctor checks with telemetry and supply-chain scanning disabled. It does not add a runtime overlay or diagnostic code to the production bundle. React Scan's visual rerender diagnostics remain optional development tooling, not a push requirement.
+
+## Media preparation
+
+See [Media pipeline](Docs/Media.md) for the reviewed `Originals → Prepared` workflow. `npm run media` processes explicitly configured or discovered media with local FFmpeg/FFprobe, Sharp, and SVGO; `npm run media:check` is read-only and checks cache freshness, output hashes, formats, streams, and weight limits. Content and processing parameters drive the cache in `.cache/media`. Repository media are never processed by a normal build, check, push hook, or CI run; regression tests use only temporary fixtures, and current inline portfolio illustrations are not replaced.

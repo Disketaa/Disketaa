@@ -214,6 +214,7 @@ async function main() {
         'Tools/CheckCommitMessage.test.mjs',
         'Tools/PascalCheck.test.mjs',
         'Tools/Fonts.test.mjs',
+        'Tools/Media.test.mjs',
         'Tools/Check.test.mjs',
         'Tools/Playground.test.mjs',
       ]),
