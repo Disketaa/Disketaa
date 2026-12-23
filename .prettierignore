@@ -1,4 +1,6 @@
 node_modules/
 dist/
+.venv-fonts/
+.reports/
 package-lock.json
 Source/Assets/*.svg
