@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["Source/Index.tsx", "Tools/CheckCommitMessage.mjs", "Tools/**/*.test.mjs"],
-  "project": ["Source/**/*.{ts,tsx}", "Tools/**/*.mjs"]
+  "project": ["Source/**/*.{ts,tsx}", "Tools/**/*.mjs"],
+  "ignoreBinaries": ["py"]
 }
