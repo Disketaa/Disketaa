@@ -32,9 +32,9 @@ Keep meaningful regression tests for real high-risk failures and key invariants,
 
 The repository-local `.githooks/pre-push` hook rejects branch pushes when the outgoing commit is not the checked-out HEAD, the checkout is dirty, or `npm run check:push` fails. It reports the failing stage and a recovery command without modifying files. Install dependencies through `npm ci` (which also enables the hooks) and ensure Node.js/npm are on PATH for GitHub Desktop and terminals. Any nonzero check exit code rejects the push; do not use `--no-verify`.
 
-This guard checks branch snapshots from the current checkout; tag-only pushes and ref removals are outside that scope. It is local protection, not GitHub server-side enforcement: a clone without installed hooks or a push with `--no-verify` can bypass it. The `Quality / check:push` GitHub Actions workflow runs the same pipeline after `npm ci` on `main` pushes and pull requests. A workflow alone does not block a push until its status check is required.
+This guard checks branch snapshots from the current checkout; tag-only pushes and ref removals are outside that scope. It is local protection, not GitHub server-side enforcement: a clone without installed hooks or a push with `--no-verify` can bypass it. The `Quality / check:push` GitHub Actions workflow runs the same pipeline after `npm ci` on every branch push and on pull requests targeting `main`.
 
-To require it in GitHub, open **Settings → Branches → Branch protection rules → Add rule** (or **Rulesets**), select `main`, enable **Require status checks to pass before merging**, choose `Quality / check:push`, and save. Repository admin permission is required. This was not configurable from the current unauthenticated environment.
+GitHub branch protection for `main` now requires one approving pull request review and the `Quality / check:push` status check, with up-to-date branches required. Force pushes and deletions are disabled; administrator enforcement is off. The same settings are available under **Settings → Branches → Branch protection rules** if they need to be inspected or changed.
 
 ## Font preparation
 
