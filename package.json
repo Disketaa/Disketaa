@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build && node Tools/Prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "npm run lint:ts && npm run lint:css && npm run lint:names && npm run lint:design",
+    "lint": "eslint . --max-warnings 0 && stylelint \"Source/**/*.css\" --max-warnings 0 && node Tools/CheckNames.mjs && node Tools/CheckDesign.mjs",
     "lint:ts": "eslint . --max-warnings 0",
     "lint:css": "stylelint \"Source/**/*.css\" --max-warnings 0",
     "lint:names": "node Tools/CheckNames.mjs",
@@ -16,8 +16,9 @@
     "test:design": "node --test Tools/CheckDesign.test.mjs Tools/CheckCommitMessage.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:design && npm run build",
-    "prepare": "node Tools/InstallHooks.mjs"
+    "check": "npm run check:fast && vite build && node Tools/Prerender.mjs",
+    "prepare": "node Tools/InstallHooks.mjs",
+    "check:fast": "prettier --check . && npm run lint && tsc --noEmit && node --test Tools/CheckDesign.test.mjs Tools/CheckCommitMessage.test.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

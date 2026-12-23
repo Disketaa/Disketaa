@@ -14,6 +14,18 @@ Vite HMR updates CSS and case data; the React plugin provides Fast Refresh for T
 
 See [Design](Docs/Design.md) and [AGENTS.md](AGENTS.md). Project media are illustrative placeholders for future case studies, not actual videos.
 
+## Validation and timing
+
+During edits, use the relevant granular command (for example `npm run lint:ts`, `npm run lint:css`, `npm run typecheck`, or `npm run test:design`). Use `npm run check:fast` for format, all lint checks, TypeScript and the regression suite. Before committing, run `npm run check`: the same checks plus Vite production build and prerender, with TypeScript checked once. Standalone `npm run build` still checks types.
+
+Keep meaningful regression tests for real high-risk failures and key invariants, parameterizing equivalent scenarios rather than copying cases to increase coverage. Measure command wall times; aim for tests within 5 seconds and full check within 30 seconds. If these targets are exceeded, explain and profile first rather than removing necessary tests or validation. Verify visual behavior separately in the browser.
+
 ## Commit subjects
 
 `npm ci` installs the repository-local `.githooks` path (`git config --local core.hooksPath .githooks`); GitHub Desktop uses the same repository hook when its Git runtime can find Node on PATH. The hook rejects blank, multiline, lowercase-starting, and Conventional Commit-prefixed subjects. Use `Add portfolio layout`. No global configuration changes.
+
+## Push checks
+
+The repository-local `.githooks/pre-push` hook rejects branch pushes when the outgoing commit is not the checked-out HEAD, the checkout is dirty, or format/lint checks fail. It reports the failing stage and a recovery command without modifying files. Install dependencies through `npm ci` (which also enables the hooks) and ensure Node.js/npm are on PATH for GitHub Desktop and terminals. Run the full check before committing; the push hook does not repeat the build or test suite.
+
+This guard checks branch snapshots from the current checkout; tag-only pushes and ref removals are outside that scope. It is local protection, not GitHub server-side enforcement: a clone without installed hooks or a push with `--no-verify` can bypass it.

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Git supplies the ref updates on stdin. The checks run in this checkout, not on GitHub.
+set -eu
+
+reject() {
+  printf 'Push rejected: %s\n' "$1" >&2
+  exit 1
+}
+
+head=$(git rev-parse HEAD) || reject "Cannot determine HEAD."
+check_branch=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/*)
+      [ "$local_ref" = "(delete)" ] && continue
+      [ "$local_sha" = "$head" ] || reject "Check out the commit being pushed, then push again."
+      check_branch=1
+      ;;
+  esac
+done
+# Deleting refs and publishing tags do not send a new branch snapshot.
+[ "$check_branch" = 1 ] || exit 0
+
+status=$(git status --porcelain --untracked-files=normal) || reject "Cannot inspect the working tree."
+[ -z "$status" ] || reject "Working tree is not clean. Commit or remove unrelated changes before pushing."
+command -v npm >/dev/null 2>&1 || reject "npm is not on PATH. Install Node.js and restart GitHub Desktop or your terminal."
+
+npm run format:check || reject "Formatting check failed. Run npm run format, review and commit the changes, then retry."
+npm run lint || reject "Lint failed. Fix the errors above, run npm run lint, and commit the fixes before retrying."

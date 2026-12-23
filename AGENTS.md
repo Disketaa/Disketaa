@@ -5,5 +5,7 @@
 - **Переиспользуй существующие либо спроси пользователя.** Before introducing a component, style, token, or variant, check existing ones. If no approved option fits, ask the user before adding it. Do not silently proliferate near-duplicates.
 - Read `Docs/Design.md` before editing the UI. Preserve the selected #02 composition and responsive reading order unless the user approves a design change.
 - Use PascalCase for owned file and folder names; standard tool entry points/configs are exceptions.
-- Run `npm run check` after changes; do not claim design correctness from lint/build alone. Check the real page at representative desktop and mobile widths.
+- During iteration, run the focused checks for the files changed; use `npm run check:fast` for the whole validation suite without a build. Run `npm run check` once before committing. Do not claim design correctness from lint/build alone; check the real page at representative desktop and mobile widths.
+- Add regression tests for demonstrated high-risk failures and key invariants, not for coverage counts. Parameterize equivalent cases rather than cloning tests. Track actual wall time: target tests within 5 seconds and prefer full check within 30 seconds. When a budget is exceeded, explain and profile the bottleneck; do not remove necessary checks to meet a target.
+- Before branch push, the local pre-push hook requires a clean checkout of the outgoing commit and passing format/lint checks. Do not bypass the hook.
 - Preserve unrelated work. Do not change global Git settings. Commit only task-owned files.
