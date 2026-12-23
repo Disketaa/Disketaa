@@ -73,8 +73,12 @@
   --primitive-number-1: 1;
   --primitive-duration-180ms: 0.18s;
   --primitive-font-family-arial-helvetica: arial, helvetica, sans-serif;
-  --primitive-font-family-arial: arial, sans-serif;
   --primitive-font-family-system-mono: ui-monospace, consolas, 'Courier New', monospace;
+  --primitive-font-family-silkscreen: 'Silkscreen', sans-serif;
+  --primitive-font-family-onest: 'Onest', sans-serif;
+  --primitive-number-0-75: 0.75;
+  --primitive-track-negative-0-03em: -0.03em;
+  --primitive-track-0-03em: 0.03em;
   --primitive-normal: normal;
   --primitive-weight-500: 500;
   --primitive-line-1-5: 1.5;
@@ -86,12 +90,10 @@
   --primitive-px-negative-14: -14px;
   --primitive-px-68: 68px;
   --primitive-vw-12: 12vw;
-  --primitive-weight-650: 650;
   --primitive-line-0-83: 0.83;
   --primitive-track-negative-0-09em: -0.09em;
   --primitive-px-23: 23px;
   --primitive-vw-3-8: 3.8vw;
-  --primitive-weight-550: 550;
   --primitive-track-negative-0-063em: -0.063em;
   --primitive-vw-2-1: 2.1vw;
   --primitive-track-negative-0-045em: -0.045em;
@@ -107,7 +109,6 @@
   --primitive-px-46: 46px;
   --primitive-track-negative-0-05em: -0.05em;
   --primitive-px-15: 15px;
-  --primitive-number-0: 0;
   --primitive-px-21: 21px;
   --primitive-weight-300: 300;
   --primitive-vw-1-3: 1.3vw;
@@ -237,11 +238,11 @@
   --motion-duration-fast: var(--primitive-duration-180ms);
 
   /* Typography / shared family and roles */
-  --text-body-family: var(--primitive-font-family-arial-helvetica);
-  --text-body-size: var(--primitive-px-17);
-  --text-body-weight: var(--primitive-weight-500);
+  --text-body-family: var(--primitive-font-family-onest);
+  --text-body-size: calc(var(--primitive-px-17) * var(--primitive-number-0-75));
+  --text-body-weight: var(--primitive-weight-400);
   --text-body-line-height: var(--primitive-line-1-5);
-  --text-body-letter-spacing: var(--primitive-normal);
+  --text-body-letter-spacing: var(--primitive-track-0-03em);
   --font-body: var(--text-body-weight) var(--text-body-size)/var(--text-body-line-height)
     var(--text-body-family);
   --text-caption-family: var(--primitive-font-family-system-mono);
@@ -258,77 +259,83 @@
   --text-label-letter-spacing: var(--text-caption-letter-spacing);
   --font-label: var(--text-label-weight) var(--text-label-size)/var(--text-label-line-height)
     var(--text-label-family);
-  --text-wordmark-family: var(--text-body-family);
+  --text-wordmark-family: var(--primitive-font-family-arial-helvetica);
   --text-wordmark-size: var(--primitive-px-201);
   --text-wordmark-weight: var(--primitive-weight-bold);
   --text-wordmark-line-height: var(--primitive-normal);
   --text-wordmark-letter-spacing: var(--primitive-px-negative-14);
   --font-wordmark: var(--text-wordmark-weight)
     var(--text-wordmark-size)/var(--text-wordmark-line-height) var(--text-wordmark-family);
-  --text-display-family: var(--text-body-family);
-  --text-display-size: clamp(
-    var(--primitive-px-68),
-    var(--primitive-vw-12),
-    var(--primitive-px-200)
+  --text-display-family: var(--primitive-font-family-silkscreen);
+  --text-display-size: calc(
+    clamp(var(--primitive-px-68), var(--primitive-vw-12), var(--primitive-px-200)) *
+      var(--primitive-number-0-75)
   );
-  --text-display-weight: var(--primitive-weight-650);
+  --text-display-weight: var(--primitive-weight-400);
   --text-display-line-height: var(--primitive-line-0-83);
-  --text-display-letter-spacing: var(--primitive-track-negative-0-09em);
+  --text-display-letter-spacing: calc(
+    var(--primitive-track-negative-0-09em) + var(--primitive-track-negative-0-03em)
+  );
   --font-display: var(--text-display-weight)
     var(--text-display-size)/var(--text-display-line-height) var(--text-display-family);
-  --text-heading-family: var(--text-body-family);
-  --text-heading-size: clamp(
-    var(--primitive-px-23),
-    var(--primitive-vw-3-8),
-    var(--primitive-px-64)
+  --text-heading-family: var(--primitive-font-family-silkscreen);
+  --text-heading-size: calc(
+    clamp(var(--primitive-px-23), var(--primitive-vw-3-8), var(--primitive-px-64)) *
+      var(--primitive-number-0-75)
   );
-  --text-heading-weight: var(--primitive-weight-550);
+  --text-heading-weight: var(--primitive-weight-400);
   --text-heading-line-height: var(--primitive-number-1);
-  --text-heading-letter-spacing: var(--primitive-track-negative-0-063em);
+  --text-heading-letter-spacing: calc(
+    var(--primitive-track-negative-0-063em) + var(--primitive-track-negative-0-03em)
+  );
   --font-heading: var(--text-heading-weight)
     var(--text-heading-size)/var(--text-heading-line-height) var(--text-heading-family);
 
   /* Typography / role variants */
-  --text-heading-index-size: clamp(
-    var(--primitive-px-20),
-    var(--primitive-vw-2-1),
-    var(--primitive-px-36)
+  --text-heading-index-size: calc(
+    clamp(var(--primitive-px-20), var(--primitive-vw-2-1), var(--primitive-px-36)) *
+      var(--primitive-number-0-75)
   );
-  --text-heading-index-letter-spacing: var(--primitive-track-negative-0-045em);
+  --text-heading-index-letter-spacing: calc(
+    var(--primitive-track-negative-0-045em) + var(--primitive-track-negative-0-03em)
+  );
   --font-heading-index: var(--text-heading-weight)
     var(--text-heading-index-size)/var(--text-body-line-height) var(--text-heading-family);
-  --text-display-section-size: clamp(
-    var(--primitive-px-54),
-    var(--primitive-vw-9),
-    var(--primitive-px-150)
+  --text-display-section-size: calc(
+    clamp(var(--primitive-px-54), var(--primitive-vw-9), var(--primitive-px-150)) *
+      var(--primitive-number-0-75)
   );
   --text-display-section-line-height: var(--primitive-line-0-91);
-  --text-display-section-letter-spacing: var(--primitive-track-negative-0-075em);
+  --text-display-section-letter-spacing: calc(
+    var(--primitive-track-negative-0-075em) + var(--primitive-track-negative-0-03em)
+  );
   --font-display-section: var(--text-heading-weight)
     var(--text-display-section-size)/var(--text-display-section-line-height)
     var(--text-display-family);
-  --text-display-contact-size: clamp(
-    var(--primitive-px-54),
-    var(--primitive-vw-10-5),
-    var(--primitive-px-170)
+  --text-display-contact-size: calc(
+    clamp(var(--primitive-px-54), var(--primitive-vw-10-5), var(--primitive-px-170)) *
+      var(--primitive-number-0-75)
   );
   --text-display-contact-line-height: var(--primitive-line-0-92);
-  --text-display-contact-letter-spacing: var(--primitive-track-negative-0-085em);
-  --font-display-contact: var(--text-wordmark-weight)
+  --text-display-contact-letter-spacing: calc(
+    var(--primitive-track-negative-0-085em) + var(--primitive-track-negative-0-03em)
+  );
+  --font-display-contact: var(--text-display-weight)
     var(--text-display-contact-size)/var(--text-display-contact-line-height)
     var(--text-display-family);
-  --text-heading-contact-size: clamp(
-    var(--primitive-px-22),
-    var(--primitive-vw-3-2),
-    var(--primitive-px-46)
+  --text-heading-contact-size: calc(
+    clamp(var(--primitive-px-22), var(--primitive-vw-3-2), var(--primitive-px-46)) *
+      var(--primitive-number-0-75)
   );
-  --text-heading-contact-letter-spacing: var(--primitive-track-negative-0-05em);
-  --font-heading-contact: var(--text-body-weight)
+  --text-heading-contact-letter-spacing: calc(
+    var(--primitive-track-negative-0-05em) + var(--primitive-track-negative-0-03em)
+  );
+  --font-heading-contact: var(--text-heading-weight)
     var(--text-heading-contact-size)/var(--text-body-line-height) var(--text-heading-family);
-  --text-body-answer-family: var(--primitive-font-family-arial);
-  --text-body-answer-size: var(--primitive-px-15);
+  --text-body-answer-family: var(--primitive-font-family-onest);
+  --text-body-answer-size: calc(var(--primitive-px-15) * var(--primitive-number-0-75));
   --text-body-answer-weight: var(--primitive-weight-400);
-  --text-body-answer-letter-spacing: var(--primitive-number-0);
+  --text-body-answer-letter-spacing: var(--primitive-track-0-03em);
   --font-body-answer: var(--text-body-answer-weight)
     var(--text-body-answer-size)/var(--text-body-line-height) var(--text-body-answer-family);
   --text-label-symbol-size: var(--primitive-px-21);
@@ -337,45 +344,43 @@
   --text-label-symbol-letter-spacing: var(--primitive-normal);
   --font-label-symbol: var(--text-label-symbol-weight)
     var(--text-label-symbol-size)/var(--text-label-symbol-line-height) var(--text-caption-family);
-  --text-body-intro-size: clamp(
-    var(--primitive-px-15),
-    var(--primitive-vw-1-3),
-    var(--primitive-px-21)
+  --text-body-intro-size: calc(
+    clamp(var(--primitive-px-15), var(--primitive-vw-1-3), var(--primitive-px-21)) *
+      var(--primitive-number-0-75)
   );
   --text-body-intro-line-height: var(--primitive-line-1-55);
-  --text-body-detail-size: clamp(
-    var(--primitive-px-23),
-    var(--primitive-vw-3-2),
-    var(--primitive-px-52)
+  --text-body-detail-size: calc(
+    clamp(var(--primitive-px-23), var(--primitive-vw-3-2), var(--primitive-px-52)) *
+      var(--primitive-number-0-75)
   );
   --text-body-detail-line-height: var(--primitive-line-1-11);
-  --text-body-detail-letter-spacing: var(--primitive-track-negative-0-052em);
-  --text-body-practice-size: clamp(
-    var(--primitive-px-26),
-    var(--primitive-vw-3-3),
-    var(--primitive-px-52)
+  --text-body-detail-letter-spacing: calc(
+    var(--primitive-track-negative-0-052em) + var(--primitive-track-0-03em)
+  );
+  --text-body-practice-size: calc(
+    clamp(var(--primitive-px-26), var(--primitive-vw-3-3), var(--primitive-px-52)) *
+      var(--primitive-number-0-75)
   );
   --text-body-practice-line-height: var(--primitive-line-1-13);
-  --text-body-practice-letter-spacing: var(--primitive-track-negative-0-055em);
+  --text-body-practice-letter-spacing: calc(
+    var(--primitive-track-negative-0-055em) + var(--primitive-track-0-03em)
+  );
   --text-label-arrow-size: var(--primitive-px-24);
   --text-label-arrow-line-height: var(--primitive-number-1);
   --text-label-serial-compact-size: var(--primitive-px-8);
-  --text-heading-compact-size: clamp(
-    var(--primitive-px-28),
-    var(--primitive-vw-6-6),
-    var(--primitive-px-40)
+  --text-heading-compact-size: calc(
+    clamp(var(--primitive-px-28), var(--primitive-vw-6-6), var(--primitive-px-40)) *
+      var(--primitive-number-0-75)
   );
-  --text-display-compact-size: clamp(
-    var(--primitive-px-58),
-    var(--primitive-vw-15),
-    var(--primitive-px-98)
+  --text-display-compact-size: calc(
+    clamp(var(--primitive-px-58), var(--primitive-vw-15), var(--primitive-px-98)) *
+      var(--primitive-number-0-75)
   );
-  --text-body-detail-compact-size: clamp(
-    var(--primitive-px-24),
-    var(--primitive-vw-6-5),
-    var(--primitive-px-36)
+  --text-body-detail-compact-size: calc(
+    clamp(var(--primitive-px-24), var(--primitive-vw-6-5), var(--primitive-px-36)) *
+      var(--primitive-number-0-75)
   );
-  --text-display-contact-compact-size: var(--primitive-vw-14);
+  --text-display-contact-compact-size: calc(var(--primitive-vw-14) * var(--primitive-number-0-75));
 }
 
 @media (max-width: 680px) {

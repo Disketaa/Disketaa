@@ -347,8 +347,9 @@
     ":root | --primitive-color-signal-red",
     ":root | --primitive-color-stone",
     ":root | --primitive-duration-180ms",
-    ":root | --primitive-font-family-arial",
     ":root | --primitive-font-family-arial-helvetica",
+    ":root | --primitive-font-family-onest",
+    ":root | --primitive-font-family-silkscreen",
     ":root | --primitive-font-family-system-mono",
     ":root | --primitive-line-0-83",
     ":root | --primitive-line-0-91",
@@ -358,7 +359,7 @@
     ":root | --primitive-line-1-5",
     ":root | --primitive-line-1-55",
     ":root | --primitive-normal",
-    ":root | --primitive-number-0",
+    ":root | --primitive-number-0-75",
     ":root | --primitive-number-1",
     ":root | --primitive-number-negative-1",
     ":root | --primitive-px-1",
@@ -416,8 +417,10 @@
     ":root | --primitive-px-negative-14",
     ":root | --primitive-px-negative-3",
     ":root | --primitive-px-negative-9999",
+    ":root | --primitive-track-0-03em",
     ":root | --primitive-track-0-05em",
     ":root | --primitive-track-0-075em",
+    ":root | --primitive-track-negative-0-03em",
     ":root | --primitive-track-negative-0-045em",
     ":root | --primitive-track-negative-0-052em",
     ":root | --primitive-track-negative-0-055em",
@@ -452,8 +455,6 @@
     ":root | --primitive-weight-300",
     ":root | --primitive-weight-400",
     ":root | --primitive-weight-500",
-    ":root | --primitive-weight-550",
-    ":root | --primitive-weight-650",
     ":root | --primitive-weight-bold",
     ":root | --spacing-11",
     ":root | --spacing-12",
@@ -697,10 +698,13 @@
       ".debug-playground-header > span | flex | 1",
       ".debug-playground-metric input | width | 100%",
       ".debug-playground-metric | grid-template-columns | 1fr",
-      ".debug-playground-presets > select | flex | 1",
       ".debug-playground-role | flex | 1 1",
       ".debug-playground-role-selects > label:first-child | flex | 1",
       ".debug-playground-status | flex | 1"
+    ],
+    "Source/Styles/Fonts.css": [
+      "@font-face  | font-weight | 100 900",
+      "@font-face  | font-weight | 400"
     ]
   },
   "$dynamicReferences": {
@@ -829,8 +833,6 @@
     ".debug-playground-panel | SELECTOR",
     ".debug-playground-panel | min-height",
     ".debug-playground-panel | overflow",
-    ".debug-playground-presets > select | SELECTOR",
-    ".debug-playground-presets > select | flex",
     ".debug-playground-presets, .debug-playground-actions | SELECTOR",
     ".debug-playground-presets, .debug-playground-actions | align-items",
     ".debug-playground-presets, .debug-playground-actions | display",
@@ -866,5 +868,12 @@
     ".debug-playground-status | flex",
     ".debug-playground-status | min-width",
     ".debug-playground-status | overflow-wrap"
+  ],
+  "Source/Styles/Fonts.css": [
+    "@font-face  | font-display",
+    "@font-face  | font-family",
+    "@font-face  | font-style",
+    "@font-face  | font-weight",
+    "@font-face  | src"
   ]
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { otherFamilies, pixelFamilies, presets, weights } from './Fonts.ts';
-import type { RoleSettings, Selection } from './TypographyTokens.ts';
+import { families, weights } from './Fonts.ts';
+import type { RoleSettings } from './TypographyTokens.ts';
 import { useTypography } from './UseTypography.ts';
 import './Playground.css';
 
@@ -14,40 +14,6 @@ const defaultRole: RoleSettings = {
 };
 
 const ORIGINAL_WEIGHTS = [0, 400, 700];
-
-function selectionFor(preset: (typeof presets)[number]): Selection {
-  return {
-    heading: {
-      family: preset.heading,
-      weight: preset.headingWeight,
-      scale: 1,
-      tracking: 0,
-      leading: 1,
-    },
-    body: {
-      family: preset.body,
-      weight: preset.bodyWeight,
-      scale: 1,
-      tracking: 0,
-      leading: 1,
-    },
-  };
-}
-
-function matchesPreset(selection: Selection, preset: (typeof presets)[number]): boolean {
-  return (
-    selection.heading.family === preset.heading &&
-    selection.heading.weight === preset.headingWeight &&
-    selection.body.family === preset.body &&
-    selection.body.weight === preset.bodyWeight &&
-    selection.heading.scale === 1 &&
-    selection.heading.tracking === 0 &&
-    selection.heading.leading === 1 &&
-    selection.body.scale === 1 &&
-    selection.body.tracking === 0 &&
-    selection.body.leading === 1
-  );
-}
 
 type MetricProps = {
   label: string;
@@ -87,7 +53,7 @@ function RoleEditor({ label, role, onChange }: RoleEditorProps) {
       return;
     }
     const availableWeights = weights(family);
-    const targetWeight = role.weight || (label === 'Heading' ? 700 : 400);
+    const targetWeight = role.weight || 400;
     const weight = availableWeights.reduce(
       (nearest, candidate) =>
         Math.abs(candidate - targetWeight) < Math.abs(nearest - targetWeight) ? candidate : nearest,
@@ -124,20 +90,11 @@ function RoleEditor({ label, role, onChange }: RoleEditorProps) {
           Family
           <select value={role.family} onChange={changeFamily}>
             <option value="Site default">Site default</option>
-            <optgroup label="Pixel fonts">
-              {pixelFamilies.map((family) => (
-                <option key={family} value={family}>
-                  {family}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Other fonts">
-              {otherFamilies.map((family) => (
-                <option key={family} value={family}>
-                  {family}
-                </option>
-              ))}
-            </optgroup>
+            {families.map((family) => (
+              <option key={family} value={family}>
+                {family}
+              </option>
+            ))}
           </select>
         </label>
         <label>
@@ -187,28 +144,6 @@ function RoleEditor({ label, role, onChange }: RoleEditorProps) {
 function Typography() {
   const { selection, status, choose, reset, copy } = useTypography();
   const editor = selection ?? { heading: defaultRole, body: defaultRole };
-  const presetIndex = selection
-    ? presets.findIndex((preset) => matchesPreset(selection, preset))
-    : -1;
-  const activePreset = presets[presetIndex]?.name ?? '';
-
-  function choosePreset(index: number) {
-    const next = presets[index];
-    if (next) choose(selectionFor(next));
-  }
-
-  function previous() {
-    choosePreset(presetIndex > 0 ? presetIndex - 1 : presets.length - 1);
-  }
-
-  function next() {
-    choosePreset((presetIndex + 1) % presets.length);
-  }
-
-  function selectPreset(event: ChangeEvent<HTMLSelectElement>) {
-    const name = event.currentTarget.value;
-    if (name) choosePreset(presets.findIndex((preset) => preset.name === name));
-  }
 
   function changeHeading(heading: RoleSettings) {
     choose({ ...editor, heading });
@@ -229,22 +164,7 @@ function Typography() {
   return (
     <div className="debug-playground-controls">
       <div className="debug-playground-presets">
-        <button type="button" onClick={previous} aria-label="Previous preset">
-          ←
-        </button>
-        <select aria-label="Typography preset" value={activePreset} onChange={selectPreset}>
-          <option value="" disabled>
-            {selection ? 'Custom configuration' : 'Original typography — select a preset'}
-          </option>
-          {presets.map((preset) => (
-            <option key={preset.name} value={preset.name}>
-              {preset.name} · {preset.heading} / {preset.body}
-            </option>
-          ))}
-        </select>
-        <button type="button" onClick={next} aria-label="Next preset">
-          →
-        </button>
+        <span>Site typography / Local fonts</span>
       </div>
       <div className="debug-playground-roles">
         <RoleEditor label="Heading" role={editor.heading} onChange={changeHeading} />

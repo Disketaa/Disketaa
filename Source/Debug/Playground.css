@@ -82,10 +82,6 @@
   gap: var(--spacing-2);
 }
 
-.debug-playground-presets > select {
-  flex: 1;
-}
-
 .debug-playground-roles {
   display: flex;
   flex-wrap: wrap;

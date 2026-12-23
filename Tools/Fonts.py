@@ -21,6 +21,15 @@ REQUIRED_UNICODES = ",".join(
 )
 
 
+# Silkscreen is a Latin display face. Its approved sans-serif fallback renders
+# these four existing corpus symbols; all other missing used characters still fail.
+# Cyrillic and other scripts should be assigned to the body face or reviewed
+# explicitly before authorizing any additional fallback.
+APPROVED_FALLBACK = {
+    "SilkscreenRegular.ttf": {0x2191, 0x2197, 0x2198, 0x2212},
+}
+
+
 def main() -> int:
     if len(sys.argv) != 4:
         print("Usage: Fonts.py ORIGINAL OUTPUT.woff2 CHARACTERS.txt", file=sys.stderr)
@@ -38,6 +47,12 @@ def main() -> int:
             if not character.isspace() and ord(character) not in cmap
         }
     )
+    approved = APPROVED_FALLBACK.get(original.name, set())
+    intentionally_missing = [value for value in missing if value in approved]
+    if intentionally_missing:
+        values = ", ".join(f"U+{value:04X}" for value in intentionally_missing)
+        print(f"Font {original} uses reviewed fallback for: {values}")
+    missing = [value for value in missing if value not in approved]
     if missing:
         values = ", ".join(f"U+{value:04X}" for value in missing[:20])
         print(f"Font {original} lacks used characters: {values}", file=sys.stderr)

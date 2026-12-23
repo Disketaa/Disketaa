@@ -1,51 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import {
-  presets,
-  families,
-  pixelFamilies,
-  otherFamilies,
-  weights,
-  loadFont,
-} from '../Source/Debug/Fonts.ts';
+import { families, weights, loadFont } from '../Source/Debug/Fonts.ts';
 
-test('all ten presets use supported family/weight pairs', () => {
-  assert.deepEqual(
-    presets.map(({ name }) => name),
-    [
-      'Pixel',
-      'Digital',
-      'Editorial',
-      'Geometric',
-      'Swiss',
-      'Expressive',
-      'Bitmap',
-      'Terminal',
-      'Fashion',
-      'Brutalist',
-    ],
-  );
-  assert.equal(pixelFamilies.length, 10);
-  assert.equal(new Set([...pixelFamilies, ...otherFamilies]).size, families.length);
-  for (const family of pixelFamilies) {
-    assert.ok(families.includes(family));
-    assert.ok(!otherFamilies.includes(family));
-    assert.ok(weights(family).includes(400));
-  }
-  for (const { heading, headingWeight, body, bodyWeight } of presets) {
-    for (const [family, weight] of [
-      [heading, headingWeight],
-      [body, bodyWeight],
-    ]) {
-      assert.ok(families.includes(family));
-      assert.ok(weights(family).includes(weight));
-    }
-  }
+test('only approved local families and weights are offered', () => {
+  assert.deepEqual(families, ['Onest', 'Silkscreen']);
+  assert.deepEqual(weights('Silkscreen'), [400]);
+  assert.deepEqual(weights('Onest'), [100, 200, 300, 400, 500, 600, 700, 800, 900]);
+  assert.deepEqual(weights('Pixelify Sans'), []);
 });
 
-test('font requests share pending and loaded promises; failures permit retry', async (t) => {
-  const links = [];
-  const fontLoads = [];
+test('local font requests share pending and loaded promises; failures permit retry', async (t) => {
+  const requests = [];
   const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
   t.after(() => {
@@ -61,31 +26,9 @@ test('font requests share pending and loaded promises; failures permit retry', a
   Object.defineProperty(globalThis, 'document', {
     configurable: true,
     value: {
-      createElement(tag) {
-        assert.equal(tag, 'link');
-        const events = new Map();
-        return {
-          removed: false,
-          addEventListener(name, callback) {
-            events.set(name, callback);
-          },
-          emit(name) {
-            events.get(name)?.();
-          },
-          remove() {
-            this.removed = true;
-          },
-        };
-      },
-      head: {
-        append(link) {
-          links.push(link);
-        },
-      },
       fonts: {
         load(font) {
-          fontLoads.push(font);
-          return Promise.resolve([{ status: 'loaded' }]);
+          return new Promise((resolve) => requests.push({ font, resolve }));
         },
       },
     },
@@ -95,32 +38,27 @@ test('font requests share pending and loaded promises; failures permit retry', a
     value: { setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout },
   });
 
-  await assert.rejects(loadFont('Archivo Black', 700), /Unsupported/);
-  assert.equal(links.length, 0);
+  await assert.rejects(loadFont('Silkscreen', 700), /Unsupported/);
+  assert.equal(requests.length, 0);
 
-  const first = loadFont('Archivo Black', 400);
-  assert.equal(loadFont('Archivo Black', 400), first);
-  assert.equal(links.length, 1);
-  assert.equal(
-    links[0].href,
-    'https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400&display=swap',
-  );
-  links[0].emit('load');
+  const first = loadFont('Silkscreen', 400);
+  assert.equal(loadFont('Silkscreen', 400), first);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].font, '400 16px "Silkscreen"');
+  requests[0].resolve([{ status: 'loaded' }]);
   await first;
-  assert.equal(loadFont('Archivo Black', 400), first);
-  assert.equal(links.length, 1);
-  assert.deepEqual(fontLoads, ['400 16px "Archivo Black"']);
+  assert.equal(loadFont('Silkscreen', 400), first);
+  assert.equal(requests.length, 1);
 
-  const failed = loadFont('Space Mono', 700);
-  const rejection = assert.rejects(failed, /Could not load stylesheet/);
-  links[1].emit('error');
+  const failed = loadFont('Onest', 700);
+  const rejection = assert.rejects(failed, /Could not load font/);
+  requests[1].resolve([]);
   await rejection;
-  assert.equal(links[1].removed, true);
 
-  const retry = loadFont('Space Mono', 700);
+  const retry = loadFont('Onest', 700);
   assert.notEqual(retry, failed);
-  assert.equal(links.length, 3);
-  links[2].emit('load');
+  assert.equal(requests.length, 3);
+  assert.equal(requests[2].font, '700 16px "Onest"');
+  requests[2].resolve([{ status: 'loaded' }]);
   await retry;
-  assert.equal(links[2].removed, false);
 });

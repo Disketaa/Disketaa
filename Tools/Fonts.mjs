@@ -47,7 +47,11 @@ function run(command, args) {
 function ensureFontEnvironment(root) {
   const venv = join(root, '.venv-fonts');
   const python = join(venv, process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
-  const systemPython = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3');
+  const windowsLauncher =
+    process.platform === 'win32' && spawnSync('py', ['-3', '--version']).status === 0;
+  const systemPython =
+    process.env.PYTHON ||
+    (windowsLauncher ? 'py' : process.platform === 'win32' ? 'python' : 'python3');
   const systemArgs = systemPython === 'py' ? ['-3'] : [];
   if (!existsSync(python)) run(systemPython, [...systemArgs, '-m', 'venv', venv]);
   const dependencies = spawnSync(python, ['-c', 'import brotli, fontTools'], {

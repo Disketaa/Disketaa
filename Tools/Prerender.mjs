@@ -1,4 +1,4 @@
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
@@ -29,6 +29,14 @@ try {
   const temporary = new URL('../dist/PrerenderEntry.tmp', import.meta.url);
   await rename(path, temporary);
   await rename(temporary, new URL('../dist/index.html', import.meta.url));
+  const licenses = new URL('../dist/licenses/', import.meta.url);
+  await mkdir(licenses, { recursive: true });
+  for (const name of ['LICENSES.md', 'OnestOFL.txt', 'SilkscreenOFL.txt']) {
+    await copyFile(
+      new URL('../Source/Assets/Fonts/' + name, import.meta.url),
+      new URL(name, licenses),
+    );
+  }
 } finally {
   await vite.close();
 }

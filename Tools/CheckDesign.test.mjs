@@ -165,3 +165,24 @@ test('registered typography roles require every parameter and shorthand', () => 
     /Missing typography role parameter --text-body-family/,
   );
 });
+
+test('approved @font-face descriptors remain exact and local', () => {
+  const fontSheet = 'Source/Styles/Fonts.css';
+  const face = (family, weight, asset) =>
+    `@font-face {font-family: '${family}'; font-weight: ${weight}; font-style: normal; src: url('../Assets/Fonts/Prepared/${asset}.woff2') format('woff2'); font-display: swap;}`;
+  const css = face('Silkscreen', '400', 'SilkscreenRegular') + face('Onest', '100 900', 'Onest');
+  assert.deepEqual(violations(css, fontSheet), []);
+  for (const invalid of [
+    css.replace('100 900', '100 800'),
+    css.replace('SilkscreenRegular.woff2', 'Onest.woff2'),
+    css.replace('../Assets/Fonts/Prepared/', 'https://example.com/'),
+    css.replace('font-display: swap;', 'font-display: block;'),
+    css.replace('font-style: normal;', 'font-style: normal; font-style: normal;'),
+    css + face('Silkscreen', '400', 'SilkscreenRegular'),
+    css + face('Silkscreen', '700', 'SilkscreenBold'),
+    css + '.new{font-family:Silkscreen}',
+  ])
+    assert.ok(violations(invalid, fontSheet).length);
+  assert.ok(violations(css, 'SomeOther.css').length);
+  assert.ok(violations(css, 'Source/Styles/Tokens.css').length);
+});

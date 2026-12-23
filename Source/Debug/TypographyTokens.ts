@@ -141,8 +141,7 @@ export function createTypographyTokens(): TypographyController {
     const headingLeading = scaled(read('--text-body-line-height'), selection.heading.leading);
     const contactWeight =
       selection.heading.weight === 0 ? read('--text-body-weight') : 'var(--text-heading-weight)';
-    const displayContactWeight =
-      selection.heading.weight === 0 ? 'var(--text-wordmark-weight)' : 'var(--text-display-weight)';
+    const displayContactWeight = 'var(--text-display-weight)';
     values.set(
       '--font-heading-index',
       `var(--text-heading-weight) var(--text-heading-index-size)/${headingLeading} var(--text-heading-family)`,

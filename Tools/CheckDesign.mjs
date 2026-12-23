@@ -23,10 +23,65 @@ function context(node) {
 }
 const propertyKey = (decl) => context(decl) + ' | ' + decl.prop;
 
+// @font-face is a resource descriptor, not a component style. Only the exact
+// approved local assets and their descriptors may bypass typography literal rules.
+const fontSheet = 'Source/Styles/Fonts.css';
+const approvedFaces = [
+  ['Silkscreen', '400', 'SilkscreenRegular.woff2'],
+  ['Onest', '100 900', 'Onest.woff2'],
+];
+
+function faceIdentity(rule, source) {
+  if (
+    source.replaceAll('\\', '/') !== fontSheet ||
+    rule.parent?.type !== 'root' ||
+    rule.params.trim()
+  )
+    return undefined;
+  const declarations = rule.nodes.filter((node) => node.type !== 'comment');
+  if (
+    declarations.length !== 5 ||
+    declarations.some((node) => node.type !== 'decl' || node.important)
+  )
+    return undefined;
+  const properties = new Map(declarations.map((node) => [node.prop, node.value.trim()]));
+  if (
+    properties.size !== 5 ||
+    properties.get('font-style') !== 'normal' ||
+    properties.get('font-display') !== 'swap'
+  )
+    return undefined;
+  const family = properties.get('font-family')?.replace(/^(["'])(.*)\1$/, '$2');
+  const weight = properties.get('font-weight')?.replace(/\s+/g, ' ');
+  const src = properties
+    .get('src')
+    ?.match(
+      /^url\(\s*(["'])(\.\.\/Assets\/Fonts\/Prepared\/[A-Za-z]+\.woff2)\1\s*\)\s+format\(\s*(["'])woff2\3\s*\)$/,
+    );
+  return approvedFaces.find(
+    ([name, range, file]) =>
+      family === name && weight === range && src?.[2] === '../Assets/Fonts/Prepared/' + file,
+  )?.[2];
+}
+
 export function violations(css, source) {
-  if (tokenSheet(source)) return [];
   const problems = [];
-  postcss.parse(css, { from: source }).walkDecls((decl) => {
+  const ast = postcss.parse(css, { from: source });
+  const accepted = new Set();
+  const identities = new Set();
+  ast.walkAtRules('font-face', (rule) => {
+    const identity = faceIdentity(rule, source);
+    if (!identity || identities.has(identity)) problems.push('Unapproved or duplicate @font-face');
+    else {
+      accepted.add(rule);
+      identities.add(identity);
+    }
+  });
+  if (source.replaceAll('\\', '/') === fontSheet && identities.size !== approvedFaces.length)
+    problems.push('Missing approved local font-face');
+  if (tokenSheet(source)) return problems;
+  ast.walkDecls((decl) => {
+    if (accepted.has(decl.parent)) return;
     const raw = withoutVars(decl.value);
     if (decl.prop.startsWith('--')) problems.push('Define custom properties in Tokens.css');
     if (/#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i.test(raw))

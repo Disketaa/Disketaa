@@ -21,16 +21,16 @@ For shared spacing, use the existing 4 px scale (`--spacing-unit`, `--spacing-2`
 
 Each role has five centralized parameters: `--text-{role}-family`, `-size`, `-weight`, `-line-height`, `-letter-spacing`. The `--font-{role}` shorthand composes the first four; apply the matching letter-spacing token separately. Existing optical variants reuse inherited/shared parameters instead of inventing five separate aliases per variant.
 
-| Role     | Current assignment                                                                    |
-| -------- | ------------------------------------------------------------------------------------- |
-| Display  | Project chapter titles; section/contact variants preserve their own scale and weight. |
-| Heading  | Hero role; index and contact-link variants.                                           |
-| Body     | Default Arial/Helvetica body, with intro/detail/practice and answer variants.         |
-| Caption  | Monospaced navigation, metadata, figure captions and disclosures.                     |
-| Label    | Emphasized section labels; symbol/arrow/serial variants.                              |
-| Wordmark | Original SVG wordmark text, including its negative tracking.                          |
+| Role     | Current assignment                                                   |
+| -------- | -------------------------------------------------------------------- |
+| Display  | Silkscreen 400 project, section and contact titles.                  |
+| Heading  | Silkscreen 400 hero role, index and contact-link variants.           |
+| Body     | Onest 400 body, including intro/detail/practice and answer variants. |
+| Caption  | Monospaced navigation, metadata, figure captions and disclosures.    |
+| Label    | Emphasized section labels; symbol/arrow/serial variants.             |
+| Wordmark | Original SVG wordmark text, including its negative tracking.         |
 
-No new font family or visual value was approved by this migration.
+The owner approved Silkscreen and Onest with the local-font typography configuration below.
 
 ### Grid and optical exceptions
 
@@ -71,4 +71,4 @@ For future design passes, use the existing semantic roles and optical exceptions
 
 Open the local Vite site with `/?debug`. The collapsible toolbar previews typography directly on the portfolio. Heading includes Display and chapter/contact titles; Body includes introductory copy and the disclosure answer. Caption, Label, and the SVG wordmark remain unchanged. Size and leading scale the existing responsive roles; tracking adds an em offset.
 
-Choose a preset or mix its heading and body families. Only selected family/weight pairs load from Google Fonts, once per page; a failed pair leaves the last working preview intact. The browser remembers successfully applied settings for this origin. Reset clears them. Copy CSS or JSON to review a selection; copying does not modify the design system. Use the existing `npm run fonts` (FontTools) workflow only after approving final font files. Dev tools, experimental CSS, and external font requests are excluded from production, even with `?debug`.
+The approved local families are Silkscreen (Heading/Display, regular only) and Onest (Body, variable weights 100–900). Only prepared local WOFF2 faces are served; originals and OFL licenses are retained in Source/Assets/Fonts. The chosen default scales the original responsive role sizes to 75%, offsets Heading tracking by -0.03em and Body tracking by +0.03em, and keeps the original line heights, Caption/Label and SVG wordmark. The development playground only exposes those two installed families. Existing adjustments are relative to the approved default; Reset restores it. Copy CSS or JSON to review a selection; copying does not modify the design system. Old experimental configurations are discarded. Production makes no Google Fonts requests and includes no Playground modules, even with ?debug.
