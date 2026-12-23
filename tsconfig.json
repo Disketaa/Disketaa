@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "jsx": "react-jsx",
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
@@ -15,5 +16,5 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["Source/**/*.ts", "vite.config.ts"]
+  "include": ["Source/**/*.ts", "Source/**/*.tsx", "vite.config.ts"]
 }

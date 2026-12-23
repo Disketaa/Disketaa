@@ -25,7 +25,7 @@ export const Illustrations = {
 } satisfies Record<string, Illustration>;
 export const Profile = {
   name: 'Disketaa',
-  role: 'Product Designer<br>&amp; Builder',
+  role: ['Product Designer', '& Builder'] as const,
   intro: 'I design interfaces, draw pixels, and build tools around the way people actually work.',
   heroCaption: 'Construction study / folded field',
   pixels:

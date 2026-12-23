@@ -16,3 +16,9 @@ The 02-grid concept is the baseline. Editorial chapter structure, a monumental w
 - `npm run test:design` covers positive and negative guard cases. `npm run check` includes formatting, lint, names, design checks, typecheck and production build. Native browser inspection is required for visual changes.
 
 The checked-in DesignRegistry.json records each approved CSS selector/property pair and token name (including responsive contexts). An added style or token fails with “Reuse existing styles or ask the user”; removing or changing an existing property to an approved token remains possible. Only after owner approval, update the exact registry entry for the approved addition; never regenerate it merely to silence a lint failure.
+
+## React components and future changes
+
+Case data stays independent of TSX. Use text fields for content and declarative React markup; only checked-in SVG artwork may be inlined as trusted markup. Keep native links and disclosure elements. Evaluate React Bits one component at a time; no effects are included by default.
+
+For a later, separately approved design pass, prefer semantic spacing and motion aliases, and align structural geometry to the 4 px grid. Keep optical typography exceptions explicit. The registry tracks approved declarations, not the semantic correctness of changed token values; review changes against the visual baseline.

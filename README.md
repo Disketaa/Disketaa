@@ -1,6 +1,6 @@
 # Disketaa — Modular Works
 
-Responsive portfolio, evolved from the selected 02-grid concept. Vite renders reusable TypeScript components into static HTML at build time. The page itself ships no runtime framework or required application JavaScript. Illustrations are static SVG assets embedded in the generated HTML at build time to preserve vector layout, with no runtime JS.
+Responsive portfolio, evolved from the selected 02-grid concept. React + TypeScript components render through Vite. Production includes the complete portfolio HTML and inline vector artwork before JavaScript loads; React hydrates that same tree for interactive components. Edit case copy and ordering in `Source/Content/Portfolio.ts`.
 
 ```sh
 npm ci
@@ -10,7 +10,7 @@ npm run build
 npm run preview
 ```
 
-CSS updates use Vite HMR; content/component changes regenerate the static HTML through the Vite config/plugin and refresh the page. `index.html` is intentionally lowercase because it is Vite's ordinary root document; standardized tool files, `public`, and `dist` follow tool conventions. All owned source names use PascalCase.
+Vite HMR updates CSS and case data; the React plugin provides Fast Refresh for TSX components. `index.html` is intentionally lowercase because it is Vite's ordinary root document; standardized tool files, `public`, and `dist` follow tool conventions. All owned source names use PascalCase.
 
 See [Design](Docs/Design.md) and [AGENTS.md](AGENTS.md). Project media are illustrative placeholders for future case studies, not actual videos.
 
