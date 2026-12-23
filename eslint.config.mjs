@@ -4,7 +4,7 @@ import hooks from 'eslint-plugin-react-hooks';
 import refresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
 export default ts.config(
-  { ignores: ['dist/**', 'node_modules/**'] },
+  { ignores: ['dist/**', 'node_modules/**', '.venv-fonts/**', '.reports/**'] },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

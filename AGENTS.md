@@ -7,7 +7,8 @@
 - Use PascalCase for owned file and folder names; standard tool entry points/configs are exceptions.
 - During iteration, run the focused checks for the files changed; use `npm run check:fast` for the whole validation suite without a build. Run `npm run check` once before committing. Do not claim design correctness from lint/build alone; check the real page at representative desktop and mobile widths.
 - Add regression tests for demonstrated high-risk failures and key invariants, not for coverage counts. Parameterize equivalent cases rather than cloning tests. Track actual wall time: target tests within 5 seconds and prefer full check within 30 seconds. When a budget is exceeded, explain and profile the bottleneck; do not remove necessary checks to meet a target.
-- Before branch push, the local pre-push hook requires a clean checkout of the outgoing commit and passing format/lint checks. Do not bypass the hook.
+- Before branch push, the local pre-push hook requires a clean checkout of the outgoing commit and passing `npm run check:push`. Do not bypass the hook.
+- Use `npm run check` for ordinary checks, `npm run deadcode` for Knip, `npm run duplicates` for jscpd, `npm run fonts` for reviewed font preparation, and `npm run react:diagnose` for static React Doctor diagnostics. FontTools and React Scan GUI are not push checks.
 - Preserve unrelated work. Do not change global Git settings. Commit only task-owned files.
 
 ## React Bits registry workflow
