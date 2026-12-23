@@ -215,6 +215,7 @@ async function main() {
         'Tools/PascalCheck.test.mjs',
         'Tools/Fonts.test.mjs',
         'Tools/Check.test.mjs',
+        'Tools/Playground.test.mjs',
       ]),
     );
   if (mode === 'push') {

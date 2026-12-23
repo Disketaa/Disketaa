@@ -66,3 +66,9 @@ For future design passes, use the existing semantic roles and optical exceptions
 - Search with MCP and inspect the TS-CSS entry. Use `npx --yes shadcn@4.24.1 view @react-bits/Component-TS-CSS` to read full source, files and dependency declarations without installing. Consult the official component page for props and usage.
 - Treat imported CSS as a proposal, not an approved style: map it to existing tokens/components and request permission for every genuinely new style/token/dependency. Do not weaken the registry or linter.
 - For a future approved visual effect, preserve the current static rendition and prerender safety, support reduced motion, scope pointer/animation listeners, clean up animation loops and verify desktop/mobile actual rendering. Avoid offscreen work and unnecessary runtime dependencies.
+
+## Development design playground
+
+Open the local Vite site with `/?debug`. The collapsible toolbar previews typography directly on the portfolio. Heading includes Display and chapter/contact titles; Body includes introductory copy and the disclosure answer. Caption, Label, and the SVG wordmark remain unchanged. Size and leading scale the existing responsive roles; tracking adds an em offset.
+
+Choose a preset or mix its heading and body families. Only selected family/weight pairs load from Google Fonts, once per page; a failed pair leaves the last working preview intact. The browser remembers successfully applied settings for this origin. Reset clears them. Copy CSS or JSON to review a selection; copying does not modify the design system. Use the existing `npm run fonts` (FontTools) workflow only after approving final font files. Dev tools, experimental CSS, and external font requests are excluded from production, even with `?debug`.
