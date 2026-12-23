@@ -3,6 +3,7 @@ dist/
 .vite/
 .venv-fonts/
 .reports/
+.cache/
 *.local
 *.log
 .DS_Store

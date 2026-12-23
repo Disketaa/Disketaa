@@ -2,6 +2,7 @@ node_modules/
 dist/
 .venv-fonts/
 .reports/
+.cache/
 package-lock.json
 Source/Assets/*.svg
 

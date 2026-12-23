@@ -20,9 +20,13 @@ See [Design](Docs/Design.md) and [AGENTS.md](AGENTS.md). Project media are illus
 
 During edits, use the relevant granular command (for example `npm run lint:ts`, `npm run lint:css`, `npm run typecheck`, or `npm run test:design`). Use `npm run check:fast` for format, all lint checks, TypeScript and the regression suite. Before committing, run `npm run check`: the same checks plus Vite production build, prerender and size guard. Standalone `npm run build` still checks types.
 
+The composite commands `check`, `check:fast`, `check:static` and `check:push` use `Tools/Check.mjs`. The cross-platform runner invokes local CLIs directly, runs independent static stages concurrently, prints each stage duration and preserves every failing exit code. Build, prerender and Size Limit always remain sequential. `check:push` additionally runs Knip and jscpd concurrently with the independent static stages.
+
+ESLint, Prettier and Stylelint use content-aware caches in `.cache`; TypeScript uses `.cache/tsconfig.tsbuildinfo`. A fingerprint of source and configuration files invalidates formatter/linter caches when dependent files or configs change. `.cache` is excluded from Git, Prettier, ESLint and PascalCheck. GitHub Actions restores and saves the same directory through `actions/cache`.
+
 `npm run check:push` is the mandatory push/CI pipeline: format, ESLint/Stylelint/design checks, TypeScript, Knip, jscpd, tests, production build and size guard. Use `npm run deadcode` and `npm run duplicates` separately for focused analysis. Knip entry points cover the Vite/React entry, npm scripts, prerender and tests. jscpd scans TS, TSX, JavaScript, CSS and Python, ignores dependencies/build/generated/React Bits directories, and fails on clones absent from `.jscpd-baseline.json`.
 
-Keep meaningful regression tests for real high-risk failures and key invariants, parameterizing equivalent scenarios rather than copying cases to increase coverage. Measure command wall times; aim for tests within 5 seconds, ordinary `npm run check` within 10 seconds, and full `npm run check:push` within 30 seconds. If these targets are exceeded, explain and profile first rather than removing necessary tests or validation. Verify visual behavior separately in the browser.
+Keep meaningful regression tests for real high-risk failures and key invariants, parameterizing equivalent scenarios rather than copying cases to increase coverage. Measure command wall times; aim for tests within 5 seconds, warm `npm run check` within 10 seconds, and full `npm run check:push` within 30 seconds. Cold cache runs may take longer; if targets are exceeded, explain and profile rather than removing checks. In the current Windows/Node 24 environment, three post-optimization cold runs took 15.3–18.3 seconds and three warm runs took 7.5–8.0 seconds, compared with 25.4–27.6 seconds before optimization. Verify visual behavior separately in the browser.
 
 ## Commit subjects
 

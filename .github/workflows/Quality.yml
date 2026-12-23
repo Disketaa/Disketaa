@@ -16,5 +16,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: ${{ runner.os }}-quality-cache-${{ hashFiles('package-lock.json', 'tsconfig.json', 'eslint.config.mjs', 'stylelint.config.mjs', '.prettierrc.json') }}
+          restore-keys: |
+            ${{ runner.os }}-quality-cache-
       - run: npm ci
       - run: npm run check:push

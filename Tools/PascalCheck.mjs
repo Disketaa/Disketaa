@@ -31,6 +31,7 @@ const ignored = new Set([
   '.vite',
   '.venv-fonts',
   '.reports',
+  '.cache',
   'PerfResults',
   '.DS_Store',
 ]);

@@ -5,7 +5,16 @@ import refresh from 'eslint-plugin-react-refresh';
 import reactPerf from 'eslint-plugin-react-perf';
 import prettier from 'eslint-config-prettier';
 export default ts.config(
-  { ignores: ['dist/**', 'node_modules/**', 'PerfResults/**', '.venv-fonts/**', '.reports/**'] },
+  {
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'PerfResults/**',
+      '.venv-fonts/**',
+      '.reports/**',
+      '.cache/**',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

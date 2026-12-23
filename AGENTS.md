@@ -9,6 +9,8 @@
 - Add regression tests for demonstrated high-risk failures and key invariants, not for coverage counts. Parameterize equivalent cases rather than cloning tests. Track actual wall time: target tests within 5 seconds, ordinary `npm run check` within 10 seconds, and full `npm run check:push` within 30 seconds. When a budget is exceeded, explain and profile the bottleneck; do not remove necessary checks to meet a target.
 - Before branch push, the local pre-push hook requires a clean checkout of the outgoing commit and passing `npm run check:push`. Do not bypass the hook.
 - Use `npm run check` for ordinary checks, `npm run deadcode` for Knip, `npm run duplicates` for jscpd, `npm run fonts` for reviewed font preparation, and `npm run react:diagnose` for static React Doctor diagnostics. FontTools and React Scan GUI are not push checks.
+- Composite checks use `Tools/Check.mjs`: independent static stages run concurrently, build → prerender → Size Limit stays sequential, and any failed stage returns nonzero. Do not disable type-aware ESLint, strictTypeChecked, stylisticTypeChecked, reactPerf or other existing checks for speed.
+- ESLint, Prettier and Stylelint caches live in ignored `.cache`; TypeScript uses `.cache/tsconfig.tsbuildinfo`. The runner invalidates formatter/linter caches when source or configuration fingerprints change. GitHub Actions caches `.cache`; do not commit cache files.
 - Preserve unrelated work. Do not change global Git settings. Commit only task-owned files.
 
 ## React Bits registry workflow
