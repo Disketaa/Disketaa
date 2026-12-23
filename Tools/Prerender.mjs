@@ -5,6 +5,8 @@ import { createServer } from 'vite';
 
 // Use the same Vite TSX/asset transforms and component tree as the browser.
 const vite = await createServer({
+  // The SSR-only dependency optimizer must not replace the live browser dependency cache.
+  cacheDir: '.cache/prerender-vite',
   appType: 'custom',
   server: { middlewareMode: true, hmr: false, watch: null },
   optimizeDeps: { noDiscovery: true, include: [] },
