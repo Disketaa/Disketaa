@@ -14,6 +14,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     refs/heads/*)
       [ "$local_ref" = "(delete)" ] && continue
       [ "$local_sha" = "$head" ] || reject "Check out the commit being pushed, then push again."
+      node Tools/CheckCommitMessage.mjs --outgoing "$local_sha" "$remote_sha" "$1" || reject "Outgoing commits must obey the commit message and owner identity rules."
       check_branch=1
       ;;
   esac
