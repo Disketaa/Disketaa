@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { violations, registryViolations, records } from './CheckDesign.mjs';
+import { violations, registryViolations, records, designViolations } from './CheckDesign.mjs';
 test('approved tokens pass', () =>
   assert.deepEqual(
     violations('.x{color:var(--red);margin:var(--space-32);font:var(--font-body)}', 'Layout.css'),
@@ -37,5 +37,131 @@ test('approved registry rejects new selectors, declarations and tokens', () => {
       'Tokens.css',
       records(':root{--space:32px}', 'Tokens.css'),
     ).length,
+  );
+});
+
+const sheet = 'Source/Styles/Tokens.css';
+const layout = 'Source/Styles/Layout.css';
+
+function inspect(tokens, css, sources = {}, dynamic = {}, approvedRaw = []) {
+  const styles = { [sheet]: ':root{' + tokens + '}', [layout]: css };
+  const registry = {
+    ...Object.fromEntries(
+      Object.entries(styles).map(([path, value]) => [path, records(value, path)]),
+    ),
+    $rawValues: { [layout]: approvedRaw },
+    $dynamicReferences: dynamic,
+  };
+  return designViolations(styles, sources, registry);
+}
+
+const base = '--primitive-red:#ff392d;--color-accent:var(--primitive-red)';
+test('valid two-level token graph and approved structural literals', () => {
+  assert.deepEqual(inspect(base, '.x{color:var(--color-accent)}'), []);
+  assert.deepEqual(
+    inspect(base, '.x{color:var(--color-accent);width:100%}', {}, {}, ['.x | width | 100%']),
+    [],
+  );
+});
+
+test('rejects broken token graph, primitive bypass and duplicate literals', () => {
+  for (const [tokens, css, expected] of [
+    [base, '.x{color:var(--missing)}', /Undefined token --missing/],
+    [
+      base + ';--color-other:var(--missing)',
+      '.x{color:var(--color-other)}',
+      /Undefined token --missing/,
+    ],
+    [base, '.x{color:var(--primitive-red)}', /Use a semantic token/],
+    [
+      '--primitive-red:#f00;--primitive-other:#ff0000;--color-accent:var(--primitive-red)',
+      '.x{color:var(--color-accent)}',
+      /Duplicate primitive/,
+    ],
+    [
+      '--primitive-fast:180ms;--primitive-other:0.18s;--motion-fast:var(--primitive-fast)',
+      '.x{transition:color var(--motion-fast)}',
+      /Duplicate primitive/,
+    ],
+    [
+      '--color-one:var(--color-two);--color-two:var(--color-one)',
+      '.x{color:var(--color-one)}',
+      /Cyclic token dependency/,
+    ],
+    [
+      base + ';--primitive-unused:99px;--spacing-unused:var(--primitive-unused)',
+      '.x{color:var(--color-accent)}',
+      /Unused token --primitive-unused/,
+    ],
+    ['--color-accent:#f00', '.x{color:var(--color-accent)}', /Semantic token must reference/],
+  ]) {
+    assert.match(inspect(tokens, css).join('\n'), expected);
+  }
+});
+
+test('rejects raw values and changes to approved structural values', () => {
+  assert.match(
+    inspect(base, '.x{color:var(--color-accent);width:94%}').join('\n'),
+    /Unapproved raw/,
+  );
+  assert.match(
+    inspect(base, '.x{color:var(--color-accent);width:90%}', {}, {}, ['.x | width | 94%']).join(
+      '\n',
+    ),
+    /Unapproved raw/,
+  );
+  assert.match(
+    inspect(
+      base + ';--primitive-gap:16px;--spacing-content:var(--primitive-gap)',
+      '.x{color:var(--color-accent);padding:var(--spacing-content, 18px)}',
+    ).join('\n'),
+    /Use a dimension/,
+  );
+});
+
+test('literal and registered computed TypeScript references count as consumers', () => {
+  const path = 'Source/Example.tsx';
+  assert.deepEqual(inspect(base, '', { [path]: "const paint = 'var(--color-accent)';" }), []);
+  const computed = { [path]: 'element.style.getPropertyValue(token);' };
+  assert.match(inspect(base, '', computed).join('\n'), /Register computed token/);
+  assert.deepEqual(
+    inspect(base, '', computed, {
+      [path]: [{ reason: 'Theme color selection', tokens: ['--color-accent'] }],
+    }),
+    [],
+  );
+  assert.match(
+    inspect(base, '', computed, {
+      [path]: [{ reason: 'Theme color selection', tokens: ['--missing'] }],
+    }).join('\n'),
+    /Undefined token --missing/,
+  );
+  assert.match(inspect(base, '', { [path]: '// var(--color-accent)' }).join('\n'), /Unused token/);
+});
+
+test('interpolated custom-property names use an explicit manifest, not partial names', () => {
+  const path = 'Source/Example.tsx';
+  const computed = {
+    [path]: 'const token = `--color-${kind}`; element.style.getPropertyValue(token);',
+  };
+  assert.deepEqual(
+    inspect(base, '', computed, {
+      [path]: [{ reason: 'Known theme selection', tokens: ['--color-accent'] }],
+    }),
+    [],
+  );
+});
+
+test('registered typography roles require every parameter and shorthand', () => {
+  const styles = { [sheet]: ':root{' + base + '}', [layout]: '.x{color:var(--color-accent)}' };
+  const registry = {
+    ...Object.fromEntries(
+      Object.entries(styles).map(([path, value]) => [path, records(value, path)]),
+    ),
+    $typographyRoles: ['body'],
+  };
+  assert.match(
+    designViolations(styles, {}, registry).join('\n'),
+    /Missing typography role parameter --text-body-family/,
   );
 });

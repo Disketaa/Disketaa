@@ -8,20 +8,57 @@ The 02-grid concept is the baseline. Editorial chapter structure, a monumental w
 
 `Tokens.css` is the canonical source of colors, dimensions, typography, spacing, motion and layout values; CSS outside of it uses named variables. The design linter forbids raw dimensional values, raw color literals/functions, new custom-property definitions, and raw typography weights/families/shorthands in style declarations outside it. Media queries are an explicit exception because custom properties cannot replace CSS media-query conditions; SVG artwork has its own illustration palette and geometry. HTML theme color is a browser metadata fallback. The rule is a guardrail, not a substitute for approving a new design.
 
+## Token layers
+
+| Layer     | Naming                                                                         | Purpose                                                                                                                                                               |
+| --------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primitive | `--primitive-*`                                                                | Unique literal palette, size, family, weight, tracking, line-height and duration values. Values are intentionally reusable across roles, not named after a component. |
+| Semantic  | `--color-*`, `--spacing-*`, `--layout-*`, `--font-*`, `--text-*`, `--motion-*` | The intent of a value or a shared composition of tokens. CSS consumers use semantic names, never primitives directly.                                                 |
+
+For shared spacing, use the existing 4 px scale (`--spacing-unit`, `--spacing-2` = 8 px, etc.) and `--spacing-module` = 32 px. Chapter/section intervals and fluid editorial layouts have named layout tokens. Do not invent a separate alias for every occurrence or put ordinary CSS layout keywords into the token registry. Reuse an existing role or value when the intent is the same. Motion uses the approved fast duration (180 ms); do not introduce unused normal or slow durations. Responsive overrides belong in the same canonical token sheet when they apply to a role everywhere.
+
+### Typography roles
+
+Each role has five centralized parameters: `--text-{role}-family`, `-size`, `-weight`, `-line-height`, `-letter-spacing`. The `--font-{role}` shorthand composes the first four; apply the matching letter-spacing token separately. Existing optical variants reuse inherited/shared parameters instead of inventing five separate aliases per variant.
+
+| Role     | Current assignment                                                                    |
+| -------- | ------------------------------------------------------------------------------------- |
+| Display  | Project chapter titles; section/contact variants preserve their own scale and weight. |
+| Heading  | Hero role; index and contact-link variants.                                           |
+| Body     | Default Arial/Helvetica body, with intro/detail/practice and answer variants.         |
+| Caption  | Monospaced navigation, metadata, figure captions and disclosures.                     |
+| Label    | Emphasized section labels; symbol/arrow/serial variants.                              |
+| Wordmark | Original SVG wordmark text, including its negative tracking.                          |
+
+No new font family or visual value was approved by this migration.
+
+### Grid and optical exceptions
+
+The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px rules, 3/5/10 px marker/focus/caption details, 17/18 px disclosure/answer offsets, 22 px fluid rail minimum, 230 px section bound and negative marker offsets are optical exceptions rather than new spacing steps. Typography keeps the original non-grid font sizes (including 11/15/17/21/22/23/26/54/58/98/150/170/201 px), fractional line heights, letter spacing, and viewport-dependent clamps. The hidden skip link retains -9999 px; text measures in ch, responsive vw values, grid track ratios, angles, aspect ratios and the 680/1000 px breakpoints preserve the approved composition. No geometry is rounded merely to satisfy the grid.
+
+## Registry and validation
+
+`CheckDesign` parses CSS declarations and contexts using PostCSS. The registry still allow-lists every selector/property pair and token definition, including responsive contexts. Adding an unregistered declaration or token reports "Reuse existing styles or ask the user". Only after owner approval, update the exact entries for the approved change; never regenerate the registry to silence a failure.
+
+- The token graph validates references, detects cycles (including unreachable definitions), duplicate primitive literals (normalized scalar/color/time values), unused definitions reachable from neither CSS nor application references, and direct primitive use outside the canonical sheet.
+- Semantic values compose registered tokens, not raw literal colors, dimensions or typography. All six registered typography roles must contain their full five parameters plus the font shorthand.
+- `$rawValues` allow-lists existing nonzero structural numeric signatures in the exact stylesheet, selector/at-rule context and property. Zero and structural keywords remain permitted. Changes to numeric signatures require documented approval; ordinary dimensional, motion, color and typography raw values remain forbidden. CSS media predicates, artwork SVG and the HTML theme-color fallback keep their existing separate scope.
+- TypeScript/JSX literal token references are inspected using the TypeScript AST; comments do not count as usage. For computed CSSOM token names or template interpolations, register an exact source file, token list, and reason in `$dynamicReferences`. Unknown references, missing files and stale computed-reference declarations fail. This is explicit tracking of runtime-generated names, not an unrestricted wildcard.
+- Recheck actual rendering when changing approved token values: the registry cannot judge design taste, all possible runtime-generated names, or whether the owner approved an edit.
+
 ## Verification
 
 - Desktop/mobile layouts and all normal fragment navigation.
+- Semantic migration verified against `4b55bb9` in production Edge at 1440, 390 and 320 px: both closed and open disclosure states, 6/6 full-page PNGs byte-identical, and 132 inspected DOM nodes per state with matching geometry/computed styles. This is visual parity for those tested states, not a new performance baseline.
 - Process disclosure is native HTML details/summary; keyboard and reduced motion remain supported.
 - Project plates are original illustrative concepts, not screenshots/videos or evidence of completed products. Wallpaper Engine integration is explicitly planned.
 - `npm run test:design` covers positive and negative guard cases. `npm run check` includes formatting, lint, names, design checks, typecheck and production build. Native browser inspection is required for visual changes.
-
-The checked-in DesignRegistry.json records each approved CSS selector/property pair and token name (including responsive contexts). An added style or token fails with “Reuse existing styles or ask the user”; removing or changing an existing property to an approved token remains possible. Only after owner approval, update the exact registry entry for the approved addition; never regenerate it merely to silence a lint failure.
 
 ## React components and future changes
 
 Case data stays independent of TSX. Use text fields for content and declarative React markup; only checked-in SVG artwork may be inlined as trusted markup. Keep native links and disclosure elements. Evaluate React Bits one component at a time; no effects are included by default.
 
-For a later, separately approved design pass, prefer semantic spacing and motion aliases, and align structural geometry to the 4 px grid. Keep optical typography exceptions explicit. The registry tracks approved declarations, not the semantic correctness of changed token values; review changes against the visual baseline.
+For future design passes, use the existing semantic roles and optical exceptions. Do not add a new family, scale, spacing step or effect without owner approval.
 
 ## React Bits integration workflow
 

@@ -1,121 +1,388 @@
 :root {
-  --font-wordmark: bold 201px arial, helvetica, sans-serif;
-  --letter-spacing-wordmark: -14px;
   color-scheme: dark;
-  --ink: #111110;
-  --paper: #eee8db;
-  --dim: #b3ada3;
-  --line: #55534d;
-  --red: #ff392d;
-  --g: 32px;
-  --rail: clamp(22px, 6.6vw, 112px);
-  --edge: clamp(16px, 4.4vw, 80px);
-  --mono: ui-monospace, consolas, 'Courier New', monospace;
-  --font-style-500-17px-1-5-arial-helvetica-sans-serif: 500 17px/1.5 arial, helvetica, sans-serif;
-  --font-style-500-11px-1-5-var-mono: 500 11px/1.5 var(--mono);
-  --letter-spacing--075em: 0.075em;
-  --font-style-300-21px-1-var-mono: 300 21px/1 var(--mono);
-  --font-size-clamp-23px-3-8vw-64px: clamp(23px, 3.8vw, 64px);
-  --font-weight-550: 550;
-  --letter-spacing-neg-063em: -0.063em;
-  --line-height-1: 1;
-  --font-size-clamp-15px-1-3vw-21px: clamp(15px, 1.3vw, 21px);
-  --line-height-1-55: 1.55;
-  --font-size-clamp-20px-2-1vw-36px: clamp(20px, 2.1vw, 36px);
-  --letter-spacing-neg-045em: -0.045em;
-  --font-size-24px: 24px;
-  --font-weight-400: 400;
-  --font-size-clamp-68px-12vw-200px: clamp(68px, 12vw, 200px);
-  --font-weight-650: 650;
-  --line-height--83: 0.83;
-  --letter-spacing-neg-09em: -0.09em;
-  --font-size-clamp-23px-3-2vw-52px: clamp(23px, 3.2vw, 52px);
-  --line-height-1-11: 1.11;
-  --letter-spacing-neg-052em: -0.052em;
-  --font-size-clamp-54px-9vw-150px: clamp(54px, 9vw, 150px);
-  --letter-spacing-neg-075em: -0.075em;
-  --line-height--91: 0.91;
-  --font-size-clamp-26px-3-3vw-52px: clamp(26px, 3.3vw, 52px);
-  --line-height-1-13: 1.13;
-  --letter-spacing-neg-055em: -0.055em;
-  --font-style-400-15px-1-5-arial-sans-serif: 400 15px/1.5 arial, sans-serif;
-  --font-size-clamp-54px-10-5vw-170px: clamp(54px, 10.5vw, 170px);
-  --line-height--92: 0.92;
-  --letter-spacing-neg-085em: -0.085em;
-  --font-size-clamp-22px-3-2vw-46px: clamp(22px, 3.2vw, 46px);
-  --letter-spacing-neg-05em: -0.05em;
-  --font-size-10px: 10px;
-  --letter-spacing--05em: 0.05em;
-  --font-size-clamp-28px-6-6vw-40px: clamp(28px, 6.6vw, 40px);
-  --font-size-8px: 8px;
-  --font-size-clamp-58px-15vw-98px: clamp(58px, 15vw, 98px);
-  --font-size-clamp-24px-6-5vw-36px: clamp(24px, 6.5vw, 36px);
-  --font-size-14vw: 14vw;
-  --size-20px: 20px;
-  --size-2px: 2px;
-  --size-5px: 5px;
-  --size-1840px: 1840px;
-  --color--000: #000;
-  --size-12px: 12px;
-  --size-1px: 1px;
-  --size-32px: 32px;
-  --size-24px: 24px;
-  --size-16px: 16px;
-  --size-3vw: 3vw;
-  --size-48px: 48px;
-  --size-112px: 112px;
-  --size-10vw: 10vw;
-  --size-32ch: 32ch;
-  --size-80px: 80px;
-  --size-11vw: 11vw;
-  --size-200px: 200px;
-  --size-10px: 10px;
-  --size-13vw: 13vw;
-  --size-230px: 230px;
-  --size-1180px: 1180px;
-  --size-52px: 52px;
-  --size--18s: 0.18s;
-  --size-120px: 120px;
-  --size-14vw: 14vw;
-  --size-240px: 240px;
-  --size-8px: 8px;
-  --size-neg-3px: -3px;
-  --size-neg-4px: -4px;
-  --size-56px: 56px;
-  --size-8vw: 8vw;
-  --size-144px: 144px;
-  --size-36px: 36px;
-  --size-5vw: 5vw;
-  --size-88px: 88px;
-  --color--272623: #272623;
-  --size-7vw: 7vw;
-  --size-128px: 128px;
-  --size-3px: 3px;
-  --size-23ch: 23ch;
-  --size-8ch: 8ch;
-  --size-64px: 64px;
-  --size-256px: 256px;
-  --size-46ch: 46ch;
-  --size-26ch: 26ch;
-  --size-17px: 17px;
-  --size-18px: 18px;
-  --size-35ch: 35ch;
-  --size-9vw: 9vw;
-  --size-152px: 152px;
-  --size-160px: 160px;
-  --size-neg-9999px: -9999px;
-  --size-44vw: 44vw;
-  --size-900px: 900px;
-  --size-50vw: 50vw;
-  --size-33ch: 33ch;
-  --size-104px: 104px;
-  --size-56vw: 56vw;
-  --size-44px: 44px;
+
+  /* Primitives: exact approved values, no component or role semantics. */
+  --primitive-color-coal: #111110;
+  --primitive-color-ivory: #eee8db;
+  --primitive-color-stone: #b3ada3;
+  --primitive-color-gray: #55534d;
+  --primitive-color-signal-red: #ff392d;
+  --primitive-color-black: #000;
+  --primitive-color-charcoal: #272623;
+  --primitive-px-4: 4px;
+  --primitive-px-8: 8px;
+  --primitive-px-12: 12px;
+  --primitive-px-16: 16px;
+  --primitive-px-20: 20px;
+  --primitive-px-24: 24px;
+  --primitive-px-32: 32px;
+  --primitive-px-36: 36px;
+  --primitive-px-44: 44px;
+  --primitive-px-48: 48px;
+  --primitive-px-52: 52px;
+  --primitive-px-56: 56px;
+  --primitive-px-64: 64px;
+  --primitive-px-80: 80px;
+  --primitive-px-88: 88px;
+  --primitive-px-104: 104px;
+  --primitive-px-112: 112px;
+  --primitive-px-120: 120px;
+  --primitive-px-128: 128px;
+  --primitive-px-144: 144px;
+  --primitive-px-152: 152px;
+  --primitive-px-160: 160px;
+  --primitive-px-200: 200px;
+  --primitive-px-240: 240px;
+  --primitive-px-256: 256px;
+  --primitive-px-22: 22px;
+  --primitive-vw-6-6: 6.6vw;
+  --primitive-vw-4-4: 4.4vw;
+  --primitive-px-1840: 1840px;
+  --primitive-px-1180: 1180px;
+  --primitive-ch-32: 32ch;
+  --primitive-ch-33: 33ch;
+  --primitive-ch-23: 23ch;
+  --primitive-ch-8: 8ch;
+  --primitive-ch-46: 46ch;
+  --primitive-ch-26: 26ch;
+  --primitive-ch-35: 35ch;
+  --primitive-px-1: 1px;
+  --primitive-px-2: 2px;
+  --primitive-px-5: 5px;
+  --primitive-px-10: 10px;
+  --primitive-px-3: 3px;
+  --primitive-px-negative-3: -3px;
+  --primitive-number-negative-1: -1;
+  --primitive-px-17: 17px;
+  --primitive-px-18: 18px;
+  --primitive-px-negative-9999: -9999px;
+  --primitive-vw-44: 44vw;
+  --primitive-px-900: 900px;
+  --primitive-vw-50: 50vw;
+  --primitive-vw-56: 56vw;
+  --primitive-vw-3: 3vw;
+  --primitive-vw-10: 10vw;
+  --primitive-vw-11: 11vw;
+  --primitive-vw-13: 13vw;
+  --primitive-px-230: 230px;
+  --primitive-vw-14: 14vw;
+  --primitive-vw-8: 8vw;
+  --primitive-vw-5: 5vw;
+  --primitive-vw-7: 7vw;
+  --primitive-vw-9: 9vw;
+  --primitive-number-1: 1;
+  --primitive-duration-180ms: 0.18s;
+  --primitive-font-family-arial-helvetica: arial, helvetica, sans-serif;
+  --primitive-font-family-arial: arial, sans-serif;
+  --primitive-font-family-system-mono: ui-monospace, consolas, 'Courier New', monospace;
+  --primitive-normal: normal;
+  --primitive-weight-500: 500;
+  --primitive-line-1-5: 1.5;
+  --primitive-px-11: 11px;
+  --primitive-track-0-075em: 0.075em;
+  --primitive-weight-400: 400;
+  --primitive-px-201: 201px;
+  --primitive-weight-bold: bold;
+  --primitive-px-negative-14: -14px;
+  --primitive-px-68: 68px;
+  --primitive-vw-12: 12vw;
+  --primitive-weight-650: 650;
+  --primitive-line-0-83: 0.83;
+  --primitive-track-negative-0-09em: -0.09em;
+  --primitive-px-23: 23px;
+  --primitive-vw-3-8: 3.8vw;
+  --primitive-weight-550: 550;
+  --primitive-track-negative-0-063em: -0.063em;
+  --primitive-vw-2-1: 2.1vw;
+  --primitive-track-negative-0-045em: -0.045em;
+  --primitive-px-54: 54px;
+  --primitive-px-150: 150px;
+  --primitive-line-0-91: 0.91;
+  --primitive-track-negative-0-075em: -0.075em;
+  --primitive-vw-10-5: 10.5vw;
+  --primitive-px-170: 170px;
+  --primitive-line-0-92: 0.92;
+  --primitive-track-negative-0-085em: -0.085em;
+  --primitive-vw-3-2: 3.2vw;
+  --primitive-px-46: 46px;
+  --primitive-track-negative-0-05em: -0.05em;
+  --primitive-px-15: 15px;
+  --primitive-number-0: 0;
+  --primitive-px-21: 21px;
+  --primitive-weight-300: 300;
+  --primitive-vw-1-3: 1.3vw;
+  --primitive-line-1-55: 1.55;
+  --primitive-line-1-11: 1.11;
+  --primitive-track-negative-0-052em: -0.052em;
+  --primitive-px-26: 26px;
+  --primitive-vw-3-3: 3.3vw;
+  --primitive-line-1-13: 1.13;
+  --primitive-track-negative-0-055em: -0.055em;
+  --primitive-px-28: 28px;
+  --primitive-px-40: 40px;
+  --primitive-px-58: 58px;
+  --primitive-vw-15: 15vw;
+  --primitive-px-98: 98px;
+  --primitive-vw-6-5: 6.5vw;
+  --primitive-track-0-05em: 0.05em;
+
+  /* Color */
+  --color-background: var(--primitive-color-coal);
+  --color-foreground: var(--primitive-color-ivory);
+  --color-muted: var(--primitive-color-stone);
+  --color-divider: var(--primitive-color-gray);
+  --color-accent: var(--primitive-color-signal-red);
+  --color-mask-opaque: var(--primitive-color-black);
+  --color-media-placeholder: var(--primitive-color-charcoal);
+
+  /* Spacing / 4px modular scale */
+  --spacing-unit: var(--primitive-px-4);
+  --spacing-2: var(--primitive-px-8);
+  --spacing-3: var(--primitive-px-12);
+  --spacing-4: var(--primitive-px-16);
+  --spacing-5: var(--primitive-px-20);
+  --spacing-6: var(--primitive-px-24);
+  --spacing-module: var(--primitive-px-32);
+  --spacing-11: var(--primitive-px-44);
+  --spacing-12: var(--primitive-px-48);
+  --spacing-13: var(--primitive-px-52);
+  --spacing-14: var(--primitive-px-56);
+  --spacing-16: var(--primitive-px-64);
+  --spacing-20: var(--primitive-px-80);
+  --spacing-26: var(--primitive-px-104);
+  --spacing-28: var(--primitive-px-112);
+  --spacing-32: var(--primitive-px-128);
+
+  /* Layout / structure and optical details */
+  --layout-rail: clamp(var(--primitive-px-22), var(--primitive-vw-6-6), var(--primitive-px-112));
+  --layout-edge: clamp(var(--primitive-px-16), var(--primitive-vw-4-4), var(--primitive-px-80));
+  --layout-frame-max-width: var(--primitive-px-1840);
+  --layout-index-max-width: var(--primitive-px-1180);
+  --layout-intro-measure: var(--primitive-ch-32);
+  --layout-intro-measure-compact: var(--primitive-ch-33);
+  --layout-detail-measure: var(--primitive-ch-23);
+  --layout-chapter-title-measure: var(--primitive-ch-8);
+  --layout-atlas-measure: var(--primitive-ch-46);
+  --layout-practice-measure: var(--primitive-ch-26);
+  --layout-answer-measure: var(--primitive-ch-35);
+  --layout-border-hairline: var(--primitive-px-1);
+  --layout-border-emphasis: var(--primitive-px-2);
+  --layout-focus-offset: var(--primitive-px-5);
+  --layout-serial-compact-inset: var(--primitive-px-2);
+  --layout-ruler-mask-depth: var(--primitive-px-5);
+  --layout-caption-gap-optical: var(--primitive-px-10);
+  --layout-marker-stroke: var(--primitive-px-3);
+  --layout-marker-offset-top: var(--primitive-px-negative-3);
+  --layout-marker-offset-left: calc(var(--primitive-number-negative-1) * var(--spacing-unit));
+  --layout-disclosure-padding-optical: var(--primitive-px-17);
+  --layout-answer-gap-optical: var(--primitive-px-18);
+  --layout-visually-hidden-offset: var(--primitive-px-negative-9999);
+  --layout-media-height-min-wide: var(--primitive-vw-44);
+  --layout-media-height-max: var(--primitive-px-900);
+  --layout-media-height-min-third: var(--primitive-vw-50);
+  --layout-media-height-min-compact: var(--primitive-vw-56);
+  --layout-navigation-gap: clamp(
+    var(--primitive-px-12),
+    var(--primitive-vw-3),
+    var(--primitive-px-48)
+  );
+  --layout-hero-bottom: max(var(--primitive-px-112), var(--primitive-vw-10));
+  --layout-hero-art-gap: clamp(
+    var(--primitive-px-80),
+    var(--primitive-vw-11),
+    var(--primitive-px-200)
+  );
+  --layout-index-bottom: clamp(
+    var(--primitive-px-112),
+    var(--primitive-vw-13),
+    var(--primitive-px-230)
+  );
+  --layout-chapter-bottom: clamp(
+    var(--primitive-px-120),
+    var(--primitive-vw-14),
+    var(--primitive-px-240)
+  );
+  --layout-chapter-title-before: clamp(
+    var(--primitive-px-56),
+    var(--primitive-vw-8),
+    var(--primitive-px-144)
+  );
+  --layout-chapter-title-after: clamp(
+    var(--primitive-px-36),
+    var(--primitive-vw-5),
+    var(--primitive-px-88)
+  );
+  --layout-detail-before: clamp(
+    var(--primitive-px-48),
+    var(--primitive-vw-7),
+    var(--primitive-px-128)
+  );
+  --layout-atlas-bottom: clamp(
+    var(--primitive-px-112),
+    var(--primitive-vw-14),
+    var(--primitive-px-256)
+  );
+  --layout-contact-title-before: clamp(
+    var(--primitive-px-64),
+    var(--primitive-vw-9),
+    var(--primitive-px-152)
+  );
+  --layout-footer-before: clamp(
+    var(--primitive-px-80),
+    var(--primitive-vw-10),
+    var(--primitive-px-160)
+  );
+
+  /* Motion */
+  --motion-duration-fast: var(--primitive-duration-180ms);
+
+  /* Typography / shared family and roles */
+  --text-body-family: var(--primitive-font-family-arial-helvetica);
+  --text-body-size: var(--primitive-px-17);
+  --text-body-weight: var(--primitive-weight-500);
+  --text-body-line-height: var(--primitive-line-1-5);
+  --text-body-letter-spacing: var(--primitive-normal);
+  --font-body: var(--text-body-weight) var(--text-body-size)/var(--text-body-line-height)
+    var(--text-body-family);
+  --text-caption-family: var(--primitive-font-family-system-mono);
+  --text-caption-size: var(--primitive-px-11);
+  --text-caption-weight: var(--primitive-weight-500);
+  --text-caption-line-height: var(--primitive-line-1-5);
+  --text-caption-letter-spacing: var(--primitive-track-0-075em);
+  --font-caption: var(--text-caption-weight)
+    var(--text-caption-size)/var(--text-caption-line-height) var(--text-caption-family);
+  --text-label-family: var(--text-caption-family);
+  --text-label-size: var(--text-caption-size);
+  --text-label-weight: var(--primitive-weight-400);
+  --text-label-line-height: var(--text-caption-line-height);
+  --text-label-letter-spacing: var(--text-caption-letter-spacing);
+  --font-label: var(--text-label-weight) var(--text-label-size)/var(--text-label-line-height)
+    var(--text-label-family);
+  --text-wordmark-family: var(--text-body-family);
+  --text-wordmark-size: var(--primitive-px-201);
+  --text-wordmark-weight: var(--primitive-weight-bold);
+  --text-wordmark-line-height: var(--primitive-normal);
+  --text-wordmark-letter-spacing: var(--primitive-px-negative-14);
+  --font-wordmark: var(--text-wordmark-weight)
+    var(--text-wordmark-size)/var(--text-wordmark-line-height) var(--text-wordmark-family);
+  --text-display-family: var(--text-body-family);
+  --text-display-size: clamp(
+    var(--primitive-px-68),
+    var(--primitive-vw-12),
+    var(--primitive-px-200)
+  );
+  --text-display-weight: var(--primitive-weight-650);
+  --text-display-line-height: var(--primitive-line-0-83);
+  --text-display-letter-spacing: var(--primitive-track-negative-0-09em);
+  --font-display: var(--text-display-weight)
+    var(--text-display-size)/var(--text-display-line-height) var(--text-display-family);
+  --text-heading-family: var(--text-body-family);
+  --text-heading-size: clamp(
+    var(--primitive-px-23),
+    var(--primitive-vw-3-8),
+    var(--primitive-px-64)
+  );
+  --text-heading-weight: var(--primitive-weight-550);
+  --text-heading-line-height: var(--primitive-number-1);
+  --text-heading-letter-spacing: var(--primitive-track-negative-0-063em);
+  --font-heading: var(--text-heading-weight)
+    var(--text-heading-size)/var(--text-heading-line-height) var(--text-heading-family);
+
+  /* Typography / role variants */
+  --text-heading-index-size: clamp(
+    var(--primitive-px-20),
+    var(--primitive-vw-2-1),
+    var(--primitive-px-36)
+  );
+  --text-heading-index-letter-spacing: var(--primitive-track-negative-0-045em);
+  --font-heading-index: var(--text-heading-weight)
+    var(--text-heading-index-size)/var(--text-body-line-height) var(--text-heading-family);
+  --text-display-section-size: clamp(
+    var(--primitive-px-54),
+    var(--primitive-vw-9),
+    var(--primitive-px-150)
+  );
+  --text-display-section-line-height: var(--primitive-line-0-91);
+  --text-display-section-letter-spacing: var(--primitive-track-negative-0-075em);
+  --font-display-section: var(--text-heading-weight)
+    var(--text-display-section-size)/var(--text-display-section-line-height)
+    var(--text-display-family);
+  --text-display-contact-size: clamp(
+    var(--primitive-px-54),
+    var(--primitive-vw-10-5),
+    var(--primitive-px-170)
+  );
+  --text-display-contact-line-height: var(--primitive-line-0-92);
+  --text-display-contact-letter-spacing: var(--primitive-track-negative-0-085em);
+  --font-display-contact: var(--text-wordmark-weight)
+    var(--text-display-contact-size)/var(--text-display-contact-line-height)
+    var(--text-display-family);
+  --text-heading-contact-size: clamp(
+    var(--primitive-px-22),
+    var(--primitive-vw-3-2),
+    var(--primitive-px-46)
+  );
+  --text-heading-contact-letter-spacing: var(--primitive-track-negative-0-05em);
+  --font-heading-contact: var(--text-body-weight)
+    var(--text-heading-contact-size)/var(--text-body-line-height) var(--text-heading-family);
+  --text-body-answer-family: var(--primitive-font-family-arial);
+  --text-body-answer-size: var(--primitive-px-15);
+  --text-body-answer-weight: var(--primitive-weight-400);
+  --text-body-answer-letter-spacing: var(--primitive-number-0);
+  --font-body-answer: var(--text-body-answer-weight)
+    var(--text-body-answer-size)/var(--text-body-line-height) var(--text-body-answer-family);
+  --text-label-symbol-size: var(--primitive-px-21);
+  --text-label-symbol-weight: var(--primitive-weight-300);
+  --text-label-symbol-line-height: var(--primitive-number-1);
+  --text-label-symbol-letter-spacing: var(--primitive-normal);
+  --font-label-symbol: var(--text-label-symbol-weight)
+    var(--text-label-symbol-size)/var(--text-label-symbol-line-height) var(--text-caption-family);
+  --text-body-intro-size: clamp(
+    var(--primitive-px-15),
+    var(--primitive-vw-1-3),
+    var(--primitive-px-21)
+  );
+  --text-body-intro-line-height: var(--primitive-line-1-55);
+  --text-body-detail-size: clamp(
+    var(--primitive-px-23),
+    var(--primitive-vw-3-2),
+    var(--primitive-px-52)
+  );
+  --text-body-detail-line-height: var(--primitive-line-1-11);
+  --text-body-detail-letter-spacing: var(--primitive-track-negative-0-052em);
+  --text-body-practice-size: clamp(
+    var(--primitive-px-26),
+    var(--primitive-vw-3-3),
+    var(--primitive-px-52)
+  );
+  --text-body-practice-line-height: var(--primitive-line-1-13);
+  --text-body-practice-letter-spacing: var(--primitive-track-negative-0-055em);
+  --text-label-arrow-size: var(--primitive-px-24);
+  --text-label-arrow-line-height: var(--primitive-number-1);
+  --text-label-serial-compact-size: var(--primitive-px-8);
+  --text-heading-compact-size: clamp(
+    var(--primitive-px-28),
+    var(--primitive-vw-6-6),
+    var(--primitive-px-40)
+  );
+  --text-display-compact-size: clamp(
+    var(--primitive-px-58),
+    var(--primitive-vw-15),
+    var(--primitive-px-98)
+  );
+  --text-body-detail-compact-size: clamp(
+    var(--primitive-px-24),
+    var(--primitive-vw-6-5),
+    var(--primitive-px-36)
+  );
+  --text-display-contact-compact-size: var(--primitive-vw-14);
 }
 
 @media (max-width: 680px) {
   :root {
-    --rail: 20px;
-    --edge: 16px;
+    --layout-rail: var(--spacing-5);
+    --layout-edge: var(--spacing-4);
+    --text-caption-size: var(--primitive-px-10);
+    --text-caption-letter-spacing: var(--primitive-track-0-05em);
   }
 }

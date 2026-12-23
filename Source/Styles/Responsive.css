@@ -6,14 +6,14 @@
     aspect-ratio: 3.2/1;
   }
   .chapter .plate svg {
-    min-height: var(--size-44vw);
-    max-height: var(--size-900px);
+    min-height: var(--layout-media-height-min-wide);
+    max-height: var(--layout-media-height-max);
   }
   .third .plate svg {
-    min-height: var(--size-50vw);
+    min-height: var(--layout-media-height-min-third);
   }
   .intro p {
-    padding-right: var(--rail);
+    padding-right: var(--layout-rail);
   }
 }
 
@@ -22,55 +22,44 @@
     display: none;
   }
   .top {
-    padding-top: var(--size-16px);
+    padding-top: var(--spacing-4);
   }
   nav {
-    gap: var(--size-12px);
-  }
-  .mono,
-  figcaption,
-  .eyebrow,
-  nav,
-  .ruler,
-  .footer-meta,
-  .label,
-  summary {
-    font-size: var(--font-size-10px);
-    letter-spacing: var(--letter-spacing--05em);
+    gap: var(--spacing-3);
   }
   .intro {
-    grid-template-columns: var(--rail) 1fr;
-    gap: var(--size-16px) 0;
+    grid-template-columns: var(--layout-rail) 1fr;
+    gap: var(--spacing-4) 0;
   }
   .intro h2 {
-    font-size: var(--font-size-clamp-28px-6-6vw-40px);
+    font-size: var(--text-heading-compact-size);
   }
   .intro p {
     grid-column: 2;
     margin: 0;
-    max-width: var(--size-33ch);
+    max-width: var(--layout-intro-measure-compact);
   }
   .hero-art {
     padding: 0;
-    margin-top: var(--size-64px);
+    margin-top: var(--spacing-16);
   }
   .hero-art svg {
     aspect-ratio: 2/1;
     object-fit: cover;
   }
   .hero {
-    padding-bottom: var(--size-80px);
+    padding-bottom: var(--spacing-20);
   }
   .index {
-    margin: 0 0 var(--size-104px);
+    margin: 0 0 var(--spacing-26);
   }
   .chapter > .serial {
-    font-size: var(--font-size-8px);
-    left: var(--size-2px);
+    font-size: var(--text-label-serial-compact-size);
+    left: var(--layout-serial-compact-inset);
   }
   .chapter .name {
-    font-size: var(--font-size-clamp-58px-15vw-98px);
-    margin: var(--size-56px) 0 var(--size-32px);
+    font-size: var(--text-display-compact-size);
+    margin: var(--spacing-14) 0 var(--spacing-module);
   }
   .sect-label .minor,
   .caption .dim2 {
@@ -80,14 +69,14 @@
   .reversed .detail {
     display: flex;
     flex-direction: column;
-    gap: var(--size-20px);
+    gap: var(--spacing-5);
   }
   .detail p {
-    font-size: var(--font-size-clamp-24px-6-5vw-36px);
+    font-size: var(--text-body-detail-compact-size);
   }
   .chapter figure svg,
   .atlas figure svg {
-    min-height: var(--size-56vw);
+    min-height: var(--layout-media-height-min-compact);
   }
   .reversed .name {
     text-align: left;
@@ -95,23 +84,23 @@
   .about {
     display: flex;
     flex-direction: column;
-    gap: var(--size-52px);
-    margin: var(--size-44px) 0 var(--size-80px) var(--rail);
+    gap: var(--spacing-13);
+    margin: var(--spacing-11) 0 var(--spacing-20) var(--layout-rail);
   }
   .method {
     width: 100%;
   }
   .colophon {
-    padding-bottom: var(--size-64px);
+    padding-bottom: var(--spacing-16);
   }
   .atlas figure {
     margin-left: 0;
   }
   .end h2 {
-    font-size: var(--font-size-14vw);
+    font-size: var(--text-display-contact-compact-size);
   }
   .footer-meta {
-    gap: var(--size-12px);
+    gap: var(--spacing-3);
   }
 }
 
