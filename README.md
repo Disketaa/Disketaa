@@ -10,6 +10,8 @@ npm run build
 npm run preview
 ```
 
+On Windows, `npm run dev` restarts only a previously verified Disketaa Vite process registered in the project's Vite lock directory; it leaves other Node processes untouched. The default URL is http://127.0.0.1:5178/. Pass Vite options after `npm run dev --` (for example `--port 5180`); if an unrelated process holds the port or a previous process cannot be verified, the command fails without killing it. On other platforms close a previous dev terminal first. The Vite lock remains enabled.
+
 Vite HMR updates CSS and case data; the React plugin provides Fast Refresh for TSX components. `index.html` is intentionally lowercase because it is Vite's ordinary root document; standardized tool files, `public`, and `dist` follow tool conventions. All owned source names use PascalCase.
 
 See [Design](Docs/Design.md) and [AGENTS.md](AGENTS.md). Project media are illustrative placeholders for future case studies, not actual videos.
