@@ -34,19 +34,31 @@ function scan(
     const sign = limit.lowerIsWorse ? -1 : 1;
     const breaches = b.filter((n) => (n - baseline) * sign > allowance).length;
     if (!breaches) continue;
-    const change = current - baseline;
     const enough = deterministic || (a.length >= 2 && b.length >= 2 && breaches > now.length / 2);
+    const regression = enough && (current - baseline) * sign > allowance;
+    // A baseline's own tail is not a changed outlier. Only warn about samples
+    // worse than both the normal allowance and the worst observed baseline sample.
+    // The median/majority regression rule above is intentionally unchanged.
+    const baselineTail = sign * Math.max(...a.map((n) => n * sign));
+    const currentTail = sign * Math.max(...b.map((n) => n * sign));
+    const newSpikes = b.filter(
+      (n) => (n - baseline) * sign > allowance && (n - baselineTail) * sign > 0,
+    ).length;
+    if (!regression && !newSpikes) continue;
+    const before = regression ? baseline : baselineTail;
+    const after = regression ? current : currentTail;
+    const change = after - before;
     findings.push({
       profile,
       scenario,
       metric,
-      baseline,
-      current,
+      baseline: before,
+      current: after,
       change,
-      percent: baseline === 0 ? null : (change / baseline) * 100,
-      breaches,
+      percent: before === 0 ? null : (change / before) * 100,
+      breaches: regression ? breaches : newSpikes,
       repeats: now.length,
-      status: enough && change * sign > allowance ? 'regression' : 'warning',
+      status: regression ? 'regression' : 'warning',
     });
   }
 }
