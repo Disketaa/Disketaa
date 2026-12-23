@@ -2,9 +2,10 @@ import js from '@eslint/js';
 import ts from 'typescript-eslint';
 import hooks from 'eslint-plugin-react-hooks';
 import refresh from 'eslint-plugin-react-refresh';
+import reactPerf from 'eslint-plugin-react-perf';
 import prettier from 'eslint-config-prettier';
 export default ts.config(
-  { ignores: ['dist/**', 'node_modules/**'] },
+  { ignores: ['dist/**', 'node_modules/**', 'PerfResults/**'] },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
@@ -19,6 +20,7 @@ export default ts.config(
   },
   {
     files: ['Source/**/*.tsx'],
+    extends: [reactPerf.configs.flat.all],
     plugins: { 'react-hooks': hooks, 'react-refresh': refresh },
     rules: {
       'react-hooks/rules-of-hooks': 'error',

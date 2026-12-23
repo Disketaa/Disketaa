@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Production JavaScript (gzip)",
+    "path": "dist/assets/*.js",
+    "gzip": true,
+    "limit": "175 kB"
+  },
+  {
+    "name": "Production CSS (gzip)",
+    "path": "dist/assets/*.css",
+    "gzip": true,
+    "limit": "5 kB"
+  }
+]

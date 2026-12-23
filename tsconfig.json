@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["Source/**/*.ts", "Source/**/*.tsx", "vite.config.ts"]
+  "include": ["Source/**/*.ts", "Source/**/*.tsx", "vite.config.ts", "Tools/Performance/**/*.ts"]
 }

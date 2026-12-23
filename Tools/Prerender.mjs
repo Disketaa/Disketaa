@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
@@ -11,7 +11,7 @@ const vite = await createServer({
 });
 try {
   const { Portfolio } = await vite.ssrLoadModule('/Source/Components/Portfolio.tsx');
-  const path = new URL('../dist/index.html', import.meta.url);
+  const path = new URL('../dist/Index.html', import.meta.url);
   const html = await readFile(path, 'utf8');
   const empty = '<div id="root"></div>';
   if (!html.includes(empty))
@@ -23,6 +23,10 @@ try {
       () => '<div id="root">' + renderToString(createElement(Portfolio)) + '</div>',
     ),
   );
+  // Use a distinct intermediate name so case-only renames work on Windows too.
+  const temporary = new URL('../dist/PrerenderEntry.tmp', import.meta.url);
+  await rename(path, temporary);
+  await rename(temporary, new URL('../dist/index.html', import.meta.url));
 } finally {
   await vite.close();
 }
