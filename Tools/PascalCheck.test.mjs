@@ -12,6 +12,9 @@ test('PascalCheck accepts exact tool exceptions and rejects actual non-Pascal fi
   const files = [
     join(root, 'Index.html'),
     join(root, 'package.json'),
+    join(root, '.jscpd-baseline.json'),
+    join(root, '.jscpd.json'),
+    join(root, 'knip.json'),
     join(directory, 'Example.test.ts'),
   ];
   const invalid = join(directory, 'wrongName.ts');

@@ -1,0 +1,15 @@
+{
+  "minTokens": 80,
+  "minLines": 8,
+  "threshold": 20,
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/generated/**",
+    "**/ReactBits/**",
+    "**/.reports/**",
+    "**/.venv-fonts/**"
+  ],
+  "reporters": ["console", "json"],
+  "output": ".reports/jscpd"
+}

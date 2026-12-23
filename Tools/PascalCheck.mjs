@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 // Exact tool conventions, not a blanket exception for lowercase names.
 const rootExceptions = new Set([
   '.editorconfig',
+  '.jscpd-baseline.json',
+  '.jscpd.json',
   '.gitattributes',
   '.gitignore',
   '.prettierignore',
@@ -15,13 +17,23 @@ const rootExceptions = new Set([
   '.github',
   'components.json',
   'eslint.config.mjs',
+  'knip.json',
   'package.json',
   'package-lock.json',
   'stylelint.config.mjs',
   'tsconfig.json',
   'vite.config.ts',
 ]);
-const ignored = new Set(['.git', 'node_modules', 'dist', '.vite', 'PerfResults', '.DS_Store']);
+const ignored = new Set([
+  '.git',
+  'node_modules',
+  'dist',
+  '.vite',
+  '.venv-fonts',
+  '.reports',
+  'PerfResults',
+  '.DS_Store',
+]);
 
 export function checkNames(root) {
   const invalid = [];
