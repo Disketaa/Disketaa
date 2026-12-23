@@ -1,8 +1,16 @@
 import { open } from 'node:fs/promises';
-import type { CDPSession } from 'playwright';
+import type { CDPSession, Locator } from 'playwright';
 import { counters, evidence, framesMetrics, installProbe, scenarioMetrics } from './Metrics.ts';
 import type { ProbeWindow } from './Metrics.ts';
-import { caseLink, hoverOrTap, repeatInteraction, scroll, waitWindow } from './Scenarios.ts';
+import {
+  caseLink,
+  inputAtTarget,
+  interactionTarget,
+  prepareTarget,
+  repeatTarget,
+  scroll,
+  waitWindow,
+} from './Scenarios.ts';
 import type { Iteration, MeasureOptions, MetricMap, Scenario } from './Types.ts';
 
 async function saveTrace(session: CDPSession, path: string) {
@@ -149,23 +157,58 @@ export async function measureProfile({
           'Document fits the viewport',
         );
       }
-      await run(
+      const runInput = async (
+        name: string,
+        target: Locator | null,
+        kind: 'tap' | 'hover' | 'click',
+        reason: string,
+      ) => {
+        if (!target) {
+          skipped(name + '-prepare', reason);
+          skipped(name, reason);
+          return;
+        }
+        await run(
+          name + '-prepare',
+          async () => {
+            await prepareTarget(target);
+            return true;
+          },
+          '',
+        );
+        await run(
+          name,
+          async () => {
+            await inputAtTarget(page, target, kind);
+            await waitWindow(page, settings.scenarioMs);
+            return true;
+          },
+          '',
+        );
+      };
+      await runInput(
         profile.mobile ? 'touch-interaction' : 'hover-interaction',
-        async () => {
-          if (!(await hoverOrTap(page, profile.mobile))) return false;
-          await waitWindow(page, settings.scenarioMs);
-          return true;
-        },
+        await interactionTarget(page, profile.mobile),
+        profile.mobile ? 'tap' : 'hover',
         profile.mobile ? 'No visible touch disclosure' : 'No visible navigation link',
       );
       const link = await caseLink(page);
       if (!link) {
+        skipped('open-case-prepare', 'No separate case link');
         skipped(
           'open-case',
           'No same-origin, separate case URL in the work index/article; fragment links are not case navigation',
         );
         skipped('return-home', 'No separate case was opened');
       } else {
+        await run(
+          'open-case-prepare',
+          async () => {
+            await prepareTarget(link);
+            return true;
+          },
+          '',
+        );
         await run(
           'open-case',
           async () => {
@@ -177,7 +220,7 @@ export async function measureProfile({
                   (u.pathname !== home.pathname || u.search !== home.search),
                 { waitUntil: 'load' },
               ),
-              link.click(),
+              inputAtTarget(page, link, profile.mobile ? 'tap' : 'click'),
             ]);
             await waitWindow(page, settings.scenarioMs);
             return true;
@@ -202,15 +245,16 @@ export async function measureProfile({
           '',
         );
       }
-      await run(
-        'repeat-interaction',
-        async () => {
-          if (!(await repeatInteraction(page))) return false;
-          await waitWindow(page, settings.scenarioMs);
-          return true;
-        },
-        'No visible native disclosure',
-      );
+      // The first toggle can move layout. Reposition/settle independently before
+      // the second toggle, rather than allowing an implicit auto-scroll.
+      for (const step of [1, 2]) {
+        await runInput(
+          'repeat-interaction-' + String(step),
+          await repeatTarget(page),
+          profile.mobile ? 'tap' : 'click',
+          'No visible native disclosure',
+        );
+      }
       await run(
         'resource-stabilization',
         async () => {

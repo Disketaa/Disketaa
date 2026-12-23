@@ -98,7 +98,13 @@ async function run() {
       await saveJson(baselinePath, compact);
       console.log('Approved full baseline:', baselinePath, 'from', result.started, result.git);
     } else {
-      const baseline = await readRun(baselineInput ?? baselinePath);
+      const baseline = baselineInput
+        ? await readRun(baselineInput)
+        : await optionalRun(baselinePath);
+      if (!baseline)
+        throw new Error(
+          'No approved baseline for the current measurement protocol. Run a clean full benchmark and explicitly approve it with perf:baseline.',
+        );
       const c = compare(result, baseline);
       print(result, c, baseline);
       process.exitCode = c.status === 'regression' ? 1 : c.status === 'incompatible' ? 2 : 0;

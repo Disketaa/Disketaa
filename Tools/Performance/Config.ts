@@ -1,5 +1,5 @@
 import type { Profile, Settings } from './Types.ts';
-export const protocol = 'disketaa-interactions-v1';
+export const protocol = 'disketaa-interactions-v2';
 export const settings: Settings = { scenarioMs: 420, idleMs: 220 };
 export const profiles: Profile[] = [
   { name: 'Desktop', width: 1440, height: 900, cpuRate: 1, mobile: false },

@@ -16,6 +16,8 @@ type Task = Frame & { name: string; containers: string[] };
 type Animation = Frame & { scripts: Script[] };
 type Sample = {
   origin: number;
+  scrollYStart: number;
+  scrollYEnd: number;
   path: string;
   start: number;
   end: number;
@@ -31,6 +33,7 @@ export type ProbeWindow = Window & { __disketaaPerf: Probe };
 // Serialized into a clean browser context: keep the function self-contained.
 export function installProbe() {
   let start = performance.now();
+  let scrollYStart = window.scrollY;
   let prev: number | undefined;
   let frames: Frame[] = [];
   let tasks: Task[] = [];
@@ -91,6 +94,7 @@ export function installProbe() {
   (window as unknown as ProbeWindow).__disketaaPerf = {
     begin() {
       start = performance.now();
+      scrollYStart = window.scrollY;
       prev = undefined;
       frames = [];
       tasks = [];
@@ -101,6 +105,8 @@ export function installProbe() {
       for (const { observer, receive } of observers) receive(observer.takeRecords());
       return {
         origin: performance.timeOrigin,
+        scrollYStart,
+        scrollYEnd: window.scrollY,
         path: location.pathname,
         start,
         end: performance.now(),
@@ -169,6 +175,8 @@ export function evidence(s: Sample) {
     timeOrigin: s.origin,
     startMs: s.start,
     endMs: s.end,
+    scrollYStart: s.scrollYStart,
+    scrollYEnd: s.scrollYEnd,
     animationTimingSupported: s.animationTimingSupported,
     longTasksSupported: s.longTasksSupported,
     stack: null,
