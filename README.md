@@ -20,6 +20,8 @@ See [Design](Docs/Design.md) and [AGENTS.md](AGENTS.md). Project media are illus
 
 During edits, use the relevant granular command (for example `npm run lint:ts`, `npm run lint:css`, `npm run typecheck`, or `npm run test:design`). Use `npm run check:fast` for format, all lint checks, TypeScript and the regression suite. Before committing, run `npm run check`: the same checks plus Vite production build and prerender, with TypeScript checked once. Standalone `npm run build` still checks types.
 
+`npm run check:push` is the mandatory push/CI pipeline: format, ESLint/Stylelint/design checks, TypeScript, Knip, jscpd, tests and production build. Use `npm run deadcode` and `npm run duplicates` separately for focused analysis. Knip entry points cover the Vite/React entry, npm scripts, prerender and tests. jscpd scans TS, TSX, JavaScript, CSS and Python, ignores dependencies/build/generated/React Bits directories, and fails on clones absent from `.jscpd-baseline.json`.
+
 Keep meaningful regression tests for real high-risk failures and key invariants, parameterizing equivalent scenarios rather than copying cases to increase coverage. Measure command wall times; aim for tests within 5 seconds and full check within 30 seconds. If these targets are exceeded, explain and profile first rather than removing necessary tests or validation. Verify visual behavior separately in the browser.
 
 ## Commit subjects
@@ -28,6 +30,14 @@ Keep meaningful regression tests for real high-risk failures and key invariants,
 
 ## Push checks
 
-The repository-local `.githooks/pre-push` hook rejects branch pushes when the outgoing commit is not the checked-out HEAD, the checkout is dirty, or format/lint checks fail. It reports the failing stage and a recovery command without modifying files. Install dependencies through `npm ci` (which also enables the hooks) and ensure Node.js/npm are on PATH for GitHub Desktop and terminals. Run the full check before committing; the push hook does not repeat the build or test suite.
+The repository-local `.githooks/pre-push` hook rejects branch pushes when the outgoing commit is not the checked-out HEAD, the checkout is dirty, or `npm run check:push` fails. It reports the failing stage and a recovery command without modifying files. Install dependencies through `npm ci` (which also enables the hooks) and ensure Node.js/npm are on PATH for GitHub Desktop and terminals. Any nonzero check exit code rejects the push; do not use `--no-verify`.
 
-This guard checks branch snapshots from the current checkout; tag-only pushes and ref removals are outside that scope. It is local protection, not GitHub server-side enforcement: a clone without installed hooks or a push with `--no-verify` can bypass it.
+This guard checks branch snapshots from the current checkout; tag-only pushes and ref removals are outside that scope. It is local protection, not GitHub server-side enforcement: a clone without installed hooks or a push with `--no-verify` can bypass it. The `Quality / check:push` GitHub Actions workflow runs the same pipeline after `npm ci` on `main` pushes and pull requests. A workflow alone does not block a push until its status check is required.
+
+To require it in GitHub, open **Settings → Branches → Branch protection rules → Add rule** (or **Rulesets**), select `main`, enable **Require status checks to pass before merging**, choose `Quality / check:push`, and save. Repository admin permission is required. This was not configurable from the current unauthenticated environment.
+
+## Font preparation
+
+`npm run fonts` analyzes characters in the React/CSS/SVG sources. Put reviewed TTF/OTF originals in `Source/Assets/Fonts/Originals` and record the license plus explicit modification/redistribution permission in `Source/Assets/Fonts/LICENSES.md`. The command creates an isolated `.venv-fonts` environment when needed and writes WOFF2 files to `Source/Assets/Fonts/Prepared`; originals are never overwritten. It preserves Latin, Cyrillic, digits, common interface ranges and all OpenType layout features. Font processing is manual, not part of `check:push`.
+
+`npm run react:diagnose` runs static React Doctor checks with telemetry and supply-chain scanning disabled. It does not add a runtime overlay or diagnostic code to the production bundle. React Scan's visual rerender diagnostics remain optional development tooling, not a push requirement.

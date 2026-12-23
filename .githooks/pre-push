@@ -25,5 +25,4 @@ status=$(git status --porcelain --untracked-files=normal) || reject "Cannot insp
 [ -z "$status" ] || reject "Working tree is not clean. Commit or remove unrelated changes before pushing."
 command -v npm >/dev/null 2>&1 || reject "npm is not on PATH. Install Node.js and restart GitHub Desktop or your terminal."
 
-npm run format:check || reject "Formatting check failed. Run npm run format, review and commit the changes, then retry."
-npm run lint || reject "Lint failed. Fix the errors above, run npm run lint, and commit the fixes before retrying."
+npm run check:push || reject "Mandatory checks failed. Review the failing stage above, fix it, and commit the changes before retrying."
