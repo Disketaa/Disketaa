@@ -1,0 +1,125 @@
+@media (min-width: 1000px) {
+  .hero-art {
+    max-width: 94%;
+  }
+  .hero-art svg {
+    aspect-ratio: 3.2/1;
+  }
+  .chapter .plate svg {
+    min-height: var(--size-44vw);
+    max-height: var(--size-900px);
+  }
+  .third .plate svg {
+    min-height: var(--size-50vw);
+  }
+  .intro p {
+    padding-right: var(--rail);
+  }
+}
+
+@media (max-width: 680px) {
+  .top .edition .year {
+    display: none;
+  }
+  .top {
+    padding-top: var(--size-16px);
+  }
+  nav {
+    gap: var(--size-12px);
+  }
+  .mono,
+  figcaption,
+  .eyebrow,
+  nav,
+  .ruler,
+  .footer-meta,
+  .label,
+  summary {
+    font-size: var(--font-size-10px);
+    letter-spacing: var(--letter-spacing--05em);
+  }
+  .intro {
+    grid-template-columns: var(--rail) 1fr;
+    gap: var(--size-16px) 0;
+  }
+  .intro h2 {
+    font-size: var(--font-size-clamp-28px-6-6vw-40px);
+  }
+  .intro p {
+    grid-column: 2;
+    margin: 0;
+    max-width: var(--size-33ch);
+  }
+  .hero-art {
+    padding: 0;
+    margin-top: var(--size-64px);
+  }
+  .hero-art svg {
+    aspect-ratio: 2/1;
+    object-fit: cover;
+  }
+  .hero {
+    padding-bottom: var(--size-80px);
+  }
+  .index {
+    margin: 0 0 var(--size-104px);
+  }
+  .chapter > .serial {
+    font-size: var(--font-size-8px);
+    left: var(--size-2px);
+  }
+  .chapter .name {
+    font-size: var(--font-size-clamp-58px-15vw-98px);
+    margin: var(--size-56px) 0 var(--size-32px);
+  }
+  .sect-label .minor,
+  .caption .dim2 {
+    display: none;
+  }
+  .detail,
+  .reversed .detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-20px);
+  }
+  .detail p {
+    font-size: var(--font-size-clamp-24px-6-5vw-36px);
+  }
+  .chapter figure svg,
+  .atlas figure svg {
+    min-height: var(--size-56vw);
+  }
+  .reversed .name {
+    text-align: left;
+  }
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-52px);
+    margin: var(--size-44px) 0 var(--size-80px) var(--rail);
+  }
+  .method {
+    width: 100%;
+  }
+  .colophon {
+    padding-bottom: var(--size-64px);
+  }
+  .atlas figure {
+    margin-left: 0;
+  }
+  .end h2 {
+    font-size: var(--font-size-14vw);
+  }
+  .footer-meta {
+    gap: var(--size-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
