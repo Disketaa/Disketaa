@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { families, presets, weights } from './Fonts.ts';
+import { otherFamilies, pixelFamilies, presets, weights } from './Fonts.ts';
 import type { RoleSettings, Selection } from './TypographyTokens.ts';
 import { useTypography } from './UseTypography.ts';
 import './Playground.css';
@@ -124,11 +124,20 @@ function RoleEditor({ label, role, onChange }: RoleEditorProps) {
           Family
           <select value={role.family} onChange={changeFamily}>
             <option value="Site default">Site default</option>
-            {families.map((family) => (
-              <option key={family} value={family}>
-                {family}
-              </option>
-            ))}
+            <optgroup label="Pixel fonts">
+              {pixelFamilies.map((family) => (
+                <option key={family} value={family}>
+                  {family}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Other fonts">
+              {otherFamilies.map((family) => (
+                <option key={family} value={family}>
+                  {family}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
         <label>

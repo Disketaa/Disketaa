@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { presets, families, weights, loadFont } from '../Source/Debug/Fonts.ts';
+import {
+  presets,
+  families,
+  pixelFamilies,
+  otherFamilies,
+  weights,
+  loadFont,
+} from '../Source/Debug/Fonts.ts';
 
 test('all ten presets use supported family/weight pairs', () => {
   assert.deepEqual(
@@ -18,6 +25,13 @@ test('all ten presets use supported family/weight pairs', () => {
       'Brutalist',
     ],
   );
+  assert.equal(pixelFamilies.length, 10);
+  assert.equal(new Set([...pixelFamilies, ...otherFamilies]).size, families.length);
+  for (const family of pixelFamilies) {
+    assert.ok(families.includes(family));
+    assert.ok(!otherFamilies.includes(family));
+    assert.ok(weights(family).includes(400));
+  }
   for (const { heading, headingWeight, body, bodyWeight } of presets) {
     for (const [family, weight] of [
       [heading, headingWeight],

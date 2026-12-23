@@ -53,9 +53,31 @@ const supportedWeights = new Map<string, readonly number[]>([
   ['Space Mono', [400, 700]],
   ['Bodoni Moda', [400, 500, 600, 700, 800, 900]],
   ['Archivo Black', [400]],
+  ['Press Start 2P', [400]],
+  ['VT323', [400]],
+  ['Tiny5', [400]],
+  ['Micro 5', [400]],
+  ['DotGothic16', [400]],
+  ['Jersey 10', [400]],
+  ['Handjet', [100, 200, 300, 400, 500, 600, 700, 800, 900]],
+  ['Jacquard 12', [400]],
 ]);
 
 export const families: readonly string[] = [...supportedWeights.keys()].sort();
+
+export const pixelFamilies: readonly string[] = [
+  'Pixelify Sans',
+  'Silkscreen',
+  'Press Start 2P',
+  'VT323',
+  'Tiny5',
+  'Micro 5',
+  'DotGothic16',
+  'Jersey 10',
+  'Handjet',
+  'Jacquard 12',
+].sort();
+export const otherFamilies = families.filter((family) => !pixelFamilies.includes(family));
 
 export function weights(family: string): readonly number[] {
   return supportedWeights.get(family) ?? [];
