@@ -720,7 +720,7 @@
   "$dynamicReferences": {
     "Source/Debug/TypographyTokens.ts": [
       {
-        "reason": "Dev-only typography preview reads, applies, exports and exactly restores the registered semantic role properties. Explicit Heading selections preview the SVG wordmark family and weight; default and reset restore the original mark. Independent heading variants cannot inherit a changed body face.",
+        "reason": "Dev-only typography preview reads, applies, exports and exactly restores the registered semantic role properties. An independent Wordmark role previews SVG family, weight, size and tracking; default and reset restore the original mark. Independent heading variants cannot inherit a changed body face.",
         "tokens": [
           "--font-display-contact",
           "--font-heading-contact",
@@ -767,6 +767,8 @@
           "--text-heading-size",
           "--text-heading-weight",
           "--text-wordmark-family",
+          "--text-wordmark-letter-spacing",
+          "--text-wordmark-size",
           "--text-wordmark-weight"
         ]
       }

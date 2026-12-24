@@ -9,6 +9,8 @@ import {
 } from '../Source/Debug/Fonts.ts';
 import { normalizeColor, resolveColor } from '../Source/Debug/ColorTokens.ts';
 import { validColorSelection } from '../Source/Debug/UseColors.ts';
+import { defaultRole } from '../Source/Debug/TypographyTokens.ts';
+import { parseTypographySelection } from '../Source/Debug/UseTypography.ts';
 import {
   defaultPixelScannerSettings,
   isPixelSize,
@@ -37,6 +39,21 @@ test('heading offers wordmark and body offers ten local Cyrillic previews', asyn
   assert.deepEqual(weights('IBM Plex Sans'), [100, 200, 300, 400, 500, 600, 700]);
 });
 
+test('typography restores an independent wordmark and migrates two-role previews', () => {
+  const heading = { ...defaultRole, family: 'Inter', weight: 600, scale: 1.2 };
+  const body = { ...defaultRole, family: 'Manrope', weight: 400 };
+  const wordmark = { ...defaultRole, family: 'Literata', weight: 700, scale: 0.9, tracking: 0.02 };
+  assert.deepEqual(parseTypographySelection({ heading, body, wordmark }), {
+    heading,
+    body,
+    wordmark,
+  });
+  assert.deepEqual(parseTypographySelection({ heading, body }), {
+    heading,
+    body,
+    wordmark: { ...defaultRole, family: 'Inter', weight: 600 },
+  });
+});
 test('local font requests share pending and loaded promises; failures permit retry', async (t) => {
   const requests = [];
   const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');

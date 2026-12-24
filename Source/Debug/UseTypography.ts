@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { bodyFamilies, families, loadFont, weights } from './Fonts.ts';
-import { createTypographyTokens } from './TypographyTokens.ts';
+import { createTypographyTokens, defaultRole } from './TypographyTokens.ts';
 import type { RoleSettings, Selection } from './TypographyTokens.ts';
 
 const storageKey = 'disketaa:design-playground:typography:v2';
@@ -39,17 +39,24 @@ function removeLegacyFontLinks(): void {
   }
 }
 
+export function parseTypographySelection(value: unknown): Selection | null {
+  if (!record(value) || !validRole(value.heading, families) || !validRole(value.body, bodyFamilies))
+    return null;
+  // Older two-role previews linked the wordmark to Heading, but retained its size and tracking.
+  const wordmark = validRole(value.wordmark, families)
+    ? value.wordmark
+    : value.wordmark === undefined
+      ? { ...defaultRole, family: value.heading.family, weight: value.heading.weight }
+      : defaultRole;
+  return { heading: value.heading, body: value.body, wordmark };
+}
 function saved(): Selection | null {
   try {
     localStorage.removeItem(previousStorageKey);
     const raw = localStorage.getItem(storageKey);
     if (!raw) return null;
     const value: unknown = JSON.parse(raw);
-    return record(value) &&
-      validRole(value.heading, families) &&
-      validRole(value.body, bodyFamilies)
-      ? { heading: value.heading, body: value.body }
-      : null;
+    return parseTypographySelection(value);
   } catch {
     return null;
   }
@@ -72,12 +79,18 @@ export function useTypography() {
   const [status, setStatus] = useState('Site defaults');
   const choose = useCallback((next: Selection) => {
     const view = tokens.current;
-    if (!view || !validRole(next.heading, families) || !validRole(next.body, bodyFamilies)) return;
+    if (
+      !view ||
+      !validRole(next.heading, families) ||
+      !validRole(next.body, bodyFamilies) ||
+      !validRole(next.wordmark, families)
+    )
+      return;
     const revision = ++request.current;
     setSelection(next);
     setStatus('Loading fonts…');
     void Promise.all(
-      [next.heading, next.body]
+      [next.heading, next.body, next.wordmark]
         .filter((role) => role.family !== 'Site default')
         .map((role) => loadFont(role.family, role.weight)),
     )

@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react';
 import { bodyFamilies, families, weights, wordmarkFamily } from './Fonts.ts';
 import { colorTokens } from './ColorTokens.ts';
 import type { ColorToken } from './ColorTokens.ts';
+import { defaultRole } from './TypographyTokens.ts';
 import type { RoleSettings } from './TypographyTokens.ts';
 import { useColors } from './UseColors.ts';
 import { useTypography } from './UseTypography.ts';
@@ -11,24 +12,23 @@ import { PixelScannerPanel } from './PixelScannerPanel.tsx';
 import { usePixelScannerDebug } from './UsePixelScanner.ts';
 import './Playground.css';
 
-const defaultRole: RoleSettings = {
-  family: 'Site default',
-  weight: 0,
-  scale: 1,
-  tracking: 0,
-  leading: 1,
-};
-
 const ORIGINAL_WEIGHTS = [0, 400, 700];
 
 type RoleEditorProps = {
   label: string;
   availableFamilies: readonly string[];
+  showLeading?: boolean;
   role: RoleSettings;
   onChange: (role: RoleSettings) => void;
 };
 
-function RoleEditor({ label, role, onChange, availableFamilies }: RoleEditorProps) {
+function RoleEditor({
+  label,
+  role,
+  onChange,
+  availableFamilies,
+  showLeading = true,
+}: RoleEditorProps) {
   function changeFamily(event: ChangeEvent<HTMLSelectElement>) {
     const family = event.currentTarget.value;
     if (family === 'Site default') {
@@ -111,22 +111,24 @@ function RoleEditor({ label, role, onChange, availableFamilies }: RoleEditorProp
         description={trackingDescription}
         onChange={changeTracking}
       />
-      <Metric
-        label="Line height"
-        min={0.5}
-        max={1.5}
-        step={0.05}
-        value={role.leading}
-        description={leadingDescription}
-        onChange={changeLeading}
-      />
+      {showLeading && (
+        <Metric
+          label="Line height"
+          min={0.5}
+          max={1.5}
+          step={0.05}
+          value={role.leading}
+          description={leadingDescription}
+          onChange={changeLeading}
+        />
+      )}
     </fieldset>
   );
 }
 
 function Typography() {
   const { selection, status, choose, reset, copy } = useTypography();
-  const editor = selection ?? { heading: defaultRole, body: defaultRole };
+  const editor = selection ?? { heading: defaultRole, body: defaultRole, wordmark: defaultRole };
 
   function changeHeading(heading: RoleSettings) {
     choose({ ...editor, heading });
@@ -134,6 +136,10 @@ function Typography() {
 
   function changeBody(body: RoleSettings) {
     choose({ ...editor, body });
+  }
+
+  function changeWordmark(wordmark: RoleSettings) {
+    choose({ ...editor, wordmark });
   }
 
   function copyCss() {
@@ -161,6 +167,13 @@ function Typography() {
           role={editor.body}
           onChange={changeBody}
           availableFamilies={bodyFamilies}
+        />
+        <RoleEditor
+          label="Wordmark"
+          role={editor.wordmark}
+          onChange={changeWordmark}
+          availableFamilies={families}
+          showLeading={false}
         />
       </div>
       <div className="debug-playground-actions">

@@ -11,6 +11,15 @@ export type RoleSettings = {
 export type Selection = {
   heading: RoleSettings;
   body: RoleSettings;
+  wordmark: RoleSettings;
+};
+
+export const defaultRole: RoleSettings = {
+  family: 'Site default',
+  weight: 0,
+  scale: 1,
+  tracking: 0,
+  leading: 1,
 };
 
 const headingTokens = {
@@ -68,6 +77,14 @@ const bodyTokens = {
   ],
 } as const;
 
+const wordmarkTokens = {
+  family: ['--text-wordmark-family'],
+  weight: ['--text-wordmark-weight'],
+  size: ['--text-wordmark-size'],
+  tracking: ['--text-wordmark-letter-spacing'],
+  leading: [],
+} as const;
+
 type RoleTokens = {
   readonly [key in keyof typeof headingTokens]: readonly string[];
 };
@@ -100,8 +117,7 @@ export function createTypographyTokens(): TypographyController {
   const names = [
     ...Object.values(headingTokens).flat(),
     ...Object.values(bodyTokens).flat(),
-    '--text-wordmark-family',
-    '--text-wordmark-weight',
+    ...Object.values(wordmarkTokens).flat(),
     '--font-heading-index',
     '--font-heading-contact',
     '--font-display-contact',
@@ -149,20 +165,7 @@ export function createTypographyTokens(): TypographyController {
     role(headingTokens, selection.heading, isPixelHeading(selection.heading.family));
     role(bodyTokens, selection.body);
 
-    // An explicit Heading preview also previews the wordmark; default/reset preserves the original logo.
-    const previewWordmark = selection.heading.family !== 'Site default';
-    values.set(
-      '--text-wordmark-family',
-      previewWordmark
-        ? (values.get('--text-heading-family') ?? read('--text-wordmark-family'))
-        : read('--text-wordmark-family'),
-    );
-    values.set(
-      '--text-wordmark-weight',
-      previewWordmark
-        ? (values.get('--text-heading-weight') ?? read('--text-wordmark-weight'))
-        : read('--text-wordmark-weight'),
-    );
+    role(wordmarkTokens, selection.wordmark);
     // Variants normally share body/wordmark values. Use the independent Heading choice
     // without changing the original relative typography rhythm.
     const headingLeading = scaled(read('--text-body-line-height'), selection.heading.leading);
