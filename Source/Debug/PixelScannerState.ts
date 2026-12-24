@@ -68,12 +68,9 @@ function validSettings(value: unknown): value is PixelScannerSettings {
 }
 
 export function validState(value: unknown): value is PersistedPixelScannerState {
-  return (
-    record(value) &&
-    value.version === 1 &&
-    validSettings(value) &&
-    (value.defaults === undefined || validSettings(value.defaults))
-  );
+  if (!record(value) || value.version !== 1) return false;
+  const defaults = value.defaults;
+  return validSettings(value) && (defaults === undefined || validSettings(defaults));
 }
 
 function rebase<T extends object>(saved: T, previous: T, current: T): T {

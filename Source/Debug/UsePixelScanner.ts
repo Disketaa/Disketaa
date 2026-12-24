@@ -19,7 +19,9 @@ export function usePixelScanner(): PixelScannerSettings {
 export function usePixelScannerDebug(): void {
   useEffect(() => {
     updatePixelScannerSettings(loadState());
-    const persist = () => persistState(getPixelScannerSettings());
+    const persist = () => {
+      persistState(getPixelScannerSettings());
+    };
     persist();
     return subscribePixelScannerSettings(persist);
   }, []);
