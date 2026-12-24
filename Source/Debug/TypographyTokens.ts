@@ -1,5 +1,3 @@
-import { wordmarkFamily } from './Fonts.ts';
-
 export type RoleSettings = {
   family: string;
   weight: number;
@@ -106,8 +104,8 @@ function tracked(value: string, offset: number) {
   return `calc(${baseline} + ${String(offset)}em)`;
 }
 
-function isPixelHeading(family: string) {
-  return family === 'Site default' || family === 'Tinylorder';
+function isPixelFont(family: string, defaultPixel = false) {
+  return family === 'Tinylorder' || (defaultPixel && family === 'Site default');
 }
 
 export function createTypographyTokens(): TypographyController {
@@ -143,34 +141,33 @@ export function createTypographyTokens(): TypographyController {
   function declarations(selection: Selection) {
     const values = new Map<string, string>();
     function role(tokens: RoleTokens, settings: RoleSettings, pixelGrid = false) {
-      const family =
-        settings.family === wordmarkFamily
-          ? read('--text-wordmark-family')
-          : `${JSON.stringify(settings.family)}, sans-serif`;
+      const family = `${JSON.stringify(settings.family)}, sans-serif`;
       tokens.family.forEach((name) =>
         values.set(name, settings.family === 'Site default' ? read(name) : family),
       );
       tokens.weight.forEach((name) =>
-        values.set(name, pixelGrid || settings.weight === 0 ? read(name) : String(settings.weight)),
+        values.set(
+          name,
+          pixelGrid ? '400' : settings.weight === 0 ? read(name) : String(settings.weight),
+        ),
       );
       tokens.size.forEach((name) =>
         values.set(name, scaled(read(name), settings.scale, pixelGrid)),
       );
       tokens.tracking.forEach((name) =>
-        values.set(name, pixelGrid ? read(name) : tracked(read(name), settings.tracking)),
+        values.set(name, pixelGrid ? 'normal' : tracked(read(name), settings.tracking)),
       );
       tokens.leading.forEach((name) => values.set(name, scaled(read(name), settings.leading)));
     }
 
-    role(headingTokens, selection.heading, isPixelHeading(selection.heading.family));
-    role(bodyTokens, selection.body);
+    role(headingTokens, selection.heading, isPixelFont(selection.heading.family));
+    role(bodyTokens, selection.body, isPixelFont(selection.body.family, true));
 
-    role(wordmarkTokens, selection.wordmark);
+    role(wordmarkTokens, selection.wordmark, isPixelFont(selection.wordmark.family));
     // Variants normally share body/wordmark values. Use the independent Heading choice
     // without changing the original relative typography rhythm.
     const headingLeading = scaled(read('--text-body-line-height'), selection.heading.leading);
-    const contactWeight =
-      selection.heading.weight === 0 ? read('--text-body-weight') : 'var(--text-heading-weight)';
+    const contactWeight = 'var(--text-heading-weight)';
     const displayContactWeight = 'var(--text-display-weight)';
     values.set(
       '--font-heading-index',
@@ -190,10 +187,12 @@ export function createTypographyTokens(): TypographyController {
   return {
     apply(selection) {
       for (const [name, value] of declarations(selection)) style.setProperty(name, value);
-      root.toggleAttribute('data-debug-heading-plain', !isPixelHeading(selection.heading.family));
+      root.toggleAttribute('data-debug-heading-pixel', isPixelFont(selection.heading.family));
+      root.toggleAttribute('data-debug-body-plain', !isPixelFont(selection.body.family, true));
     },
     reset() {
-      root.removeAttribute('data-debug-heading-plain');
+      root.removeAttribute('data-debug-heading-pixel');
+      root.removeAttribute('data-debug-body-plain');
       for (const [name, previous] of original) {
         if (previous.value) style.setProperty(name, previous.value, previous.priority);
         else style.removeProperty(name);

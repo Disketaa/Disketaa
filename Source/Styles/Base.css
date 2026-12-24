@@ -10,6 +10,7 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font: var(--font-body);
+  font-synthesis: none;
   letter-spacing: var(--text-body-letter-spacing);
 }
 ::selection {
@@ -62,10 +63,9 @@ summary {
   pointer-events: none;
 }
 
-/* Only approved Tinylorder text, not its surrounding background or media. */
-:root:not([data-debug-heading-plain]) .pixel-text {
-  font-weight: normal;
-  font-synthesis: none;
+/* Keep the alpha threshold on pixel text, not Onest headings, media or containers. */
+:root[data-debug-heading-pixel] .pixel-text,
+:root:not([data-debug-body-plain]) main p {
   filter: url('#pixel-crisp');
 }
 

@@ -10,8 +10,7 @@
     "**/.reports/**",
     "**/.venv-fonts/**",
     "**/Source/Assets/Media/**",
-    "**/Source/Assets/Fonts/OnestOFL.txt",
-    "**/Source/Assets/Fonts/SilkscreenOFL.txt"
+    "**/Source/Assets/Fonts/OnestOFL.txt"
   ],
   "reporters": ["console", "json"],
   "output": ".reports/jscpd"

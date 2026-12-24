@@ -55,11 +55,12 @@
     overflow: hidden;
     min-height: 0;
     max-height: 100%;
-    font-family: var(--text-heading-family);
-    font-weight: var(--text-heading-weight);
-    font-size: var(--text-heading-timeline-size);
-    line-height: var(--text-heading-line-height);
+    font-family: var(--text-timeline-family);
+    font-weight: var(--text-timeline-weight);
+    font-size: var(--text-timeline-size);
+    line-height: var(--text-timeline-line-height);
     letter-spacing: normal;
+    filter: url('#pixel-crisp');
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;

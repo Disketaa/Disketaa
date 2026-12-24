@@ -86,7 +86,7 @@ export async function main() {
     console.log('No font originals found. Add TTF/OTF files to Source/Assets/Fonts/Originals.');
     return;
   }
-  // Keep archived originals but prepare only the explicitly approved active faces.
+  // Prepare only the explicitly approved active faces.
   const inputs = ['Onest.ttf', 'Tinylorder.ttf'].map((name) => join(originals, name));
   for (const input of inputs) {
     if (!existsSync(input)) throw new Error('Missing active font original: ' + input);

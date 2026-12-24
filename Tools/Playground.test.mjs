@@ -1,12 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import {
-  bodyFamilies,
-  families,
-  weights,
-  loadFont,
-  wordmarkFamily,
-} from '../Source/Debug/Fonts.ts';
+import { families, weights, loadFont } from '../Source/Debug/Fonts.ts';
 import { normalizeColor, resolveColor } from '../Source/Debug/ColorTokens.ts';
 import { validColorSelection } from '../Source/Debug/UseColors.ts';
 import { defaultRole } from '../Source/Debug/TypographyTokens.ts';
@@ -24,35 +18,27 @@ import {
   validState,
 } from '../Source/Debug/PixelScannerState.ts';
 
-test('heading offers wordmark and body offers ten local Cyrillic previews', async () => {
-  assert.deepEqual(families, ['Onest', 'Tinylorder', wordmarkFamily, ...bodyFamilies.slice(2)]);
-  assert.deepEqual(weights(wordmarkFamily), [400, 700]);
-  assert.ok(!bodyFamilies.includes(wordmarkFamily));
-  await loadFont(wordmarkFamily, 700);
+test('the three typography roles offer only the two approved local fonts', () => {
+  assert.deepEqual(families, ['Onest', 'Tinylorder']);
   assert.deepEqual(weights('Tinylorder'), [400]);
   assert.deepEqual(weights('Onest'), [100, 200, 300, 400, 500, 600, 700, 800, 900]);
-  assert.deepEqual(weights('Pixelify Sans'), []);
-  assert.equal(bodyFamilies.length, 12);
-  assert.equal(new Set(bodyFamilies).size, bodyFamilies.length);
-  for (const family of bodyFamilies.slice(2)) assert.ok(weights(family).includes(400));
-  assert.deepEqual(weights('Golos Text'), [400, 500, 600, 700, 800, 900]);
-  assert.deepEqual(weights('IBM Plex Sans'), [100, 200, 300, 400, 500, 600, 700]);
+  assert.deepEqual(weights('Golos Text'), []);
 });
 
-test('typography restores an independent wordmark and migrates two-role previews', () => {
-  const heading = { ...defaultRole, family: 'Inter', weight: 600, scale: 1.2 };
-  const body = { ...defaultRole, family: 'Manrope', weight: 400 };
-  const wordmark = { ...defaultRole, family: 'Literata', weight: 700, scale: 0.9, tracking: 0.02 };
+test('typography restores three independent roles and rejects old experimental selections', () => {
+  const heading = { ...defaultRole, family: 'Onest', weight: 800, scale: 1.2 };
+  const body = { ...defaultRole, family: 'Tinylorder', weight: 400 };
+  const wordmark = { ...defaultRole, family: 'Onest', weight: 900, scale: 0.9, tracking: 0.02 };
   assert.deepEqual(parseTypographySelection({ heading, body, wordmark }), {
     heading,
     body,
     wordmark,
   });
-  assert.deepEqual(parseTypographySelection({ heading, body }), {
-    heading,
-    body,
-    wordmark: { ...defaultRole, family: 'Inter', weight: 600 },
-  });
+  assert.equal(parseTypographySelection({ heading, body }), null);
+  assert.equal(
+    parseTypographySelection({ heading, body: { ...body, family: 'Inter' }, wordmark }),
+    null,
+  );
 });
 test('local font requests share pending and loaded promises; failures permit retry', async (t) => {
   const requests = [];

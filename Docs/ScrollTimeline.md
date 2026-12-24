@@ -29,6 +29,6 @@ The owner approved a 6 kB aggregate CSS budget, retaining 5 kB for main CSS and 
 
 ## Final integrated design
 
-The final six-section timeline omits Wallpaper Engine and Pixel Studies, auto-resolves the seven owner-provided SVG filenames, uses 14 px pixel-art masks and 16 px Silkscreen, and shows a compact label when the full label cannot fit. A short icon-bearing segment shows the icon alone, retaining the complete label in title/aria-label. Active state uses only the shared color transition; progress-strip UI was intentionally removed by the owner after visual review.
+The final six-section timeline omits Wallpaper Engine and Pixel Studies, auto-resolves the seven owner-provided SVG filenames, uses 14 px pixel-art masks and 14 px Tinylorder, pinned independently of Heading and Body, and shows a compact label when the full label cannot fit. A short icon-bearing segment shows the icon alone, retaining the complete label in title/aria-label. Active state uses only the shared color transition; progress-strip UI was intentionally removed by the owner after visual review.
 
 Final integrated quick run: PerfResults/Run-2026-12-24T00-42-40-339Z-f62effb0.json, 43.9 s, exit 0. Desktop P95/P99 5.6/11.1 ms, frames >33 ms 2.5; Mobile 5.7/58.3 ms, frames >33 ms 13.5. JS/CSS gzip 139280/5426 B. This is diagnostic only; the changed page content prevents attributing the difference to ScrollTimeline alone. Full check:push passed in 17.894 s before the final compact-label fallback. Final push gate will recheck the complete committed snapshot.

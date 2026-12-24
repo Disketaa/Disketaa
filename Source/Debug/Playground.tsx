@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { bodyFamilies, families, weights, wordmarkFamily } from './Fonts.ts';
+import { families, weights } from './Fonts.ts';
 import { colorTokens } from './ColorTokens.ts';
 import type { ColorToken } from './ColorTokens.ts';
 import { defaultRole } from './TypographyTokens.ts';
@@ -12,7 +12,8 @@ import { PixelScannerPanel } from './PixelScannerPanel.tsx';
 import { usePixelScannerDebug } from './UsePixelScanner.ts';
 import './Playground.css';
 
-const ORIGINAL_WEIGHTS = [0, 400, 700];
+const ORIGINAL_WEIGHTS = [0, ...weights('Onest')];
+const PIXEL_ORIGINAL_WEIGHTS = [0, 400];
 
 type RoleEditorProps = {
   label: string;
@@ -36,7 +37,8 @@ function RoleEditor({
       return;
     }
     const availableWeights = weights(family);
-    const targetWeight = family === wordmarkFamily ? 700 : role.weight || 400;
+    const targetWeight =
+      role.weight || (label === 'Heading' ? 800 : label === 'Wordmark' ? 900 : 400);
     const weight = availableWeights.reduce(
       (nearest, candidate) =>
         Math.abs(candidate - targetWeight) < Math.abs(nearest - targetWeight) ? candidate : nearest,
@@ -83,13 +85,16 @@ function RoleEditor({
         <label>
           Weight
           <select value={role.weight} onChange={changeWeight}>
-            {(role.family === 'Site default' ? ORIGINAL_WEIGHTS : weights(role.family)).map(
-              (weight) => (
-                <option key={weight} value={weight}>
-                  {weight === 0 ? 'Original' : weight}
-                </option>
-              ),
-            )}
+            {(role.family === 'Site default'
+              ? label === 'Body'
+                ? PIXEL_ORIGINAL_WEIGHTS
+                : ORIGINAL_WEIGHTS
+              : weights(role.family)
+            ).map((weight) => (
+              <option key={weight} value={weight}>
+                {weight === 0 ? 'Original' : weight}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -166,7 +171,7 @@ function Typography() {
           label="Body"
           role={editor.body}
           onChange={changeBody}
-          availableFamilies={bodyFamilies}
+          availableFamilies={families}
         />
         <RoleEditor
           label="Wordmark"

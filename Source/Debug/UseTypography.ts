@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { bodyFamilies, families, loadFont, weights } from './Fonts.ts';
-import { createTypographyTokens, defaultRole } from './TypographyTokens.ts';
+import { families, loadFont, weights } from './Fonts.ts';
+import { createTypographyTokens } from './TypographyTokens.ts';
 import type { RoleSettings, Selection } from './TypographyTokens.ts';
 
-const storageKey = 'disketaa:design-playground:typography:v2';
-const previousStorageKey = 'disketaa:design-playground:typography:v1';
+const storageKey = 'disketaa:design-playground:typography:v3';
+const previousStorageKeys = [
+  'disketaa:design-playground:typography:v1',
+  'disketaa:design-playground:typography:v2',
+];
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -14,14 +17,14 @@ function between(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
 }
 
-function validRole(value: unknown, allowedFamilies: readonly string[]): value is RoleSettings {
+function validRole(value: unknown): value is RoleSettings {
   return (
     record(value) &&
     typeof value.family === 'string' &&
     typeof value.weight === 'number' &&
     (value.family === 'Site default'
-      ? [0, 400, 700].includes(value.weight)
-      : allowedFamilies.includes(value.family) && weights(value.family).includes(value.weight)) &&
+      ? [0, ...weights('Onest')].includes(value.weight)
+      : families.includes(value.family) && weights(value.family).includes(value.weight)) &&
     between(value.scale, 0.5, 1.5) &&
     between(value.tracking, -0.1, 0.1) &&
     between(value.leading, 0.5, 1.5)
@@ -40,23 +43,22 @@ function removeLegacyFontLinks(): void {
 }
 
 export function parseTypographySelection(value: unknown): Selection | null {
-  if (!record(value) || !validRole(value.heading, families) || !validRole(value.body, bodyFamilies))
-    return null;
-  // Older two-role previews linked the wordmark to Heading, but retained its size and tracking.
-  const wordmark = validRole(value.wordmark, families)
-    ? value.wordmark
-    : value.wordmark === undefined
-      ? { ...defaultRole, family: value.heading.family, weight: value.heading.weight }
-      : defaultRole;
-  return { heading: value.heading, body: value.body, wordmark };
+  return record(value) &&
+    validRole(value.heading) &&
+    validRole(value.body) &&
+    validRole(value.wordmark)
+    ? { heading: value.heading, body: value.body, wordmark: value.wordmark }
+    : null;
 }
 function saved(): Selection | null {
   try {
-    localStorage.removeItem(previousStorageKey);
+    for (const key of previousStorageKeys) localStorage.removeItem(key);
     const raw = localStorage.getItem(storageKey);
     if (!raw) return null;
     const value: unknown = JSON.parse(raw);
-    return parseTypographySelection(value);
+    const parsed = parseTypographySelection(value);
+    if (!parsed) localStorage.removeItem(storageKey);
+    return parsed;
   } catch {
     return null;
   }
@@ -79,12 +81,7 @@ export function useTypography() {
   const [status, setStatus] = useState('Site defaults');
   const choose = useCallback((next: Selection) => {
     const view = tokens.current;
-    if (
-      !view ||
-      !validRole(next.heading, families) ||
-      !validRole(next.body, bodyFamilies) ||
-      !validRole(next.wordmark, families)
-    )
+    if (!view || !validRole(next.heading) || !validRole(next.body) || !validRole(next.wordmark))
       return;
     const revision = ++request.current;
     setSelection(next);

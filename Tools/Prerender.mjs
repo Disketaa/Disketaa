@@ -31,7 +31,7 @@ try {
   await rename(temporary, new URL('../dist/index.html', import.meta.url));
   const licenses = new URL('../dist/licenses/', import.meta.url);
   await mkdir(licenses, { recursive: true });
-  for (const name of ['LICENSES.md', 'OnestOFL.txt', 'SilkscreenOFL.txt']) {
+  for (const name of ['LICENSES.md', 'OnestOFL.txt']) {
     await copyFile(
       new URL('../Source/Assets/Fonts/' + name, import.meta.url),
       new URL(name, licenses),
