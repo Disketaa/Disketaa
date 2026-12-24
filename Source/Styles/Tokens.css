@@ -9,6 +9,7 @@
   --primitive-color-gold: #ffd22e;
   --primitive-color-black: #000;
   --primitive-color-charcoal: #272623;
+  --primitive-color-near-coal: #1b1a18;
   --primitive-px-4: 4px;
   --primitive-px-8: 8px;
   --primitive-px-12: 12px;
@@ -33,7 +34,6 @@
   --primitive-px-160: 160px;
   --primitive-px-200: 200px;
   --primitive-px-240: 240px;
-  --primitive-px-256: 256px;
   --primitive-px-22: 22px;
   --primitive-vw-6-6: 6.6vw;
   --primitive-vw-4-4: 4.4vw;
@@ -42,8 +42,6 @@
   --primitive-ch-32: 32ch;
   --primitive-ch-33: 33ch;
   --primitive-ch-23: 23ch;
-  --primitive-ch-8: 8ch;
-  --primitive-ch-46: 46ch;
   --primitive-ch-26: 26ch;
   --primitive-ch-35: 35ch;
   --primitive-px-1: 1px;
@@ -58,7 +56,6 @@
   --primitive-px-negative-9999: -9999px;
   --primitive-vw-44: 44vw;
   --primitive-px-900: 900px;
-  --primitive-vw-50: 50vw;
   --primitive-vw-56: 56vw;
   --primitive-vw-3: 3vw;
   --primitive-vw-10: 10vw;
@@ -72,6 +69,7 @@
   --primitive-vw-9: 9vw;
   --primitive-number-1: 1;
   --primitive-duration-180ms: 0.18s;
+  --primitive-duration-120ms: 120ms;
   --primitive-font-family-arial-helvetica: arial, helvetica, sans-serif;
   --primitive-font-family-system-mono: ui-monospace, consolas, 'Courier New', monospace;
   --primitive-font-family-silkscreen: 'Silkscreen', sans-serif;
@@ -135,6 +133,7 @@
   --color-accent: var(--primitive-color-gold);
   --color-mask-opaque: var(--primitive-color-black);
   --color-media-placeholder: var(--primitive-color-charcoal);
+  --color-surface-subtle: var(--primitive-color-near-coal);
 
   /* Spacing / 4px modular scale */
   --spacing-unit: var(--primitive-px-4);
@@ -162,8 +161,6 @@
   --layout-intro-measure: var(--primitive-ch-32);
   --layout-intro-measure-compact: var(--primitive-ch-33);
   --layout-detail-measure: var(--primitive-ch-23);
-  --layout-chapter-title-measure: var(--primitive-ch-8);
-  --layout-atlas-measure: var(--primitive-ch-46);
   --layout-practice-measure: var(--primitive-ch-26);
   --layout-answer-measure: var(--primitive-ch-35);
   --layout-border-hairline: var(--primitive-px-1);
@@ -180,7 +177,6 @@
   --layout-visually-hidden-offset: var(--primitive-px-negative-9999);
   --layout-media-height-min-wide: var(--primitive-vw-44);
   --layout-media-height-max: var(--primitive-px-900);
-  --layout-media-height-min-third: var(--primitive-vw-50);
   --layout-media-height-min-compact: var(--primitive-vw-56);
   --layout-navigation-gap: clamp(
     var(--primitive-px-12),
@@ -218,11 +214,6 @@
     var(--primitive-vw-7),
     var(--primitive-px-128)
   );
-  --layout-atlas-bottom: clamp(
-    var(--primitive-px-112),
-    var(--primitive-vw-14),
-    var(--primitive-px-256)
-  );
   --layout-contact-title-before: clamp(
     var(--primitive-px-64),
     var(--primitive-vw-9),
@@ -236,6 +227,7 @@
 
   /* Motion */
   --motion-duration-fast: var(--primitive-duration-180ms);
+  --motion-duration-responsive: var(--primitive-duration-120ms);
 
   /* Typography / shared family and roles */
   --text-body-family: var(--primitive-font-family-onest);
@@ -300,6 +292,7 @@
     var(--text-heading-size)/var(--text-heading-line-height) var(--text-heading-family);
 
   /* Typography / role variants */
+  --text-heading-timeline-size: var(--primitive-px-16);
   --text-heading-index-size: round(
     down,
     calc(

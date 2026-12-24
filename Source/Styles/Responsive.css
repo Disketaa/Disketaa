@@ -9,9 +9,6 @@
     min-height: var(--layout-media-height-min-wide);
     max-height: var(--layout-media-height-max);
   }
-  .third .plate svg {
-    min-height: var(--layout-media-height-min-third);
-  }
   .intro p {
     padding-right: var(--layout-rail);
   }
@@ -74,8 +71,7 @@
   .detail p {
     font-size: var(--text-body-detail-compact-size);
   }
-  .chapter figure svg,
-  .atlas figure svg {
+  .chapter figure svg {
     min-height: var(--layout-media-height-min-compact);
   }
   .reversed .name {
@@ -92,9 +88,6 @@
   }
   .colophon {
     padding-bottom: var(--spacing-16);
-  }
-  .atlas figure {
-    margin-left: 0;
   }
   .end h2 {
     font-size: var(--text-display-contact-compact-size);

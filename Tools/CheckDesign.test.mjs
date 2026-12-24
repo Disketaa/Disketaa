@@ -198,3 +198,21 @@ test('approved @font-face descriptors remain exact and local', () => {
   assert.ok(violations(css, 'SomeOther.css').length);
   assert.ok(violations(css, 'Source/Styles/Tokens.css').length);
 });
+
+test('color-state motion reuses the shared utility', () => {
+  assert.match(
+    violations(
+      '.example{transition:color var(--motion-duration-fast)}',
+      'Source/Styles/Example.css',
+    ).join(' '),
+    /Reuse the shared \.motion-color/,
+  );
+  assert.deepEqual(
+    violations(
+      '.motion-color{transition:color var(--motion-duration-fast),transform var(--motion-duration-responsive) ease-out}',
+      'Source/Styles/Base.css',
+    ),
+    [],
+  );
+  assert.deepEqual(violations('*{transition:none!important}', 'Source/Styles/Responsive.css'), []);
+});

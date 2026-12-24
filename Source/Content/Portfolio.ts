@@ -6,7 +6,7 @@ export type Project = {
   number: string;
   title: string;
   category: string;
-  variant: '' | 'reversed' | 'third';
+  variant: '' | 'reversed';
   blocks: readonly CaseBlock[];
 };
 export const Illustrations = {
@@ -19,16 +19,12 @@ export const Illustrations = {
     alt: 'A halftone apricot with a single leaf',
   },
   bezdna: { file: 'Bezdna', width: 1000, height: 600, alt: 'Woven monochrome sound wave' },
-  wallpaper: { file: 'Wallpaper', width: 1000, height: 600, alt: 'Pixel city against a red sun' },
-  pixels: { file: 'Pixels', width: 1000, height: 500, alt: 'Four stages of a pixel tree' },
 } satisfies Record<string, Illustration>;
 export const Profile = {
   name: 'Disketaa',
   role: ['Product Designer', '& Builder'] as const,
   intro: 'I design interfaces, draw pixels, and build tools around the way people actually work.',
   heroCaption: 'Construction study / folded field',
-  pixels:
-    'Drawing with a fixed set of squares changes what matters. Silhouette first, then light, then the handful of pixels that tell you what you’re looking at.',
   about:
     'I’m Disketaa. I work between visual design and software, using prototypes to find out which ideas hold up in use.',
   github: 'https://github.com/Disketaa',
@@ -78,27 +74,6 @@ export const Projects: readonly Project[] = [
         kind: 'text',
         text: 'An interface for following one track into the next. Search, artwork and the listening queue share the same visual language.',
         label: 'Interface + interaction',
-      },
-    ],
-  },
-  {
-    id: 'wallpaper',
-    number: '03',
-    title: 'Wallpaper Engine',
-    category: 'IN DEVELOPMENT',
-    variant: 'third',
-    blocks: [
-      {
-        kind: 'image',
-        source: { kind: 'illustration', illustration: Illustrations.wallpaper },
-        figureNumber: '03',
-        caption: 'Parallax plate / concept',
-        note: 'Illustrated preview',
-      },
-      {
-        kind: 'text',
-        text: 'A study for turning artwork into a moving desktop. The proposed integration explores how layers, motion and publishing could fit in one workflow.',
-        label: 'Direction / planned integration',
       },
     ],
   },

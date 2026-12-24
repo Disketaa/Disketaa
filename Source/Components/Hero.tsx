@@ -2,7 +2,7 @@ import { Illustrations, Profile } from '../Content/Portfolio.ts';
 import { Illustration } from './Illustration.tsx';
 export function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" data-timeline-label="Intro">
       <h1 aria-label={Profile.name}>
         <Illustration illustration={Illustrations.word} />
       </h1>

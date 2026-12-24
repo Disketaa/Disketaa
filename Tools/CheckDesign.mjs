@@ -84,6 +84,17 @@ export function violations(css, source) {
     if (accepted.has(decl.parent)) return;
     const raw = withoutVars(decl.value);
     if (decl.prop.startsWith('--')) problems.push('Define custom properties in Tokens.css');
+    if (
+      /^transition(?:-property)?$/.test(decl.prop) &&
+      /\b(?:color|background|fill|stroke|all)\b/.test(raw) &&
+      !(
+        source.replaceAll('\\', '/') === 'Source/Styles/Base.css' &&
+        decl.parent?.type === 'rule' &&
+        decl.parent.selector.trim() === '.motion-color'
+      )
+    )
+      problems.push('Reuse the shared .motion-color utility for color-state transitions');
+
     if (/#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i.test(raw))
       problems.push('Use a color token');
     if (

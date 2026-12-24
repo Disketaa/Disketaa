@@ -6,9 +6,21 @@
     "limit": "175 kB"
   },
   {
-    "name": "Production CSS (gzip)",
+    "name": "Production CSS total (gzip)",
     "path": "dist/assets/*.css",
     "gzip": true,
+    "limit": "6 kB"
+  },
+  {
+    "name": "Main CSS (gzip)",
+    "path": "dist/assets/Index-*.css",
+    "gzip": true,
     "limit": "5 kB"
+  },
+  {
+    "name": "Desktop ScrollTimeline CSS (gzip)",
+    "path": "dist/assets/ScrollTimeline*.css",
+    "gzip": true,
+    "limit": "1 kB"
   }
 ]

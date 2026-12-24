@@ -42,7 +42,7 @@ GitHub branch protection for `main` now requires one approving pull request revi
 
 ## Performance regression testing
 
-See [Performance](Docs/Performance.md) for profiles, measurement methods, thresholds and reliable comparisons. `npm run perf:quick` checks Desktop and Mobile (target 10–20 s); `npm run perf` runs all four profiles (target 1–2 min); `npm run perf:compare` compares saved results; `npm run perf:baseline` is an explicit baseline update, not a routine step. Use the existing installed Microsoft Edge through Playwright on Windows; no browser downloads are requested by npm install. The Size Limit guard (`npm run size`, requires a production build) checks gzip totals against 175 kB JS and 5 kB CSS caps. These are absolute starting limits, not permission to increase the budget without investigation. No browser benchmark runs in the regular check or push hook.
+See [Performance](Docs/Performance.md) for profiles, measurement methods, thresholds and reliable comparisons. `npm run perf:quick` checks Desktop and Mobile (target 10–20 s); `npm run perf` runs all four profiles (target 1–2 min); `npm run perf:compare` compares saved results; `npm run perf:baseline` is an explicit baseline update, not a routine step. Use the existing installed Microsoft Edge through Playwright on Windows; no browser downloads are requested by npm install. The Size Limit guard (`npm run size`, requires a production build) checks gzip totals against 175 kB JS and 6 kB aggregate CSS caps (main CSS <=5 kB, lazy desktop ScrollTimeline CSS <=1 kB, owner-approved). These are absolute starting limits, not permission to increase the budget without investigation. No browser benchmark runs in the regular check or push hook.
 
 ## Font preparation
 

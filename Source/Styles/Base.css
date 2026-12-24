@@ -56,3 +56,10 @@ summary {
     transparent var(--layout-ruler-mask-depth)
   );
 }
+
+.motion-color {
+  transition:
+    color var(--motion-duration-fast),
+    border-color var(--motion-duration-fast),
+    transform var(--motion-duration-responsive) ease-out;
+}

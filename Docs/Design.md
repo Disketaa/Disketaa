@@ -2,7 +2,7 @@
 
 The 02-grid concept is the baseline. Editorial chapter structure, a monumental wordmark, warm cream type on coal, gold accent, thin dividers, monochromatic graphic plates, deliberately generous vertical rhythm, and the 4 px/32 px module principle. Existing optical values in the approved concept remain exactly preserved; do not snap the baseline to a new grid or replace an intentional optical offset.
 
-The approved semantic color values are accent `#ffd22e`, foreground `#f7e9ca`, muted `#917f5f`, and divider `#2d2b25`; background remains `#111110`. Their literal values live in the corresponding primitive tokens in `Tokens.css`.
+The approved semantic color values are accent `#ffd22e`, foreground `#f7e9ca`, muted `#917f5f`, and divider `#2d2b25`; background remains `#111110`; the approved subtle surface `#1b1a18` is used by timeline badges. Their literal values live in the corresponding primitive tokens in `Tokens.css`.
 
 ## Reuse and approval
 
@@ -17,7 +17,7 @@ The approved semantic color values are accent `#ffd22e`, foreground `#f7e9ca`, m
 | Primitive | `--primitive-*`                                                                | Unique literal palette, size, family, weight, tracking, line-height and duration values. Values are intentionally reusable across roles, not named after a component. |
 | Semantic  | `--color-*`, `--spacing-*`, `--layout-*`, `--font-*`, `--text-*`, `--motion-*` | The intent of a value or a shared composition of tokens. CSS consumers use semantic names, never primitives directly.                                                 |
 
-For shared spacing, use the existing 4 px scale (`--spacing-unit`, `--spacing-2` = 8 px, etc.) and `--spacing-module` = 32 px. Chapter/section intervals and fluid editorial layouts have named layout tokens. Do not invent a separate alias for every occurrence or put ordinary CSS layout keywords into the token registry. Reuse an existing role or value when the intent is the same. Motion uses the approved fast duration (180 ms); do not introduce unused normal or slow durations. Responsive overrides belong in the same canonical token sheet when they apply to a role everywhere.
+For shared spacing, use the existing 4 px scale (`--spacing-unit`, `--spacing-2` = 8 px, etc.) and `--spacing-module` = 32 px. Chapter/section intervals and fluid editorial layouts have named layout tokens. Do not invent a separate alias for every occurrence or put ordinary CSS layout keywords into the token registry. Reuse an existing role or value when the intent is the same. Motion uses the approved fast color duration (180 ms) and responsive state movement (120 ms ease-out). Reuse the global .motion-color utility for hover and active color-state transitions and small state-dependent transforms; CheckDesign rejects ad-hoc color transitions outside that utility. Keep reduced-motion behavior centralized. Do not introduce unused normal or slow durations. Responsive overrides belong in the same canonical token sheet when they apply to a role everywhere.
 
 ### Typography roles
 
@@ -53,7 +53,7 @@ The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px ru
 - Desktop/mobile layouts and all normal fragment navigation.
 - Semantic migration verified against `4b55bb9` in production Edge at 1440, 390 and 320 px: both closed and open disclosure states, 6/6 full-page PNGs byte-identical, and 132 inspected DOM nodes per state with matching geometry/computed styles. This is visual parity for those tested states, not a new performance baseline.
 - Process disclosure is native HTML details/summary; keyboard and reduced motion remain supported.
-- Project plates are original illustrative concepts, not screenshots/videos or evidence of completed products. Wallpaper Engine integration is explicitly planned.
+- Project plates are original illustrative concepts, not screenshots/videos or evidence of completed products. The featured index currently contains Apricot and Bezdna only.
 - `npm run test:design` covers positive and negative guard cases. `npm run check` includes formatting, lint, names, design checks, typecheck and production build. Native browser inspection is required for visual changes.
 
 ## React components and future changes

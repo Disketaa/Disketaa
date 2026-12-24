@@ -1,22 +1,7 @@
-.atlas h2,
 .colophon h2 {
   font: var(--font-display-section);
   letter-spacing: var(--text-display-section-letter-spacing);
   margin: var(--spacing-16) 0 var(--spacing-12);
-}
-.atlas {
-  border-top: var(--layout-border-hairline) solid var(--color-divider);
-  padding: var(--spacing-3) 0 0;
-  margin-bottom: var(--layout-atlas-bottom);
-}
-.atlas figure {
-  width: auto;
-  margin: 0 0 var(--spacing-module) var(--layout-rail);
-}
-.atlas p {
-  margin-left: var(--layout-rail);
-  max-width: var(--layout-atlas-measure);
-  color: var(--color-muted);
 }
 .colophon {
   padding: 0 0 var(--spacing-32);

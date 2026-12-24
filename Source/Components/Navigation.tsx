@@ -1,4 +1,4 @@
-import { Profile, Navigation } from '../Content/Portfolio.ts';
+import { Profile, Navigation, Projects } from '../Content/Portfolio.ts';
 export function Header() {
   return (
     <header className="top">
@@ -17,9 +17,9 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer id="contact" className="end">
+    <footer id="contact" className="end" data-timeline-label="Contact">
       <div className="ruler" />
-      <p className="mono">06 / CONTACT</p>
+      <p className="mono">{String(Projects.length + 2).padStart(2, '0')} / CONTACT</p>
       <h2>Let’s build.</h2>
       <a className="contact-link" href={Profile.github} target="_blank" rel="noopener noreferrer">
         Find me on GitHub <span>↗</span>
