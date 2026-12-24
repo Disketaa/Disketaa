@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { families, weights } from './Fonts.ts';
+import { colorTokens } from './ColorTokens.ts';
+import type { ColorToken } from './ColorTokens.ts';
 import type { RoleSettings } from './TypographyTokens.ts';
+import { useColors } from './UseColors.ts';
 import { useTypography } from './UseTypography.ts';
 import './Playground.css';
 
@@ -188,7 +191,90 @@ function Typography() {
   );
 }
 
-const designTools = [{ id: 'typography', label: 'Typography', Component: Typography }];
+type ColorEditorProps = {
+  token: (typeof colorTokens)[number];
+  value: string;
+  onChange: (token: ColorToken, value: string) => void;
+  onCopy: (value: string) => Promise<void>;
+};
+
+function ColorEditor({ token, value, onChange, onCopy }: ColorEditorProps) {
+  function change(event: ChangeEvent<HTMLInputElement>) {
+    onChange(token.name, event.currentTarget.value);
+  }
+
+  function copy() {
+    void onCopy(value);
+  }
+
+  return (
+    <fieldset className="debug-playground-role">
+      <legend>
+        {token.label} / {token.name}
+      </legend>
+      <div className="debug-playground-actions">
+        <input type="color" value={value} aria-label={`${token.label} color`} onChange={change} />
+        <output>{value}</output>
+        <button type="button" aria-label={`Copy ${token.label}`} onClick={copy}>
+          Copy
+        </button>
+      </div>
+    </fieldset>
+  );
+}
+
+function Colors() {
+  const { selection, values, status, choose, reset, copy, copyValue } = useColors();
+  const hasSelection = Object.keys(selection).length > 0;
+
+  function copyCss() {
+    void copy('css');
+  }
+
+  function copyJson() {
+    void copy('json');
+  }
+
+  if (!values) return <div className="debug-playground-controls">Loading colors…</div>;
+
+  return (
+    <div className="debug-playground-controls">
+      <div className="debug-playground-presets">
+        <span>Site colors / Semantic tokens</span>
+      </div>
+      <div className="debug-playground-roles">
+        {colorTokens.map((token) => (
+          <ColorEditor
+            key={token.name}
+            token={token}
+            value={values[token.name]}
+            onChange={choose}
+            onCopy={copyValue}
+          />
+        ))}
+      </div>
+      <div className="debug-playground-actions">
+        <button type="button" onClick={reset}>
+          Reset
+        </button>
+        <button type="button" disabled={!hasSelection} onClick={copyCss}>
+          Copy CSS
+        </button>
+        <button type="button" disabled={!hasSelection} onClick={copyJson}>
+          Copy JSON
+        </button>
+        <span className="debug-playground-status" role="status" aria-live="polite">
+          {status}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const designTools = [
+  { id: 'typography', label: 'Typography', Component: Typography },
+  { id: 'colors', label: 'Colors', Component: Colors },
+];
 
 export function Playground() {
   const [expanded, setExpanded] = useState(false);

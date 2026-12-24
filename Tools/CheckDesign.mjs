@@ -235,7 +235,8 @@ export function designViolations(styles, sources, registry) {
       } else {
         const residue = withoutVars(decl.value)
           .replace(/var\(\s*--[\w-]+\s*,/g, '(')
-          .replace(/\b(?:calc|min|max|clamp)\(/g, '(')
+          .replace(/\bround\(\s*(?:up|down|nearest)\s*,/g, '(')
+          .replace(/\b(?:calc|min|max|clamp|round)\(/g, '(')
           .replace(/[\s(),+*/-]|(?<![\d.])0(?![\d.])/g, '');
         if (!names.length || residue)
           problems.push(

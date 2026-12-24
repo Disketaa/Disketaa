@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { families, weights, loadFont } from '../Source/Debug/Fonts.ts';
+import { normalizeColor, resolveColor } from '../Source/Debug/ColorTokens.ts';
+import { validColorSelection } from '../Source/Debug/UseColors.ts';
 
 test('only approved local families and weights are offered', () => {
   assert.deepEqual(families, ['Onest', 'Silkscreen']);
@@ -61,4 +63,17 @@ test('local font requests share pending and loaded promises; failures permit ret
   assert.equal(requests[2].font, '700 16px "Onest"');
   requests[2].resolve([{ status: 'loaded' }]);
   await retry;
+});
+
+test('color preview resolves semantic variables and validates hex selections', () => {
+  const values = new Map([
+    ['--color-accent', 'var(--primitive-color-gold)'],
+    ['--primitive-color-gold', '#ffd22e'],
+  ]);
+  const computed = { getPropertyValue: (name) => values.get(name) ?? '' };
+  assert.equal(resolveColor(computed, '--color-accent'), '#ffd22e');
+  assert.equal(normalizeColor('#000'), '#000000');
+  assert.equal(validColorSelection({ '--color-accent': '#12abef' }), true);
+  assert.equal(validColorSelection({ '--color-unknown': '#12abef' }), false);
+  assert.equal(validColorSelection({ '--color-accent': 'red' }), false);
 });

@@ -340,12 +340,12 @@
     ":root | --primitive-ch-46",
     ":root | --primitive-ch-8",
     ":root | --primitive-color-black",
+    ":root | --primitive-color-bronze",
     ":root | --primitive-color-charcoal",
     ":root | --primitive-color-coal",
-    ":root | --primitive-color-gray",
-    ":root | --primitive-color-ivory",
-    ":root | --primitive-color-signal-red",
-    ":root | --primitive-color-stone",
+    ":root | --primitive-color-cream",
+    ":root | --primitive-color-gold",
+    ":root | --primitive-color-umber",
     ":root | --primitive-duration-180ms",
     ":root | --primitive-font-family-arial-helvetica",
     ":root | --primitive-font-family-onest",
@@ -759,6 +759,20 @@
           "--text-wordmark-family"
         ]
       }
+    ],
+    "Source/Debug/ColorTokens.ts": [
+      {
+        "reason": "Dev-only color preview reads, applies, exports and exactly restores the seven registered semantic color properties.",
+        "tokens": [
+          "--color-accent",
+          "--color-background",
+          "--color-divider",
+          "--color-foreground",
+          "--color-mask-opaque",
+          "--color-media-placeholder",
+          "--color-muted"
+        ]
+      }
     ]
   },
   "$typographyRoles": ["display", "heading", "body", "caption", "label", "wordmark"],
@@ -875,5 +889,28 @@
     "@font-face  | font-style",
     "@font-face  | font-weight",
     "@font-face  | src"
+  ],
+  "Source/Styles/Scrollbars.css": [
+    "@supports not selector(::-webkit-scrollbar) / * | SELECTOR",
+    "@supports not selector(::-webkit-scrollbar) / * | scrollbar-color",
+    "@supports not selector(::-webkit-scrollbar) / * | scrollbar-width",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar | SELECTOR",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar | height",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar | width",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-button | SELECTOR",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-button | display",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-button | height",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-button | width",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb | SELECTOR",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb | background-clip",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb | background-color",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb | border",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb | border-radius",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb:active | SELECTOR",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb:active | background-color",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb:hover | SELECTOR",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-thumb:hover | background-color",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-track, *::-webkit-scrollbar-corner | SELECTOR",
+    "@supports selector(::-webkit-scrollbar) / *::-webkit-scrollbar-track, *::-webkit-scrollbar-corner | background"
   ]
 }

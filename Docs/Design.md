@@ -1,6 +1,8 @@
 # Modular Works — design system
 
-The 02-grid concept is the baseline. Editorial chapter structure, a monumental wordmark, off-white type on black, signal red, thin dividers, monochromatic graphic plates, deliberately generous vertical rhythm, and the 4 px/32 px module principle. Existing optical values in the approved concept remain exactly preserved; do not snap the baseline to a new grid or replace an intentional optical offset.
+The 02-grid concept is the baseline. Editorial chapter structure, a monumental wordmark, warm cream type on coal, gold accent, thin dividers, monochromatic graphic plates, deliberately generous vertical rhythm, and the 4 px/32 px module principle. Existing optical values in the approved concept remain exactly preserved; do not snap the baseline to a new grid or replace an intentional optical offset.
+
+The approved semantic color values are accent `#ffd22e`, foreground `#f7e9ca`, muted `#917f5f`, and divider `#2d2b25`; background remains `#111110`. Their literal values live in the corresponding primitive tokens in `Tokens.css`.
 
 ## Reuse and approval
 
@@ -34,7 +36,7 @@ The owner approved Silkscreen and Onest with the local-font typography configura
 
 ### Grid and optical exceptions
 
-The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px rules, 3/5/10 px marker/focus/caption details, 17/18 px disclosure/answer offsets, 22 px fluid rail minimum, 230 px section bound and negative marker offsets are optical exceptions rather than new spacing steps. Typography keeps the original non-grid font sizes (including 11/15/17/21/22/23/26/54/58/98/150/170/201 px), fractional line heights, letter spacing, and viewport-dependent clamps. The hidden skip link retains -9999 px; text measures in ch, responsive vw values, grid track ratios, angles, aspect ratios and the 680/1000 px breakpoints preserve the approved composition. No geometry is rounded merely to satisfy the grid.
+The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px rules, 3/5/10 px marker/focus/caption details, 17/18 px disclosure/answer offsets, 22 px fluid rail minimum, 230 px section bound and negative marker offsets are optical exceptions rather than new spacing steps. Typography keeps the original non-grid font sizes (including 11/15/17/21/22/23/26/54/58/98/150/170/201 px), fractional line heights, letter spacing, and viewport-dependent clamps. The hidden skip link retains -9999 px; text measures in ch, responsive vw values, grid track ratios, angles, aspect ratios and the 680/1000 px breakpoints preserve the approved composition. No layout geometry is rounded merely to satisfy the grid. Silkscreen Heading/Display size tokens and debug Heading scaling use `round(down, …, var(--primitive-px-1))`: for example, `22px × 0.75` resolves to `16px`, never a fractional size. Body/Onest sizes and line heights retain their existing fluid behavior.
 
 ## Registry and validation
 
@@ -69,7 +71,7 @@ For future design passes, use the existing semantic roles and optical exceptions
 
 ## Development design playground
 
-Open the local Vite site with `/?debug`. The collapsible toolbar previews typography directly on the portfolio. Heading includes Display and chapter/contact titles; Body includes introductory copy and the disclosure answer. Caption, Label, and the SVG wordmark remain unchanged. Size and leading scale the existing responsive roles; tracking adds an em offset.
+Open the local Vite site with `/?debug`. The collapsible toolbar previews typography directly on the portfolio. Heading includes Display and chapter/contact titles; Body includes introductory copy and the disclosure answer. Caption, Label, and the SVG wordmark remain unchanged. Size and leading scale the existing responsive roles; tracking adds an em offset. Heading size scaling uses the same integer-pixel `round(down, …, 1px)` constraint as the canonical Silkscreen tokens.
 
 The approved local families are Silkscreen (Heading/Display, regular only) and Onest (Body, variable weights 100–900). Only prepared local WOFF2 faces are served; originals and OFL licenses are retained in Source/Assets/Fonts. The chosen default scales the original responsive role sizes to 75%, offsets Heading tracking by -0.03em and Body tracking by +0.03em, and keeps the original line heights, Caption/Label and SVG wordmark. The development playground only exposes those two installed families. Existing adjustments are relative to the approved default; Reset restores it. Copy CSS or JSON to review a selection; copying does not modify the design system. Old experimental configurations are discarded. Production makes no Google Fonts requests and includes no Playground modules, even with ?debug.
 

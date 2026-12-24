@@ -166,6 +166,18 @@ test('registered typography roles require every parameter and shorthand', () => 
   );
 });
 
+test('allows token-based round for pixel sizes but rejects raw strides', () => {
+  const pixel =
+    '--primitive-px-22:22px;--primitive-number-0-75:0.75;--primitive-px-1:1px;' +
+    '--text-pixel-size:round(down,calc(var(--primitive-px-22)*var(--primitive-number-0-75)),var(--primitive-px-1))';
+  const css = '.x{color:var(--color-accent);font-size:var(--text-pixel-size)}';
+  assert.deepEqual(inspect(base + ';' + pixel, css), []);
+  assert.match(
+    inspect(base + ';' + pixel.replace('var(--primitive-px-1))', '1px)'), css).join('\n'),
+    /Semantic token must reference/,
+  );
+});
+
 test('approved @font-face descriptors remain exact and local', () => {
   const fontSheet = 'Source/Styles/Fonts.css';
   const face = (family, weight, asset) =>

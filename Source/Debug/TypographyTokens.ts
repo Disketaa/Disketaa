@@ -76,8 +76,9 @@ export type TypographyController = {
   css(selection: Selection): string;
 };
 
-function scaled(value: string, factor: number) {
-  return factor === 1 ? value : `calc(${value} * ${String(factor)})`;
+function scaled(value: string, factor: number, integerSize = false) {
+  const result = factor === 1 ? value : `calc(${value} * ${String(factor)})`;
+  return integerSize ? `round(down, ${result}, 1px)` : result;
 }
 
 function tracked(value: string, offset: number) {
@@ -118,7 +119,7 @@ export function createTypographyTokens(): TypographyController {
 
   function declarations(selection: Selection) {
     const values = new Map<string, string>();
-    function role(tokens: RoleTokens, settings: RoleSettings) {
+    function role(tokens: RoleTokens, settings: RoleSettings, integerSize = false) {
       const family = `${JSON.stringify(settings.family)}, sans-serif`;
       tokens.family.forEach((name) =>
         values.set(name, settings.family === 'Site default' ? read(name) : family),
@@ -126,12 +127,14 @@ export function createTypographyTokens(): TypographyController {
       tokens.weight.forEach((name) =>
         values.set(name, settings.weight === 0 ? read(name) : String(settings.weight)),
       );
-      tokens.size.forEach((name) => values.set(name, scaled(read(name), settings.scale)));
+      tokens.size.forEach((name) =>
+        values.set(name, scaled(read(name), settings.scale, integerSize)),
+      );
       tokens.tracking.forEach((name) => values.set(name, tracked(read(name), settings.tracking)));
       tokens.leading.forEach((name) => values.set(name, scaled(read(name), settings.leading)));
     }
 
-    role(headingTokens, selection.heading);
+    role(headingTokens, selection.heading, true);
     role(bodyTokens, selection.body);
 
     // Keep the SVG mark's originally resolved family even when the Body family changes.
