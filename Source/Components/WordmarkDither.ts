@@ -198,26 +198,41 @@ export function startWordmarkDither(): () => void {
       for (const [index, rgb] of rowColors.entries()) palette.set([...rgb, 255], (index + 1) * 4);
       const colors = new Uint32Array(palette.buffer);
       const backgroundPixel = colors[0] ?? 0;
-      // Sample Bayer at destination coordinates even as the silhouette shifts by whole cells.
+      // Only three horizontal shifts can occur. Rasterize each row for those shifts once,
+      // then assemble the same phases by copying complete packed rows.
+      const shiftRows = [
+        new Uint32Array(frameWidth * frameHeight),
+        new Uint32Array(frameWidth * frameHeight),
+        new Uint32Array(frameWidth * frameHeight),
+      ] as const;
+      for (const [shiftIndex, rows] of shiftRows.entries()) {
+        const shift = shiftIndex - 1;
+        for (let y = minY; y <= maxY; y += 1) {
+          const patternRow = bayer[mod(-row - y - 1, 4)];
+          const foregroundPixel = colors[y - minY + 1] ?? backgroundPixel;
+          const dest = (y - minY) * frameWidth - minX;
+          const source = y * width - shift;
+          for (let x = minX; x <= maxX; x += 1) {
+            const sourceX = x - shift;
+            const value = sourceX >= 0 && sourceX < width ? mask[source + x] : 0;
+            if (!value) continue;
+            rows[dest + x] =
+              value === 1 && (patternRow?.[mod(col + x, 4)] ?? 16) < threshold
+                ? foregroundPixel
+                : backgroundPixel;
+          }
+        }
+      }
       for (let phase = 0; phase < count; phase += 1) {
         const angle = (phase * Math.PI * 2) / count;
         const tileX = (phase % atlasColumns) * frameWidth;
         const tileY = Math.floor(phase / atlasColumns) * frameHeight;
         for (let y = minY; y <= maxY; y += 1) {
           const shift = count === 1 ? 0 : Math.round(Math.sin(y / 12 + angle));
-          const patternRow = bayer[mod(-row - y - 1, 4)];
-          const foregroundPixel = colors[y - minY + 1] ?? backgroundPixel;
-          const dest = (tileY + y - minY) * atlas.width + tileX - minX;
-          const source = y * width - shift;
-          for (let x = minX; x <= maxX; x += 1) {
-            const sourceX = x - shift;
-            const value = sourceX >= 0 && sourceX < width ? mask[source + x] : 0;
-            if (!value) continue;
-            packed[dest + x] =
-              value === 1 && (patternRow?.[mod(col + x, 4)] ?? 16) < threshold
-                ? foregroundPixel
-                : backgroundPixel;
-          }
+          const source = (y - minY) * frameWidth;
+          const destination = (tileY + y - minY) * atlas.width + tileX;
+          const rows = shiftRows[shift + 1] ?? shiftRows[1];
+          packed.set(rows.subarray(source, source + frameWidth), destination);
         }
       }
       atlasContext.putImageData(output, 0, 0);

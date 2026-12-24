@@ -73,3 +73,9 @@ These two measured repetitions per profile are useful directional evidence, not 
 ## Hero portrait, perspective disk and startup gate (2026-12-24)
 
 Quick run `Run-2026-12-24T17-45-28-684Z-718c5a26.json`: the approved new Hero is not identical to the earlier design. Desktop P95/P99 11.2/63.8 ms, 7 frames >33 ms; Mobile 4x 52.8/208.3 ms, 42.5 frames >33 ms. The previous dirty quick was Desktop 11.1/30.5 and Mobile 47.2/111.1. Tail latency is worse with the feature set, especially cold/mobile; not an approved baseline or a stable regression verdict. Production JS gzip 157,662 B is within the 175,000 B budget, CSS 7,256 B (no size cap). The check is before pixel-identical final SVG compression. Keep baseline unchanged and revisit cold/mobile trace after content/design work. The startup gate delays motion clocks until initial preparation rather than pretending to eliminate all frame stalls.
+
+## Startup atlas optimization (2026-12-24)
+
+Edge dev, 2048×902, three F5 samples before/after. Reused the three horizontal shift raster rows instead of computing them per phase, cached source shade samples for projection, and eliminated per-pixel allocation in edge detection. All five PNG/data hashes (three wordmark echoes, floppy and portrait) matched exactly. Warm startup-ready 0.91–1.02 → 0.60–0.64 s; fully faded viewport 1.75–1.87 → 1.45–1.48 s; cold 2.75 → 2.52 s (one sample each). The owner then requested the veil start at full opacity, preserving the 825ms duration. Mobile keeps the floppy layer disabled. The baseline is unchanged.
+
+Final quick `Run-2026-12-24T17-56-16-256Z-1948d57d.json`: Desktop P95/P99 11.2/33.5ms (previous 11.2/63.8), Mobile 4x 50/149.9ms (previous 52.8/208.3), >33ms counts 7 and 43.5. Directional results only; the baseline is unchanged.

@@ -92,7 +92,7 @@ summary {
       visibility calc(var(--motion-wordmark-duration) * 0.75);
   }
   :root[data-text-motion-pending]::after {
-    opacity: 0.9;
+    opacity: 1;
     visibility: visible;
   }
 }

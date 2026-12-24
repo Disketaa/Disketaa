@@ -7,6 +7,7 @@ export function makeProjectedSampler(yaw: number, pitch: number, roll: number, f
     f = Math.cos(yaw) * Math.sin(pitch);
   const cos = Math.cos(roll),
     sin = Math.sin(roll);
+  const result: [number, number] = [0, 0];
   return (x: number, y: number): readonly [number, number] => {
     const px = x * cos + y * sin,
       py = -x * sin + y * cos;
@@ -15,9 +16,8 @@ export function makeProjectedSampler(yaw: number, pitch: number, roll: number, f
       m10 = py * c,
       m11 = focal * e + py * f;
     const determinant = m00 * m11 - m10 * m01;
-    return [
-      (focal * px * m11 - focal * py * m01) / determinant,
-      (m00 * focal * py - m10 * focal * px) / determinant,
-    ];
+    result[0] = (focal * px * m11 - focal * py * m01) / determinant;
+    result[1] = (m00 * focal * py - m10 * focal * px) / determinant;
+    return result;
   };
 }

@@ -109,7 +109,22 @@ export function HeroFloppy() {
         tile.height = th;
         temp.imageSmoothingEnabled = true;
         temp.drawImage(image, 0, 0, tw, th);
-        return { spec, renderW, renderH, tw, th, pixels: temp.getImageData(0, 0, tw, th).data };
+        const source = temp.getImageData(0, 0, tw, th).data;
+        const samples = new Uint8Array(tw * th);
+        for (let i = 0; i < samples.length; i++) {
+          const offset = i * 4;
+          if ((source[offset + 3] ?? 0) < 128) continue;
+          samples[i] =
+            1 +
+            Math.round(
+              ((0.2126 * (source[offset] ?? 0) +
+                0.7152 * (source[offset + 1] ?? 0) +
+                0.0722 * (source[offset + 2] ?? 0)) /
+                255) *
+                2,
+            );
+        }
+        return { spec, renderW, renderH, tw, th, samples };
       });
       // Project each frame at the final raster resolution; all playback is native
       // integer-cell atlas translation. No transform ever warps pixels on screen.
@@ -127,38 +142,31 @@ export function HeroFloppy() {
           const sample = makeProjectedSampler(yaw, pitch3d, (spec.angle * Math.PI) / 180, focal);
           const cx = spec.x * w * sx,
             cy = spec.y * h * sy;
-          const mask = new Uint8Array(w * h),
-            shade = new Uint8Array(w * h);
+          const mask = new Uint8Array(w * h);
           for (let y = 0; y < h; y++)
             for (let x = 0; x < w; x++) {
               const [u, v] = sample((x + 0.5) * sx - cx, (y + 0.5) * sy - cy);
               const tx = Math.floor((u / renderW + 0.5) * tw),
                 ty = Math.floor((v / renderH + 0.5) * th);
               if (tx < 0 || tx >= tw || ty < 0 || ty >= th) continue;
-              const i = (ty * tw + tx) * 4,
-                j = y * w + x,
-                d = obj.pixels;
-              if ((d[i + 3] ?? 0) < 128) continue;
-              mask[j] = 1;
-              shade[j] = Math.round(
-                ((0.2126 * (d[i] ?? 0) + 0.7152 * (d[i + 1] ?? 0) + 0.0722 * (d[i + 2] ?? 0)) /
-                  255) *
-                  2,
-              );
+              mask[y * w + x] = obj.samples[ty * tw + tx] ?? 0;
             }
           for (let y = 0; y < h; y++)
             for (let x = 0; x < w; x++) {
               const j = y * w + x;
               if (!mask[j]) continue;
-              const level = shade[j] ?? 0,
-                n = [
-                  x > 0 ? j - 1 : -1,
-                  x < w - 1 ? j + 1 : -1,
-                  y > 0 ? j - w : -1,
-                  y < h - 1 ? j + w : -1,
-                ];
-              const edge = n.some((k) => k < 0 || !mask[k]);
-              const line = edge || n.some((k) => k >= 0 && Math.abs(level - (shade[k] ?? 0)) >= 1);
+              const level = mask[j] ?? 0;
+              const leftCell = x > 0 ? (mask[j - 1] ?? 0) : 0;
+              const rightCell = x < w - 1 ? (mask[j + 1] ?? 0) : 0;
+              const upCell = y > 0 ? (mask[j - w] ?? 0) : 0;
+              const downCell = y < h - 1 ? (mask[j + w] ?? 0) : 0;
+              const edge = !leftCell || !rightCell || !upCell || !downCell;
+              const line =
+                edge ||
+                leftCell !== level ||
+                rightCell !== level ||
+                upCell !== level ||
+                downCell !== level;
               if (!line) continue;
               const ink = palette[edge ? 2 : 1] ?? [0, 0, 0];
               pixels[j * 4] = ink[0] ?? 0;
