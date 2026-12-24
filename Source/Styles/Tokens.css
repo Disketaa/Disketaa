@@ -8,9 +8,14 @@
   --primitive-color-bronze: #917f5f;
   --primitive-color-umber: #2d2b25;
   --primitive-color-gold: #ffd22e;
+  --primitive-color-ochre-muted: #bda15a;
   --primitive-color-black: #000;
   --primitive-color-charcoal: #272623;
   --primitive-color-near-coal: #1b1a18;
+  --primitive-color-apricot-dust: #c58f62;
+  --primitive-color-apricot-light: #f2b36e;
+  --primitive-color-violet-dust: #9b89bc;
+  --primitive-color-violet-light: #c6b2ea;
   --primitive-px-4: 4px;
   --primitive-px-8: 8px;
   --primitive-px-7: 7px;
@@ -73,6 +78,7 @@
   --primitive-vw-5: 5vw;
   --primitive-vw-7: 7vw;
   --primitive-vw-9: 9vw;
+  --primitive-number-0-1: 0.1;
   --primitive-number-1: 1;
   --primitive-number-0: 0;
   --primitive-px-0: 0px;
@@ -131,9 +137,14 @@
   --color-muted-icon-opacity: var(--primitive-number-0-5);
   --color-divider: var(--primitive-color-umber);
   --color-accent: var(--primitive-color-gold);
+  --color-accent-muted: var(--primitive-color-ochre-muted);
   --color-mask-opaque: var(--primitive-color-black);
   --color-media-placeholder: var(--primitive-color-charcoal);
   --color-surface-subtle: var(--primitive-color-near-coal);
+  --color-project-apricot-icon: var(--primitive-color-apricot-dust);
+  --color-project-apricot-icon-hover: var(--primitive-color-apricot-light);
+  --color-project-bezdna-icon: var(--primitive-color-violet-dust);
+  --color-project-bezdna-icon-hover: var(--primitive-color-violet-light);
 
   /* Spacing / 4px modular scale */
   --spacing-unit: var(--primitive-px-4);
@@ -194,7 +205,11 @@
     var(--primitive-px-420)
   );
   --motion-hero-blink-duration: var(--primitive-duration-4400ms);
-  --layout-hero-bottom: max(var(--primitive-px-112), var(--primitive-vw-10));
+  --layout-hero-bottom: clamp(
+    var(--spacing-28),
+    var(--primitive-vw-10),
+    calc(var(--layout-frame-max-width) * var(--primitive-number-0-1))
+  );
   --layout-index-bottom: clamp(
     var(--primitive-px-112),
     var(--primitive-vw-13),

@@ -38,10 +38,10 @@ export function Portfolio() {
       <main className="frame" id="top" style={contentStyle}>
         <Hero />
         <WorkIndex />
-        <ProfileSection />
         {Projects.map((project) => (
           <Chapter key={project.id} project={project} />
         ))}
+        <ProfileSection />
         <Practice />
         <Footer />
       </main>

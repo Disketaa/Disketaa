@@ -30,13 +30,13 @@ export function ProfileSection() {
   }, []);
   return (
     <section
-      className="profile"
+      className="profile section-start"
       ref={sectionRef}
       id="profile"
       data-timeline-label="Профиль"
       aria-labelledby="profile-title"
     >
-      <header className="profile-caption eyebrow">02 / ПРОФИЛЬ</header>
+      <header className="eyebrow">02 / ПРОФИЛЬ</header>
       <div className="profile-title">
         <h2 id="profile-title" data-shelves-reveal="">
           Не в один

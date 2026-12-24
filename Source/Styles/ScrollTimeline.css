@@ -44,7 +44,6 @@
     flex-direction: column;
     gap: var(--spacing-2);
     min-width: var(--spacing-6);
-    background: var(--color-surface-subtle);
   }
 
   .scroll-timeline-segment[aria-current='location'] .scroll-timeline-content {

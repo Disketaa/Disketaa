@@ -5,9 +5,8 @@ import type { PointerEvent, FocusEvent, CSSProperties } from 'react';
 import { pixelBlockToken } from './PixelCornerGeometry.ts';
 
 const tagIcons: Partial<Record<string, string>> = {
-  Desktop: 'Desktop',
   Automation: 'Gear',
-  Music: 'Music',
+  'Party Game': 'Gamepad',
 };
 
 const tagCorners = {
@@ -29,63 +28,75 @@ export function WorkIndex() {
   const last = Projects.at(-1)?.number;
   const range = first === last ? first : [first, last].filter(Boolean).join('–');
   return (
-    <section className="index" id="work" aria-label="Работы">
+    <section className="index section-start" id="work" aria-label="Работы">
       <p className="eyebrow">{range} &nbsp; / &nbsp; ИЗБРАННЫЕ РАБОТЫ</p>
-      {Projects.map((entry) => (
-        <a
-          className="motion-color"
-          key={entry.id}
-          href={'#' + entry.id}
-          onPointerEnter={pulse}
-          onPointerLeave={clearPulse}
-          onFocus={pulse}
-          onBlur={clearPulse}
-        >
-          <span className="index-number mono motion-color" data-hover-blur>
-            {entry.number}
-          </span>
-          <span
-            aria-hidden="true"
-            className="index-icon pixel-icon"
-            style={getIconMaskStyle(entry.overview.icon)}
-          />
-          <span className="index-copy" data-hover-blur>
-            <span className="index-title pixel-text">{entry.title}</span>
-            <span className="index-description motion-color">{entry.overview.description}</span>
-          </span>
-          <span className="index-meta mono motion-color" data-hover-blur>
-            <span className="index-tags">
-              {entry.overview.tags.map((tag) => (
-                <span
-                  className="index-tag pixel-plate pixel-corner-mask-1"
-                  key={tag}
-                  style={tagCorners}
-                >
-                  <span
-                    className="index-meta-icon pixel-icon"
-                    aria-hidden="true"
-                    style={getIconMaskStyle(tagIcons[tag] ?? tag)}
-                  />
-                  {tag}
-                </span>
-              ))}
+      {Projects.map((entry) => {
+        const fullDate = entry.overview.createdAt.split('-').reverse().join('.');
+        return (
+          <a
+            className="motion-color"
+            key={entry.id}
+            data-project={entry.id}
+            href={'#' + entry.id}
+            onPointerEnter={pulse}
+            onPointerLeave={clearPulse}
+            onFocus={pulse}
+            onBlur={clearPulse}
+          >
+            <span
+              aria-hidden="true"
+              className="index-icon pixel-icon motion-color"
+              style={getIconMaskStyle(entry.overview.icon)}
+            />
+            <span className="index-copy" data-hover-blur>
+              <span className="index-title pixel-text">{entry.title}</span>
+              <span className="index-description motion-color">{entry.overview.description}</span>
             </span>
-            <time dateTime={entry.overview.createdAt}>
-              <span
-                className="index-meta-icon pixel-icon"
-                aria-hidden="true"
-                style={getIconMaskStyle('Clock')}
-              />
-              {entry.overview.createdAt.split('-').reverse().join('.')}
-            </time>
-          </span>
-          <span
-            className="index-arrow pixel-icon"
-            aria-hidden="true"
-            style={getIconMaskStyle('LinkArrow')}
-          />
-        </a>
-      ))}
+            <span className="index-meta mono motion-color" data-hover-blur>
+              <span className="index-tags">
+                {entry.overview.tags.map((tag) => {
+                  const icon = getIconMaskStyle(tagIcons[tag] ?? tag);
+                  return (
+                    <span
+                      className="index-tag pixel-plate pixel-corner-mask-1"
+                      key={tag}
+                      style={tagCorners}
+                      title={tag}
+                    >
+                      {icon && (
+                        <span
+                          className="index-meta-icon pixel-icon"
+                          aria-hidden="true"
+                          style={icon}
+                        />
+                      )}
+                      <span className="index-tag-text">{tag}</span>
+                    </span>
+                  );
+                })}
+              </span>
+              <time dateTime={entry.overview.createdAt} title={fullDate} aria-label={fullDate}>
+                <span
+                  className="index-meta-icon pixel-icon"
+                  aria-hidden="true"
+                  style={getIconMaskStyle('Clock')}
+                />
+                <span className="index-date-full" aria-hidden="true">
+                  {fullDate}
+                </span>
+                <span className="index-date-year" aria-hidden="true">
+                  {entry.overview.createdAt.slice(0, 4)}
+                </span>
+              </time>
+            </span>
+            <span
+              className="index-arrow pixel-icon"
+              aria-hidden="true"
+              style={getIconMaskStyle('LinkArrow')}
+            />
+          </a>
+        );
+      })}
     </section>
   );
 }

@@ -26,7 +26,7 @@ export function Hero() {
               <HeroFloppy />
               <HeroPortrait />
             </div>
-            <figcaption className="artnote">Фигура A / Автопортрет</figcaption>
+            <figcaption className="artnote">Я</figcaption>
           </figure>
           <div className="hero-study-copy">
             <p>Проектирую интерфейсы и довожу их до работающих продуктов.</p>

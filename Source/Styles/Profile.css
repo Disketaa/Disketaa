@@ -1,10 +1,6 @@
 .profile {
   margin-bottom: var(--layout-index-bottom);
-  border-top: var(--layout-section-divider);
-  padding-block: var(--spacing-5) var(--spacing-module);
-}
-.profile-caption {
-  margin-bottom: var(--spacing-6);
+  padding-block-end: var(--spacing-module);
 }
 .profile-title {
   display: flex;

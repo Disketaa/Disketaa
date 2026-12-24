@@ -48,7 +48,7 @@ export const Projects: readonly Project[] = [
     title: 'Apricot',
     overview: {
       icon: 'Apricot',
-      description: 'Автоматизирует обработку фотографий',
+      description: 'Автоматизирует обработку фотографий.',
       tags: ['Desktop', 'Automation'],
       createdAt: '2026-12-15', // Git root commit 7f1bc5be69b75ef6ec740d9064845c167ab056d5.
     },
@@ -75,7 +75,7 @@ export const Projects: readonly Project[] = [
     title: 'Bezdna',
     overview: {
       icon: 'Bezdna',
-      description: 'Помогает открывать новую музыку',
+      description: 'Помогает открывать новую музыку.',
       tags: ['Desktop', 'Music'],
       createdAt: '2026-11-26', // Git root commit f7297d30d5ab1f1dedc8cb6e70d70afbea4365b7.
     },
@@ -95,6 +95,20 @@ export const Projects: readonly Project[] = [
         label: 'Интерфейс + взаимодействие',
       },
     ],
+  },
+  {
+    id: 'unorthodox',
+    number: '03',
+    title: 'Unorthodox',
+    overview: {
+      icon: 'Unorthodox',
+      description: 'Соревнование в оригинальности ответов.',
+      tags: ['Web', 'Party Game'],
+      createdAt: '2026-09-30', // Git root commit 51960bbb7099412ea088834f4cca736e48930780.
+    },
+    category: 'ИГРА ДЛЯ КОМПАНИИ',
+    variant: '',
+    blocks: [],
   },
 ];
 export const Process = [
