@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isSiteMotionReady, onSiteMotionReady } from './AnimationStartup.ts';
 import { ProfileSteps } from '../Content/Portfolio.ts';
 import SearchIcon from '../Assets/Icons/Search.svg?url';
 import PaletteIcon from '../Assets/Icons/Palette.svg?url';
@@ -17,14 +18,20 @@ export function ProfileSection() {
     const section = sectionRef.current;
     if (!section || typeof IntersectionObserver === 'undefined') return;
     let visible = false;
-    const sync = () => section.toggleAttribute('data-profile-motion', visible && !document.hidden);
+    const sync = () =>
+      section.toggleAttribute(
+        'data-profile-motion',
+        isSiteMotionReady() && visible && !document.hidden,
+      );
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? false;
       sync();
     });
     observer.observe(section);
     document.addEventListener('visibilitychange', sync);
+    const stopStartup = onSiteMotionReady(sync);
     return () => {
+      stopStartup();
       observer.disconnect();
       document.removeEventListener('visibilitychange', sync);
       section.removeAttribute('data-profile-motion');
@@ -38,7 +45,7 @@ export function ProfileSection() {
       data-timeline-label="Профиль"
       aria-labelledby="profile-title"
     >
-      <header className="profile-caption mono">02 / PROFILE</header>
+      <header className="profile-caption mono">02 / ПРОФИЛЬ</header>
       <div className="profile-title">
         <h2 id="profile-title" data-shelves-reveal="">
           Не в один

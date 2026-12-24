@@ -320,7 +320,7 @@ export function Playground() {
         </button>
       </header>
       <div id="debug-playground-panel" className="debug-playground-panel" hidden={!expanded}>
-        {activeTool && <activeTool.Component />}
+        {activeTool?.Component && <activeTool.Component />}
       </div>
     </aside>
   );

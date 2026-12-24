@@ -141,9 +141,15 @@ export function startWordmarkMotion(): () => void {
 
 // The HTML variant keeps the actual accessible heading and line breaks in place.
 // Four transient clipped layers reuse the wordmark timing, skew and travel proportion.
-export function startHeadingShelves(): () => void {
+export function startHeadingShelves(
+  headings = [
+    ...document.querySelectorAll<HTMLElement>(
+      '[data-shelves-reveal]:not([data-shelves-reveal=manual])',
+    ),
+  ],
+): () => void {
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const headings = [...document.querySelectorAll<HTMLElement>('[data-shelves-reveal]')];
+
   if (media.matches || !headings.length || typeof IntersectionObserver === 'undefined')
     return noCleanup;
   const pending = new Map<HTMLElement, { color: string; originalColor: string }>();
@@ -161,6 +167,7 @@ export function startHeadingShelves(): () => void {
         const settings = shelfSettings(heading);
         if (!settings || typeof heading.animate !== 'function') {
           heading.style.color = originalColor;
+          heading.removeAttribute('data-shelves-hidden');
           continue;
         }
         const originalPosition = heading.style.position;
@@ -177,6 +184,7 @@ export function startHeadingShelves(): () => void {
           for (const animation of animations) animation.cancel();
           layer.remove();
           heading.style.color = originalColor;
+          heading.removeAttribute('data-shelves-hidden');
           heading.style.position = originalPosition;
           running.delete(cleanup);
         }
@@ -222,12 +230,16 @@ export function startHeadingShelves(): () => void {
       originalColor: heading.style.color,
     });
     heading.style.color = 'transparent';
+    heading.setAttribute('data-shelves-hidden', '');
     observer.observe(heading);
   }
   function stop() {
     observer.disconnect();
     media.removeEventListener('change', motionChanged);
-    for (const [heading, saved] of pending) heading.style.color = saved.originalColor;
+    for (const [heading, saved] of pending) {
+      heading.style.color = saved.originalColor;
+      heading.removeAttribute('data-shelves-hidden');
+    }
     pending.clear();
     for (const cleanup of running) cleanup();
   }

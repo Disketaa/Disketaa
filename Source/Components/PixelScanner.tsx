@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import type { CSSProperties } from 'react';
+import { onSiteMotionReady } from './AnimationStartup.ts';
 import { FRAGMENT, INTRO_SECONDS, MAX_PINGS, VERTEX } from './PixelScannerShader.ts';
 import {
   getPixelScannerSettings,
@@ -280,6 +281,7 @@ export function PixelScanner() {
     let last = 0;
     let visible = true;
     let quiet = 0;
+    let motionReady = false;
     let sizedDpr = settingsRef.current.dpr;
 
     const toUv = (x: number, y: number): [number, number] => [
@@ -414,7 +416,13 @@ export function PixelScanner() {
 
     function wake() {
       quiet = 0;
-      if (!raf && visible && !document.hidden && (isDrawable() || !backgroundCleared)) {
+      if (
+        motionReady &&
+        !raf &&
+        visible &&
+        !document.hidden &&
+        (isDrawable() || !backgroundCleared)
+      ) {
         last = 0;
         raf = requestAnimationFrame(frame);
       }
@@ -513,9 +521,13 @@ export function PixelScanner() {
     document.addEventListener('visibilitychange', onVisibility);
     resize();
     wakeRef.current = wake;
-    wake();
+    const stopStartup = onSiteMotionReady(() => {
+      motionReady = true;
+      wake();
+    });
 
     return () => {
+      stopStartup();
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();

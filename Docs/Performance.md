@@ -69,3 +69,7 @@ Two quick runs on the same Windows/Edge machine compared the approved dirty desi
 | Script time    | 415.6 → 170.7 ms       | 844 → 724.3 ms           |
 
 These two measured repetitions per profile are useful directional evidence, not proof of a stable regression or a general mobile speedup. Mobile slow/fast-scroll tails remain a concern; no change to the benchmark or approved baseline. Reports: `Run-2026-12-24T16-40-00-028Z-eee4cde1.json` and `Run-2026-12-24T16-42-52-743Z-89963269.json` in PerfResults.
+
+## Hero portrait, perspective disk and startup gate (2026-12-24)
+
+Quick run `Run-2026-12-24T17-45-28-684Z-718c5a26.json`: the approved new Hero is not identical to the earlier design. Desktop P95/P99 11.2/63.8 ms, 7 frames >33 ms; Mobile 4x 52.8/208.3 ms, 42.5 frames >33 ms. The previous dirty quick was Desktop 11.1/30.5 and Mobile 47.2/111.1. Tail latency is worse with the feature set, especially cold/mobile; not an approved baseline or a stable regression verdict. Production JS gzip 157,662 B is within the 175,000 B budget, CSS 7,256 B (no size cap). The check is before pixel-identical final SVG compression. Keep baseline unchanged and revisit cold/mobile trace after content/design work. The startup gate delays motion clocks until initial preparation rather than pretending to eliminate all frame stalls.

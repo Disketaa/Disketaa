@@ -75,3 +75,24 @@ summary {
     border-color var(--motion-duration-fast),
     background-color var(--motion-duration-fast);
 }
+
+/* A bounded, noninteractive startup veil shares the existing text-motion gate. */
+@media (prefers-reduced-motion: no-preference) {
+  :root::after {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    content: '';
+    background: var(--color-background);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity calc(var(--motion-wordmark-duration) * 0.75),
+      visibility calc(var(--motion-wordmark-duration) * 0.75);
+  }
+  :root[data-text-motion-pending]::after {
+    opacity: 0.9;
+    visibility: visible;
+  }
+}

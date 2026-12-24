@@ -1,3 +1,5 @@
+import { isSiteMotionReady, onSiteMotionReady } from './AnimationStartup.ts';
+
 const bayer = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -34,7 +36,7 @@ export function startWordmarkDither(): () => void {
       if (media.matches) {
         animation.pause();
         animation.currentTime = 0;
-      } else if (visible && !document.hidden) animation.play();
+      } else if (isSiteMotionReady() && visible && !document.hidden) animation.play();
       else animation.pause();
     }
   }
@@ -279,6 +281,7 @@ export function startWordmarkDither(): () => void {
         });
   intersection?.observe(root);
   document.addEventListener('visibilitychange', syncPlayback);
+  const stopStartup = onSiteMotionReady(syncPlayback);
   media.addEventListener('change', schedule);
   const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
   resize?.observe(root);
@@ -293,6 +296,7 @@ export function startWordmarkDither(): () => void {
   mutations.observe(root, { childList: true, subtree: true });
   return () => {
     disposed = true;
+    stopStartup();
     if (frame) cancelAnimationFrame(frame);
     resize?.disconnect();
     intersection?.disconnect();

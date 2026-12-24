@@ -9,3 +9,6 @@ dist/
 .DS_Store
 
 /PerfResults/
+
+# Local-only licensed reference; never distribute its source or derivative
+/Source/Debug/FloppyClipart.webp

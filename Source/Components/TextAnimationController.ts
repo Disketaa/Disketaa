@@ -296,7 +296,7 @@ export function createTextAnimationController(): TextAnimationController {
     const heroPending = document.documentElement.hasAttribute('data-text-motion-pending');
     const initialHero = new Set(
       elements.filter((element) => {
-        if (!element.closest('.intro')) return false;
+        if (!element.closest('.hero-introduction')) return false;
         const bounds = element.getBoundingClientRect();
         return bounds.bottom >= 0 && bounds.top <= window.innerHeight;
       }),

@@ -5,6 +5,7 @@
 }
 .profile-caption {
   margin-bottom: var(--spacing-6);
+  color: var(--color-accent);
 }
 .profile-title {
   display: flex;
