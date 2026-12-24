@@ -223,7 +223,19 @@ export function createTextAnimationController(): TextAnimationController {
         role === 'pixel'
           ? `steps(${String(Math.max(1, Math.round(timing.distance)))}, end)`
           : 'ease-out';
-      const frames = keyframes(record);
+      const lastIndex = Math.max(0, ...record.units.map((unit) => unit.index));
+      const sharedBlur = role === 'onest' && record.units.length > 1;
+      // Preserve the per-word reveal but rasterize just one blur layer for the block.
+      const frames = sharedBlur ? [{ opacity: 0 }, { opacity: 1 }] : keyframes(record);
+      if (sharedBlur) {
+        record.animations.push(
+          element.animate([{ filter: `blur(${String(timing.blur)}px)` }, { filter: 'blur(0px)' }], {
+            duration: lastIndex * timing.stagger + timing.duration,
+            easing,
+            fill: 'both',
+          }),
+        );
+      }
       for (const unit of record.units) {
         record.animations.push(
           unit.element.animate(frames, {
@@ -234,7 +246,6 @@ export function createTextAnimationController(): TextAnimationController {
           }),
         );
       }
-      const lastIndex = Math.max(0, ...record.units.map((unit) => unit.index));
       const timer = window.setTimeout(
         () => {
           completeRecord(record);
