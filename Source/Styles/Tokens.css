@@ -73,6 +73,10 @@
   --primitive-number-0: 0;
   --primitive-px-0: 0px;
   --primitive-duration-180ms: 0.18s;
+  --primitive-duration-28ms: 0.028s;
+  --primitive-duration-32ms: 0.032s;
+  --primitive-duration-400ms: 0.4s;
+  --primitive-duration-600ms: 0.6s;
   --primitive-font-family-arial-helvetica: arial, helvetica, sans-serif;
   --primitive-font-family-system-mono: ui-monospace, consolas, 'Courier New', monospace;
   --primitive-font-family-tinylorder: 'Tinylorder', 'Onest', sans-serif;
@@ -230,6 +234,11 @@
 
   /* Motion */
   --motion-duration-fast: var(--primitive-duration-180ms);
+  --motion-text-split-duration: var(--primitive-duration-600ms);
+  --motion-text-split-stagger: var(--primitive-duration-32ms);
+  --motion-text-blur-duration: var(--primitive-duration-400ms);
+  --motion-text-blur-stagger: var(--primitive-duration-28ms);
+  --motion-text-blur-radius: var(--primitive-px-4);
 
   /* Typography / shared family and roles */
   --text-body-family: var(--primitive-font-family-onest);

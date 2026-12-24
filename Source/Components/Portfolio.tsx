@@ -7,6 +7,7 @@ import { Practice } from './Practice.tsx';
 import { WorkIndex } from './WorkIndex.tsx';
 import { ScrollTimeline } from './ScrollTimeline.tsx';
 import { PixelScanner } from './PixelScanner.tsx';
+import { TextAnimations } from './TextAnimations.tsx';
 
 const contentStyle: CSSProperties = { position: 'relative', zIndex: 1 };
 
@@ -29,6 +30,7 @@ export function Portfolio() {
         </defs>
       </svg>
       <PixelScanner />
+      <TextAnimations />
       <a className="skip" href="#work">
         Перейти к избранным работам
       </a>

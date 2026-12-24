@@ -77,6 +77,8 @@ The approved local families are Tinylorder (Heading/Display, regular only) and O
 
 The Colors tab previews the seven semantic color tokens, including Accent, with native color inputs and live site updates. Each row copies its hex value; Copy CSS and Copy JSON export only the current overrides. Reset restores the original inline values and site defaults. Color selections are stored only in the debug browser profile. The exact runtime token references are registered for the debug controller; no production color token or design value is changed by the picker.
 
+The main portfolio applies the downloaded two-role template: Split Text for Tinylorder and Blur Text for Onest. Its timing and blur values live in the semantic `--motion-text-*` tokens in `Tokens.css`; distance reuses `--spacing-2`. The controller runs in production, waits for local fonts, splits only near the viewport, respects reduced motion, and restores the original text DOM after each run. Offscreen text remains readable; scrolling does not trigger a separate layout-measurement loop.
+
 The required upstream OFL license texts are excluded individually from source clone detection; this is not an exemption for font code or styles. Knip recognizes the optional Windows Python launcher py as a system binary (not an npm dependency).
 
 ## Pixel corner geometry
