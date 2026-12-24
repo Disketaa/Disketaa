@@ -60,6 +60,5 @@ summary {
 .motion-color {
   transition:
     color var(--motion-duration-fast),
-    border-color var(--motion-duration-fast),
-    transform var(--motion-duration-responsive) ease-out;
+    border-color var(--motion-duration-fast);
 }

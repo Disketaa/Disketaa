@@ -1,0 +1,19 @@
+/* Radius 1: a single square block removed at each corner. */
+.pixel-corner[data-effective-radius='1'] > .pixel-corner-outer,
+.pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface,
+.pixel-corner-mask-1 {
+  clip-path: polygon(
+    0 var(--pixel-corner-block),
+    var(--pixel-corner-block) var(--pixel-corner-block),
+    var(--pixel-corner-block) 0,
+    calc(100% - var(--pixel-corner-block-right)) 0,
+    calc(100% - var(--pixel-corner-block-right)) var(--pixel-corner-block-right),
+    100% var(--pixel-corner-block-right),
+    100% calc(100% - var(--pixel-corner-block-right)),
+    calc(100% - var(--pixel-corner-block-right)) calc(100% - var(--pixel-corner-block-right)),
+    calc(100% - var(--pixel-corner-block-right)) 100%,
+    var(--pixel-corner-block) 100%,
+    var(--pixel-corner-block) calc(100% - var(--pixel-corner-block)),
+    0 calc(100% - var(--pixel-corner-block))
+  );
+}

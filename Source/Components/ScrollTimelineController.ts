@@ -1,4 +1,6 @@
 import '../Styles/ScrollTimeline.css';
+import '../Styles/PixelCornerRadius1.css';
+import { pixelBlockToken } from './PixelCornerGeometry.ts';
 
 const iconFiles = import.meta.glob<string>('../Assets/Icons/*.svg', {
   eager: true,
@@ -58,7 +60,9 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   link.title = item.label;
   link.setAttribute('aria-label', item.label);
   const content = document.createElement('span');
-  content.className = 'scroll-timeline-content';
+  content.className = 'scroll-timeline-content pixel-corner-mask-1';
+  content.style.setProperty('--pixel-corner-block', pixelBlockToken(2));
+  content.style.setProperty('--pixel-corner-block-right', 'var(--pixel-corner-cut-none)');
   link.append(content);
   const text = document.createElement('span');
   text.className = 'scroll-timeline-label';
@@ -72,7 +76,13 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
     iconElement.style.maskImage = 'url(' + JSON.stringify(item.icon) + ')';
     content.append(iconElement);
   }
-  return { ...item, link, text, iconElement, start: 0 };
+  return {
+    ...item,
+    link,
+    text,
+    iconElement,
+    start: 0,
+  };
 }
 
 function compact(label: string) {
@@ -173,6 +183,7 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
       entry.start = Math.max(0, Math.min(maxScroll, top - padding));
       entry.link.style.flexGrow = String(Math.max(1, next - top));
       entry.text.textContent = entry.label;
+      entry.text.hidden = false;
       if (entry.iconElement) entry.iconElement.hidden = false;
       delete entry.link.dataset.timelineCompact;
     });
@@ -183,26 +194,14 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
     );
     entries.forEach((entry, index) => {
       if (short[index]) {
-        entry.text.textContent = compact(entry.label);
+        if (entry.iconElement) entry.text.hidden = true;
+        else entry.text.textContent = compact(entry.label);
         entry.link.dataset.timelineCompact = 'true';
       }
       entry.link.removeAttribute('aria-current');
     });
-    // Try a single readable initial before giving up an existing icon.
-    const tiny = entries.map(
-      (entry) => entry.iconElement && entry.text.scrollHeight > entry.text.clientHeight,
-    );
-    entries.forEach((entry, index) => {
-      if (tiny[index]) entry.text.textContent = entry.label.trim().slice(0, 1).toUpperCase();
-    });
-    // Re-check compact labels against the remaining slot; hide only an icon that
-    // cannot coexist with readable text, without changing proportional layout.
-    const hideIcon = entries.map(
-      (entry) => entry.iconElement && entry.text.scrollHeight > entry.text.clientHeight,
-    );
-    entries.forEach((entry, index) => {
-      if (entry.iconElement && hideIcon[index]) entry.iconElement.hidden = true;
-    });
+    // Keep an icon when the full label does not fit. Its accessible name and
+    // tooltip remain on the anchor, and iconless entries keep a short label.
     active = -1;
   }
 
@@ -215,8 +214,14 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
         ? entries.length - 1
         : findActive(entries, position + 0.5);
     if (active !== next) {
-      entries[active]?.link.removeAttribute('aria-current');
-      entries[next]?.link.setAttribute('aria-current', 'location');
+      const previous = entries[active];
+      const current = entries[next];
+      if (previous) {
+        previous.link.removeAttribute('aria-current');
+      }
+      if (current) {
+        current.link.setAttribute('aria-current', 'location');
+      }
       active = next;
     }
   }

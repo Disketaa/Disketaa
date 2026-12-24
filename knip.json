@@ -4,7 +4,8 @@
     "Source/Index.tsx",
     "Tools/CheckCommitMessage.mjs",
     "Tools/CheckPush.mjs",
-    "Tools/**/*.test.mjs"
+    "Tools/**/*.test.mjs",
+    "Source/Components/PixelCorner.tsx"
   ],
   "project": ["Source/**/*.{ts,tsx}", "Tools/**/*.mjs"],
   "ignoreBinaries": ["py"]

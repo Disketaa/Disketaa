@@ -1,0 +1,113 @@
+@import url('./PixelCornerRadius1.css');
+
+/* The wrapper owns focus and layout; only the outer/inner paint layers are clipped. */
+.pixel-corner {
+  display: block;
+  min-width: 0;
+}
+
+.pixel-corner-outer {
+  display: grid;
+  min-width: 0;
+  background: var(--color-accent);
+  padding: var(--pixel-corner-border);
+}
+
+.pixel-corner-surface {
+  display: grid;
+  min-width: 0;
+  background: var(--color-media-placeholder);
+}
+
+button.pixel-corner.pixel-corner-button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+button.pixel-corner.pixel-corner-button:focus-visible {
+  outline: var(--layout-border-emphasis) solid var(--color-accent);
+  outline-offset: var(--layout-border-hairline);
+}
+
+.pixel-corner-button:not(:disabled):hover .pixel-corner-surface {
+  background: var(--color-surface-subtle);
+}
+
+.pixel-corner-button:not(:disabled):active .pixel-corner-surface {
+  background: var(--color-divider);
+}
+
+.pixel-corner-button:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+/* Each polygon is shared by the outer layer and the inset interior. The inset
+ * is the outline width, so vertical/horizontal steps keep the same thickness. */
+
+.pixel-corner[data-effective-radius='2'] > .pixel-corner-outer,
+.pixel-corner[data-effective-radius='2'] > .pixel-corner-outer > .pixel-corner-surface {
+  clip-path: polygon(
+    0 calc(2 * var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(2 * var(--pixel-corner-block)),
+    var(--pixel-corner-block) var(--pixel-corner-block),
+    calc(2 * var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(2 * var(--pixel-corner-block)) 0,
+    calc(100% - 2 * var(--pixel-corner-block)) 0,
+    calc(100% - 2 * var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(100% - var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(100% - var(--pixel-corner-block)) calc(2 * var(--pixel-corner-block)),
+    100% calc(2 * var(--pixel-corner-block)),
+    100% calc(100% - 2 * var(--pixel-corner-block)),
+    calc(100% - var(--pixel-corner-block)) calc(100% - 2 * var(--pixel-corner-block)),
+    calc(100% - var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    calc(100% - 2 * var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    calc(100% - 2 * var(--pixel-corner-block)) 100%,
+    calc(2 * var(--pixel-corner-block)) 100%,
+    calc(2 * var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(100% - var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(100% - 2 * var(--pixel-corner-block)),
+    0 calc(100% - 2 * var(--pixel-corner-block))
+  );
+}
+
+.pixel-corner[data-effective-radius='3'] > .pixel-corner-outer,
+.pixel-corner[data-effective-radius='3'] > .pixel-corner-outer > .pixel-corner-surface {
+  clip-path: polygon(
+    0 calc(4 * var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(4 * var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(2 * var(--pixel-corner-block)),
+    calc(2 * var(--pixel-corner-block)) calc(2 * var(--pixel-corner-block)),
+    calc(2 * var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(4 * var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(4 * var(--pixel-corner-block)) 0,
+    calc(100% - 4 * var(--pixel-corner-block)) 0,
+    calc(100% - 4 * var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(100% - 2 * var(--pixel-corner-block)) var(--pixel-corner-block),
+    calc(100% - 2 * var(--pixel-corner-block)) calc(2 * var(--pixel-corner-block)),
+    calc(100% - var(--pixel-corner-block)) calc(2 * var(--pixel-corner-block)),
+    calc(100% - var(--pixel-corner-block)) calc(4 * var(--pixel-corner-block)),
+    100% calc(4 * var(--pixel-corner-block)),
+    100% calc(100% - 4 * var(--pixel-corner-block)),
+    calc(100% - var(--pixel-corner-block)) calc(100% - 4 * var(--pixel-corner-block)),
+    calc(100% - var(--pixel-corner-block)) calc(100% - 2 * var(--pixel-corner-block)),
+    calc(100% - 2 * var(--pixel-corner-block)) calc(100% - 2 * var(--pixel-corner-block)),
+    calc(100% - 2 * var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    calc(100% - 4 * var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    calc(100% - 4 * var(--pixel-corner-block)) 100%,
+    calc(4 * var(--pixel-corner-block)) 100%,
+    calc(4 * var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    calc(2 * var(--pixel-corner-block)) calc(100% - var(--pixel-corner-block)),
+    calc(2 * var(--pixel-corner-block)) calc(100% - 2 * var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(100% - 2 * var(--pixel-corner-block)),
+    var(--pixel-corner-block) calc(100% - 4 * var(--pixel-corner-block)),
+    0 calc(100% - 4 * var(--pixel-corner-block))
+  );
+}

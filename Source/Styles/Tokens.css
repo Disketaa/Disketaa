@@ -68,8 +68,9 @@
   --primitive-vw-7: 7vw;
   --primitive-vw-9: 9vw;
   --primitive-number-1: 1;
+  --primitive-number-0: 0;
+  --primitive-px-0: 0px;
   --primitive-duration-180ms: 0.18s;
-  --primitive-duration-120ms: 120ms;
   --primitive-font-family-arial-helvetica: arial, helvetica, sans-serif;
   --primitive-font-family-system-mono: ui-monospace, consolas, 'Courier New', monospace;
   --primitive-font-family-silkscreen: 'Silkscreen', sans-serif;
@@ -225,9 +226,15 @@
     var(--primitive-px-160)
   );
 
+  /* Pixel corner geometry: reusable opt-in shape dimensions */
+  --pixel-corner-block: var(--spacing-unit);
+  --pixel-corner-block-right: var(--pixel-corner-block);
+  --pixel-corner-cut-none: var(--primitive-px-0);
+  --pixel-corner-border-none: var(--primitive-number-0);
+  --pixel-corner-border: var(--pixel-corner-border-none);
+
   /* Motion */
   --motion-duration-fast: var(--primitive-duration-180ms);
-  --motion-duration-responsive: var(--primitive-duration-120ms);
 
   /* Typography / shared family and roles */
   --text-body-family: var(--primitive-font-family-onest);

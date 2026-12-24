@@ -218,6 +218,7 @@ async function main() {
         'Tools/Check.test.mjs',
         'Tools/Playground.test.mjs',
         'Tools/CaseStudy.test.mjs',
+        'Tools/PixelCorner.test.mjs',
       ]),
     );
   if (mode === 'push') {

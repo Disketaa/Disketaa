@@ -7,14 +7,12 @@
 
   *::-webkit-scrollbar-track,
   *::-webkit-scrollbar-corner {
-    background: transparent;
+    background: var(--color-surface-subtle);
   }
 
   *::-webkit-scrollbar-thumb {
     background-color: var(--color-divider);
-    border: var(--layout-border-hairline) solid transparent;
     border-radius: 0;
-    background-clip: padding-box;
   }
 
   *::-webkit-scrollbar-thumb:hover {
@@ -36,6 +34,6 @@
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-divider) transparent;
+    scrollbar-color: var(--color-divider) var(--color-surface-subtle);
   }
 }

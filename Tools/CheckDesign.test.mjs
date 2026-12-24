@@ -209,7 +209,7 @@ test('color-state motion reuses the shared utility', () => {
   );
   assert.deepEqual(
     violations(
-      '.motion-color{transition:color var(--motion-duration-fast),transform var(--motion-duration-responsive) ease-out}',
+      '.motion-color{transition:color var(--motion-duration-fast)}',
       'Source/Styles/Base.css',
     ),
     [],
