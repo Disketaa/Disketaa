@@ -18,7 +18,7 @@
 .index a:hover {
   color: var(--color-accent);
 }
-.index strong {
+.index-title {
   font: var(--font-heading-index);
   letter-spacing: var(--text-heading-index-letter-spacing);
 }

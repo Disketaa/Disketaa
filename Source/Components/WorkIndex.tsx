@@ -9,7 +9,7 @@ export function WorkIndex() {
       {Projects.map((entry) => (
         <a className="motion-color" key={entry.id} href={'#' + entry.id}>
           <span className="mono">{entry.number}</span>
-          <strong className="pixel-text">{entry.title}</strong>
+          <span className="index-title pixel-text">{entry.title}</span>
           <span className="arr">↘</span>
         </a>
       ))}

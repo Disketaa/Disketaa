@@ -85,4 +85,4 @@ Use the shared opt-in PixelCorner component for approved orthogonal corner masks
 
 ## Pixel typography rendering
 
-Use the shared `pixel-text` class only on Silkscreen text-only elements. The existing typography size/spacing tokens and fonts are unchanged. See Docs/PixelTypography.md for the measured glyph grid, browser evidence and limitations. Do not filter Onest, painted containers, media or the SVG wordmark.
+Use the shared `pixel-text` class only on Silkscreen text-only elements. Existing typography roles use sizes snapped to the nearest 8 px and whole CSS-pixel tracking; only Regular 400 is permitted for Silkscreen. Font assets are unchanged. See Docs/PixelTypography.md for the measured glyph grid, browser evidence and limitations. Do not filter Onest, painted containers, media or the SVG wordmark.

@@ -267,33 +267,37 @@
     var(--text-wordmark-size)/var(--text-wordmark-line-height) var(--text-wordmark-family);
   --text-display-family: var(--primitive-font-family-silkscreen);
   --text-display-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-68), var(--primitive-vw-12), var(--primitive-px-200)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
   --text-display-weight: var(--primitive-weight-400);
   --text-display-line-height: var(--primitive-line-0-83);
-  --text-display-letter-spacing: calc(
-    var(--primitive-track-negative-0-09em) + var(--primitive-track-negative-0-03em)
+  --text-display-letter-spacing: round(
+    nearest,
+    calc(var(--primitive-track-negative-0-09em) + var(--primitive-track-negative-0-03em)),
+    var(--primitive-px-1)
   );
   --font-display: var(--text-display-weight)
     var(--text-display-size)/var(--text-display-line-height) var(--text-display-family);
   --text-heading-family: var(--primitive-font-family-silkscreen);
   --text-heading-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-23), var(--primitive-vw-3-8), var(--primitive-px-64)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
   --text-heading-weight: var(--primitive-weight-400);
   --text-heading-line-height: var(--primitive-number-1);
-  --text-heading-letter-spacing: calc(
-    var(--primitive-track-negative-0-063em) + var(--primitive-track-negative-0-03em)
+  --text-heading-letter-spacing: round(
+    nearest,
+    calc(var(--primitive-track-negative-0-063em) + var(--primitive-track-negative-0-03em)),
+    var(--primitive-px-1)
   );
   --font-heading: var(--text-heading-weight)
     var(--text-heading-size)/var(--text-heading-line-height) var(--text-heading-family);
@@ -301,58 +305,66 @@
   /* Typography / role variants */
   --text-heading-timeline-size: var(--primitive-px-16);
   --text-heading-index-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-20), var(--primitive-vw-2-1), var(--primitive-px-36)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
-  --text-heading-index-letter-spacing: calc(
-    var(--primitive-track-negative-0-045em) + var(--primitive-track-negative-0-03em)
+  --text-heading-index-letter-spacing: round(
+    nearest,
+    calc(var(--primitive-track-negative-0-045em) + var(--primitive-track-negative-0-03em)),
+    var(--primitive-px-1)
   );
   --font-heading-index: var(--text-heading-weight)
     var(--text-heading-index-size)/var(--text-body-line-height) var(--text-heading-family);
   --text-display-section-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-54), var(--primitive-vw-9), var(--primitive-px-150)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
   --text-display-section-line-height: var(--primitive-line-0-91);
-  --text-display-section-letter-spacing: calc(
-    var(--primitive-track-negative-0-075em) + var(--primitive-track-negative-0-03em)
+  --text-display-section-letter-spacing: round(
+    nearest,
+    calc(var(--primitive-track-negative-0-075em) + var(--primitive-track-negative-0-03em)),
+    var(--primitive-px-1)
   );
   --font-display-section: var(--text-heading-weight)
     var(--text-display-section-size)/var(--text-display-section-line-height)
     var(--text-display-family);
   --text-display-contact-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-54), var(--primitive-vw-10-5), var(--primitive-px-170)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
   --text-display-contact-line-height: var(--primitive-line-0-92);
-  --text-display-contact-letter-spacing: calc(
-    var(--primitive-track-negative-0-085em) + var(--primitive-track-negative-0-03em)
+  --text-display-contact-letter-spacing: round(
+    nearest,
+    calc(var(--primitive-track-negative-0-085em) + var(--primitive-track-negative-0-03em)),
+    var(--primitive-px-1)
   );
   --font-display-contact: var(--text-display-weight)
     var(--text-display-contact-size)/var(--text-display-contact-line-height)
     var(--text-display-family);
   --text-heading-contact-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-22), var(--primitive-vw-3-2), var(--primitive-px-46)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
-  --text-heading-contact-letter-spacing: calc(
-    var(--primitive-track-negative-0-05em) + var(--primitive-track-negative-0-03em)
+  --text-heading-contact-letter-spacing: round(
+    nearest,
+    calc(var(--primitive-track-negative-0-05em) + var(--primitive-track-negative-0-03em)),
+    var(--primitive-px-1)
   );
   --font-heading-contact: var(--text-heading-weight)
     var(--text-heading-contact-size)/var(--text-body-line-height) var(--text-heading-family);
@@ -393,29 +405,29 @@
   --text-label-arrow-line-height: var(--primitive-number-1);
   --text-label-serial-compact-size: var(--primitive-px-8);
   --text-heading-compact-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-28), var(--primitive-vw-6-6), var(--primitive-px-40)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
   --text-display-compact-size: round(
-    down,
+    nearest,
     calc(
       clamp(var(--primitive-px-58), var(--primitive-vw-15), var(--primitive-px-98)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
   --text-body-detail-compact-size: calc(
     clamp(var(--primitive-px-24), var(--primitive-vw-6-5), var(--primitive-px-36)) *
       var(--primitive-number-0-75)
   );
   --text-display-contact-compact-size: round(
-    down,
+    nearest,
     calc(var(--primitive-vw-14) * var(--primitive-number-0-75)),
-    var(--primitive-px-1)
+    var(--primitive-px-8)
   );
 }
 

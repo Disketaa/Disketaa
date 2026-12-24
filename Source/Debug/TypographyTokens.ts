@@ -76,15 +76,16 @@ export type TypographyController = {
   css(selection: Selection): string;
 };
 
-function scaled(value: string, factor: number, integerSize = false) {
+function scaled(value: string, factor: number, pixelGrid = false) {
   const result = factor === 1 ? value : `calc(${value} * ${String(factor)})`;
-  return integerSize ? `round(down, ${result}, 1px)` : result;
+  return pixelGrid ? `round(nearest, ${result}, 8px)` : result;
 }
 
-function tracked(value: string, offset: number) {
+function tracked(value: string, offset: number, pixelGrid = false) {
   if (offset === 0) return value;
   const baseline = value === 'normal' || value === '0' ? '0em' : value;
-  return `calc(${baseline} + ${String(offset)}em)`;
+  const result = `calc(${baseline} + ${String(offset)}em)`;
+  return pixelGrid ? `round(nearest, ${result}, 1px)` : result;
 }
 
 export function createTypographyTokens(): TypographyController {
@@ -119,22 +120,24 @@ export function createTypographyTokens(): TypographyController {
 
   function declarations(selection: Selection) {
     const values = new Map<string, string>();
-    function role(tokens: RoleTokens, settings: RoleSettings, integerSize = false) {
+    function role(tokens: RoleTokens, settings: RoleSettings, pixelGrid = false) {
       const family = `${JSON.stringify(settings.family)}, sans-serif`;
       tokens.family.forEach((name) =>
         values.set(name, settings.family === 'Site default' ? read(name) : family),
       );
       tokens.weight.forEach((name) =>
-        values.set(name, settings.weight === 0 ? read(name) : String(settings.weight)),
+        values.set(name, pixelGrid || settings.weight === 0 ? read(name) : String(settings.weight)),
       );
       tokens.size.forEach((name) =>
-        values.set(name, scaled(read(name), settings.scale, integerSize)),
+        values.set(name, scaled(read(name), settings.scale, pixelGrid)),
       );
-      tokens.tracking.forEach((name) => values.set(name, tracked(read(name), settings.tracking)));
+      tokens.tracking.forEach((name) =>
+        values.set(name, tracked(read(name), settings.tracking, pixelGrid)),
+      );
       tokens.leading.forEach((name) => values.set(name, scaled(read(name), settings.leading)));
     }
 
-    role(headingTokens, selection.heading, true);
+    role(headingTokens, selection.heading, selection.heading.family !== 'Onest');
     role(bodyTokens, selection.body);
 
     // Keep the SVG mark's originally resolved family even when the Body family changes.
