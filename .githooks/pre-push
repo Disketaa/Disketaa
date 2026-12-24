@@ -1,5 +1,5 @@
 #!/bin/sh
-# Git supplies the ref updates on stdin. The checks run in this checkout, not on GitHub.
+# Git supplies ref updates on stdin. Verify the exact outgoing commit.
 set -eu
 
 reject() {
@@ -24,4 +24,4 @@ done
 
 command -v npm >/dev/null 2>&1 || reject "npm is not on PATH. Install Node.js and restart GitHub Desktop or your terminal."
 
-npm run check:push || reject "Mandatory checks failed. Review the failing stage above, fix it, and commit the changes before retrying."
+node Tools/CheckPush.mjs "$head" || reject "Mandatory checks failed. Review the failing stage above, fix it, and commit the changes before retrying."
