@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { families, weights, loadFont } from '../Source/Debug/Fonts.ts';
+import { bodyFamilies, families, weights, loadFont } from '../Source/Debug/Fonts.ts';
 import { normalizeColor, resolveColor } from '../Source/Debug/ColorTokens.ts';
 import { validColorSelection } from '../Source/Debug/UseColors.ts';
 import {
@@ -16,11 +16,17 @@ import {
   validState,
 } from '../Source/Debug/PixelScannerState.ts';
 
-test('only approved local families and weights are offered', () => {
+test('heading remains unchanged and body offers ten local Cyrillic previews', () => {
   assert.deepEqual(families, ['Onest', 'Tinylorder']);
   assert.deepEqual(weights('Tinylorder'), [400]);
   assert.deepEqual(weights('Onest'), [100, 200, 300, 400, 500, 600, 700, 800, 900]);
   assert.deepEqual(weights('Pixelify Sans'), []);
+  assert.equal(bodyFamilies.length, families.length + 10);
+  assert.equal(new Set(bodyFamilies).size, bodyFamilies.length);
+  for (const family of bodyFamilies.slice(families.length))
+    assert.ok(weights(family).includes(400));
+  assert.deepEqual(weights('Golos Text'), [400, 500, 600, 700, 800, 900]);
+  assert.deepEqual(weights('IBM Plex Sans'), [100, 200, 300, 400, 500, 600, 700]);
 });
 
 test('local font requests share pending and loaded promises; failures permit retry', async (t) => {

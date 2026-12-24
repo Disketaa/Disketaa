@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { families, weights } from './Fonts.ts';
+import { bodyFamilies, families, weights } from './Fonts.ts';
 import { colorTokens } from './ColorTokens.ts';
 import type { ColorToken } from './ColorTokens.ts';
 import type { RoleSettings } from './TypographyTokens.ts';
@@ -23,11 +23,12 @@ const ORIGINAL_WEIGHTS = [0, 400, 700];
 
 type RoleEditorProps = {
   label: string;
+  availableFamilies: readonly string[];
   role: RoleSettings;
   onChange: (role: RoleSettings) => void;
 };
 
-function RoleEditor({ label, role, onChange }: RoleEditorProps) {
+function RoleEditor({ label, role, onChange, availableFamilies }: RoleEditorProps) {
   function changeFamily(event: ChangeEvent<HTMLSelectElement>) {
     const family = event.currentTarget.value;
     if (family === 'Site default') {
@@ -72,7 +73,7 @@ function RoleEditor({ label, role, onChange }: RoleEditorProps) {
           Family
           <select value={role.family} onChange={changeFamily}>
             <option value="Site default">Site default</option>
-            {families.map((family) => (
+            {availableFamilies.map((family) => (
               <option key={family} value={family}>
                 {family}
               </option>
@@ -149,8 +150,18 @@ function Typography() {
         <span>Site typography / Local fonts</span>
       </div>
       <div className="debug-playground-roles">
-        <RoleEditor label="Heading" role={editor.heading} onChange={changeHeading} />
-        <RoleEditor label="Body" role={editor.body} onChange={changeBody} />
+        <RoleEditor
+          label="Heading"
+          role={editor.heading}
+          onChange={changeHeading}
+          availableFamilies={families}
+        />
+        <RoleEditor
+          label="Body"
+          role={editor.body}
+          onChange={changeBody}
+          availableFamilies={bodyFamilies}
+        />
       </div>
       <div className="debug-playground-actions">
         <button type="button" onClick={reset}>

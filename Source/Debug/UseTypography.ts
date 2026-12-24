@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { families, loadFont, weights } from './Fonts.ts';
+import { bodyFamilies, families, loadFont, weights } from './Fonts.ts';
 import { createTypographyTokens } from './TypographyTokens.ts';
 import type { RoleSettings, Selection } from './TypographyTokens.ts';
 
@@ -14,14 +14,14 @@ function between(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
 }
 
-function validRole(value: unknown): value is RoleSettings {
+function validRole(value: unknown, allowedFamilies: readonly string[]): value is RoleSettings {
   return (
     record(value) &&
     typeof value.family === 'string' &&
     typeof value.weight === 'number' &&
     (value.family === 'Site default'
       ? [0, 400, 700].includes(value.weight)
-      : families.includes(value.family) && weights(value.family).includes(value.weight)) &&
+      : allowedFamilies.includes(value.family) && weights(value.family).includes(value.weight)) &&
     between(value.scale, 0.5, 1.5) &&
     between(value.tracking, -0.1, 0.1) &&
     between(value.leading, 0.5, 1.5)
@@ -45,7 +45,9 @@ function saved(): Selection | null {
     const raw = localStorage.getItem(storageKey);
     if (!raw) return null;
     const value: unknown = JSON.parse(raw);
-    return record(value) && validRole(value.heading) && validRole(value.body)
+    return record(value) &&
+      validRole(value.heading, families) &&
+      validRole(value.body, bodyFamilies)
       ? { heading: value.heading, body: value.body }
       : null;
   } catch {
@@ -70,7 +72,7 @@ export function useTypography() {
   const [status, setStatus] = useState('Site defaults');
   const choose = useCallback((next: Selection) => {
     const view = tokens.current;
-    if (!view || !validRole(next.heading) || !validRole(next.body)) return;
+    if (!view || !validRole(next.heading, families) || !validRole(next.body, bodyFamilies)) return;
     const revision = ++request.current;
     setSelection(next);
     setStatus('Loading fonts…');
