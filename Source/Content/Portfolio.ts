@@ -107,8 +107,54 @@ export const Projects: readonly Project[] = [
   },
 ];
 export const ProfileSteps = [
-  ['Разобрать', 'Начинаю с задачи', 'Определяю проблему и требования.', 'Search'],
-  ['Наметить', 'Проектирую вручную', 'Продумываю логику и интерфейс.', 'Move'],
-  ['Сделать', 'Собираю по частям', 'Управляю разработкой через ИИ.', 'Palette'],
-  ['Проверить', 'Проверяю сам', 'Тестирую, измеряю, исправляю.', 'Check'],
+  {
+    label: 'Разобрать',
+    title: 'Начинаю с задачи',
+    detail: 'Определяю проблему и требования. Замеряю исходное состояние, нахожу узкие места.',
+    icon: 'Search',
+    tone: 'orange',
+    tags: [
+      { label: 'BENCH', icon: 'Benchmark' },
+      { label: 'TRACE', icon: 'Log' },
+      { label: 'OPTIMIZE', icon: 'Expand' },
+    ],
+  },
+  {
+    label: 'Наметить',
+    title: 'Проектирую вручную',
+    detail: 'Продумываю логику и интерфейс, собираю дизайн из компонентов и общих токенов.',
+    icon: 'Move',
+    tone: 'blue',
+    tags: [
+      { label: 'COMPONENTS', icon: 'Modular' },
+      { label: 'TOKENS', icon: 'Palette' },
+      { label: 'REUSE', icon: 'Repeat' },
+    ],
+  },
+  {
+    label: 'Сделать',
+    title: 'Собираю по частям',
+    detail:
+      'Управляю разработкой через ИИ, устраняю дублирование и поддерживаю структуру кода линтерами и форматтерами.',
+    icon: 'Palette',
+    tone: 'green',
+    tags: [
+      { label: 'LINT', icon: 'Bug' },
+      { label: 'FORMAT', icon: 'Ruler' },
+      { label: 'DEDUP', icon: 'Merge' },
+    ],
+  },
+  {
+    label: 'Проверить',
+    title: 'Проверяю сам',
+    detail:
+      'Провожу ревью, тестирую изменения и проверяю, что старые сценарии продолжают работать.',
+    icon: 'Check',
+    tone: 'violet',
+    tags: [
+      { label: 'REVIEW', icon: 'Search' },
+      { label: 'TEST', icon: 'Check' },
+      { label: 'REGRESSION', icon: 'Warning' },
+    ],
+  },
 ] as const;

@@ -5,7 +5,7 @@ import {
   getParticleRaysSettings,
   getServerParticleRaysSettings,
 } from './ParticleRaysStore.ts';
-export function FooterRays() {
+export function ContactRays() {
   const settings = useSyncExternalStore(
     subscribeParticleRaysSettings,
     getParticleRaysSettings,
@@ -30,9 +30,14 @@ export function FooterRays() {
       observer.disconnect();
     };
   }, []);
-  const style = useMemo(() => ({ height: String(settings.area * 100) + '%' }), [settings.area]);
+  const style = useMemo(
+    () => ({
+      height: 'calc(' + String(settings.area) + ' * (100% + var(--layout-contact-rays-extension)))',
+    }),
+    [settings.area],
+  );
   return (
-    <div ref={host} className="footer-rays" aria-hidden="true" style={style}>
+    <div ref={host} className="contact-rays" aria-hidden="true" style={style}>
       {mounted && <ParticleRays settings={settings} />}
     </div>
   );

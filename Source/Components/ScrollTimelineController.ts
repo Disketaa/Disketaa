@@ -15,7 +15,7 @@ type Entry = {
 
 function discover(main: HTMLElement) {
   return Array.from(main.children).flatMap((element) => {
-    if (!(element instanceof HTMLElement) || !element.matches('section, footer')) return [];
+    if (!(element instanceof HTMLElement) || !element.matches('section')) return [];
     const hero = element.classList.contains('hero');
     const id = hero ? main.id : element.id;
     const label = [

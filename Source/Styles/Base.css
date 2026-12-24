@@ -35,7 +35,6 @@ summary:focus-visible {
 figcaption,
 .eyebrow,
 nav,
-.footer-meta,
 .label,
 summary {
   font: var(--font-caption);
@@ -195,7 +194,7 @@ summary {
   }
 }
 
-/* Shared four-step heading and impact effects, with section-specific timing curves. */
+/* Four-step heading and impact effects. */
 @keyframes step-impact {
   0%,
   9%,
@@ -212,18 +211,6 @@ summary {
   25%,
   100% {
     color: var(--color-foreground);
-  }
-  5%,
-  17% {
-    color: var(--color-accent);
-  }
-}
-
-@keyframes step-muted-color {
-  0%,
-  25%,
-  100% {
-    color: var(--color-muted);
   }
   5%,
   17% {

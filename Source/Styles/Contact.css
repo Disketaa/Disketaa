@@ -2,7 +2,7 @@
   position: relative;
   padding: 0 0 var(--spacing-module);
 }
-.footer-rays {
+.contact-rays {
   position: absolute;
   inset: auto 0 0;
   z-index: -1;
@@ -32,17 +32,6 @@
 }
 .contact-link > span:last-child {
   color: var(--color-accent);
-}
-.footer-meta {
-  margin-top: var(--layout-footer-before);
-  padding-top: var(--spacing-4);
-  border-top: var(--layout-section-divider);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.footer-meta a {
-  padding: var(--spacing-2) 0;
 }
 .skip {
   position: absolute;

@@ -27,7 +27,7 @@ float hash(float n) {
 }
 
 // Project through a moving aperture. Each slit has a fine core and a diffuse shoulder.
-// Adapt the licensed aperture to a 180-degree radial fan, opening upward from the footer.
+// Adapt the licensed aperture to a 180-degree radial fan, opening upward from the bottom contact section.
 float aperture(vec2 p) {
   if(p.y<0.)return 0.;
   float x=atan(p.x,max(.0001,p.y))*rays/3.14159265;

@@ -2,8 +2,7 @@ import type { CSSProperties } from 'react';
 import { Projects } from '../Content/Portfolio.ts';
 import { Chapter } from './Chapter.tsx';
 import { Hero } from './Hero.tsx';
-import { Footer } from './Navigation.tsx';
-import { Practice } from './Practice.tsx';
+import { Contact } from './Contact.tsx';
 import { Activity } from './Activity.tsx';
 import { ProfileSection } from './Profile.tsx';
 import { WorkIndex } from './WorkIndex.tsx';
@@ -43,9 +42,8 @@ export function Portfolio() {
           <Chapter key={project.id} project={project} />
         ))}
         <ProfileSection />
-        <Practice />
         <Activity />
-        <Footer />
+        <Contact />
       </main>
       <ScrollTimeline />
     </>

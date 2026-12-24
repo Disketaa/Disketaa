@@ -98,7 +98,6 @@
   --primitive-font-family-onest: 'Onest', sans-serif;
   --primitive-number-0-5: 0.5;
   --primitive-number-0-75: 0.75;
-  --primitive-number-0-6: 0.6;
   --primitive-normal: normal;
   --primitive-line-1-5: 1.5;
   --primitive-weight-400: 400;
@@ -135,8 +134,6 @@
   --color-section-caption: var(--primitive-color-dusky-bronze);
   --color-text-secondary: var(--primitive-color-sand);
   --color-muted-icon-opacity: var(--primitive-number-0-5);
-  --color-art-surface-opacity: var(--primitive-number-0-6);
-  --effect-art-backdrop-blur-radius: var(--primitive-px-12);
   --color-divider: var(--primitive-color-umber);
   --color-accent: var(--primitive-color-gold);
   --color-tone-red: var(--primitive-color-rose-dust);
@@ -239,10 +236,12 @@
     var(--primitive-vw-7),
     var(--primitive-px-128)
   );
-  --layout-footer-before: clamp(
-    var(--primitive-px-80),
-    var(--primitive-vw-10),
-    var(--primitive-px-160)
+
+  /* Preserve the approved bottom ray field when the service footer is removed. */
+  --layout-contact-rays-extension: calc(
+    clamp(var(--spacing-20), var(--primitive-vw-10), var(--primitive-px-160)) +
+      var(--spacing-module) + var(--layout-border-hairline) + var(--text-caption-size) *
+      var(--text-caption-line-height)
   );
 
   /* Pixel corner geometry: reusable opt-in shape dimensions */

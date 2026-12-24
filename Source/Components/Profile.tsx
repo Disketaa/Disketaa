@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { observeStepMotion } from './StepMotion.ts';
 import { ProfileSteps } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
+import { PixelTagList } from './PixelTags.tsx';
 
 const profileLabel = 'Профиль';
 
@@ -37,7 +38,7 @@ export function ProfileSection() {
         <span className="mono">Рабочий метод / 01-04</span>
       </div>
       <ol className="profile-steps">
-        {ProfileSteps.map(([label, title, detail, icon], index) => (
+        {ProfileSteps.map(({ label, title, detail, icon, tone, tags }, index) => (
           <li key={label} className="profile-step">
             <span className="profile-connection" aria-hidden="true" />
             <span className="profile-number">{String(index + 1).padStart(2, '0')}</span>
@@ -51,6 +52,7 @@ export function ProfileSection() {
             </span>
             <h3>{title}</h3>
             <p>{detail}</p>
+            <PixelTagList items={tags} tone={tone} className="mono" />
           </li>
         ))}
       </ol>
