@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -202,8 +203,35 @@ function sourceUsage(code, path) {
   return { found, dynamic };
 }
 
+// The owner approved the production design. The existing registry protects
+// structure; this fingerprint additionally protects values and cascade order.
+// Ignore comments, source positions and outer formatting, not declaration values.
+export function styleFingerprint(styles) {
+  const records = Object.keys(styles)
+    .filter((path) => !path.startsWith('Source/Debug/'))
+    .sort()
+    .map((path) => {
+      const ast = postcss.parse(styles[path], { from: path });
+      function serialize(node) {
+        const children = node.nodes?.filter((child) => child.type !== 'comment').map(serialize);
+        if (node.type === 'decl') return [node.type, node.prop, node.value, !!node.important];
+        if (node.type === 'rule') return [node.type, node.selector, children];
+        if (node.type === 'atrule') return [node.type, node.name, node.params, children ?? null];
+        return [node.type, children];
+      }
+      return [path, serialize(ast)];
+    });
+  return createHash('sha256').update(JSON.stringify(records)).digest('hex');
+}
 export function designViolations(styles, sources, registry) {
   const problems = [];
+  if (
+    registry.$frozenStyleFingerprint !== undefined &&
+    styleFingerprint(styles) !== registry.$frozenStyleFingerprint
+  )
+    problems.push(
+      'Production design is frozen: obtain the owner’s approval before changing styles or design tokens.',
+    );
   const definitions = new Map();
   const roots = new Set();
   const primitiveValues = new Map();
@@ -335,6 +363,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const styles = readSources(files('Source', /\.css$/));
   const sources = readSources(['Index.html', ...files('Source', /\.[jt]sx?$/)]);
   const problems = designViolations(styles, sources, allowed);
+  if (!/^[a-f0-9]{64}$/.test(allowed.$frozenStyleFingerprint ?? ''))
+    problems.push('Missing approved production design fingerprint. Ask the owner.');
   for (const problem of problems) console.error(problem);
   if (problems.length) process.exitCode = 1;
   else console.log('Design token graph, usage and approved registry verified');

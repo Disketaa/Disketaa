@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { violations, registryViolations, records, designViolations } from './CheckDesign.mjs';
+import {
+  violations,
+  registryViolations,
+  records,
+  designViolations,
+  styleFingerprint,
+} from './CheckDesign.mjs';
 test('approved tokens pass', () =>
   assert.deepEqual(
     violations('.x{color:var(--red);margin:var(--space-32);font:var(--font-body)}', 'Layout.css'),
@@ -216,4 +222,31 @@ test('color-state motion reuses the shared utility', () => {
     [],
   );
   assert.deepEqual(violations('*{transition:none!important}', 'Source/Styles/Responsive.css'), []);
+});
+
+test('frozen production design rejects value changes while leaving dev preview isolated', () => {
+  const styles = { [sheet]: ':root{' + base + '}', [layout]: '.x{color:var(--color-accent)}' };
+  const registry = {
+    ...Object.fromEntries(
+      Object.entries(styles).map(([path, value]) => [path, records(value, path)]),
+    ),
+    $frozenStyleFingerprint: styleFingerprint(styles),
+  };
+  assert.deepEqual(designViolations(styles, {}, registry), []);
+  assert.match(
+    designViolations(
+      { ...styles, [sheet]: styles[sheet].replace('#ff392d', '#ffd22e') },
+      {},
+      registry,
+    ).join('\n'),
+    /Production design is frozen/,
+  );
+  assert.equal(
+    styleFingerprint({ ...styles, 'Source/Debug/Playground.css': '.test{color:red}' }),
+    registry.$frozenStyleFingerprint,
+  );
+  assert.equal(
+    styleFingerprint({ ...styles, [layout]: '/* documentation */\n' + styles[layout] }),
+    registry.$frozenStyleFingerprint,
+  );
 });

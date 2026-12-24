@@ -3,14 +3,14 @@
 }
 .end h2 {
   font: var(--font-display-contact);
-  letter-spacing: var(--text-display-contact-letter-spacing);
+  letter-spacing: var(--text-display-letter-spacing);
   margin: var(--layout-contact-title-before) 0 var(--spacing-module);
 }
 .contact-link {
   display: inline-flex;
   align-items: center;
   font: var(--font-heading-contact);
-  letter-spacing: var(--text-heading-contact-letter-spacing);
+  letter-spacing: var(--text-heading-letter-spacing);
   gap: var(--spacing-4);
   border-bottom: var(--layout-border-emphasis) solid var(--color-accent);
 }

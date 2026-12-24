@@ -34,14 +34,7 @@ const headingTokens = {
     '--text-display-compact-size',
     '--text-display-contact-compact-size',
   ],
-  tracking: [
-    '--text-heading-letter-spacing',
-    '--text-heading-index-letter-spacing',
-    '--text-heading-contact-letter-spacing',
-    '--text-display-letter-spacing',
-    '--text-display-section-letter-spacing',
-    '--text-display-contact-letter-spacing',
-  ],
+  tracking: ['--text-heading-letter-spacing', '--text-display-letter-spacing'],
   leading: [
     '--text-heading-line-height',
     '--text-display-line-height',
@@ -51,22 +44,15 @@ const headingTokens = {
 } as const;
 
 const bodyTokens = {
-  family: ['--text-body-family', '--text-body-answer-family'],
-  weight: ['--text-body-weight', '--text-body-answer-weight'],
+  family: ['--text-body-family'],
+  weight: ['--text-body-weight'],
   size: [
     '--text-body-size',
-    '--text-body-answer-size',
-    '--text-body-intro-size',
     '--text-body-detail-size',
     '--text-body-practice-size',
     '--text-body-detail-compact-size',
   ],
-  tracking: [
-    '--text-body-letter-spacing',
-    '--text-body-answer-letter-spacing',
-    '--text-body-detail-letter-spacing',
-    '--text-body-practice-letter-spacing',
-  ],
+  tracking: ['--text-body-letter-spacing'],
   leading: [
     '--text-body-line-height',
     '--text-body-intro-line-height',
@@ -118,7 +104,6 @@ export function createTypographyTokens(): TypographyController {
     ...Object.values(wordmarkTokens).flat(),
     '--font-heading-index',
     '--font-heading-contact',
-    '--font-display-contact',
   ];
   // CSSOM retains fluid custom-property expressions instead of freezing a pixel size.
   const baseline = new Map(names.map((name) => [name, computed.getPropertyValue(name).trim()]));
@@ -168,7 +153,6 @@ export function createTypographyTokens(): TypographyController {
     // without changing the original relative typography rhythm.
     const headingLeading = scaled(read('--text-body-line-height'), selection.heading.leading);
     const contactWeight = 'var(--text-heading-weight)';
-    const displayContactWeight = 'var(--text-display-weight)';
     values.set(
       '--font-heading-index',
       `var(--text-heading-weight) var(--text-heading-index-size)/${headingLeading} var(--text-heading-family)`,
@@ -176,10 +160,6 @@ export function createTypographyTokens(): TypographyController {
     values.set(
       '--font-heading-contact',
       `${contactWeight} var(--text-heading-contact-size)/${headingLeading} var(--text-heading-family)`,
-    );
-    values.set(
-      '--font-display-contact',
-      `${displayContactWeight} var(--text-display-contact-size)/var(--text-display-contact-line-height) var(--text-display-family)`,
     );
     return values;
   }

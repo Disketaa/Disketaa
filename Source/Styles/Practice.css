@@ -1,6 +1,6 @@
 .colophon h2 {
   font: var(--font-display-section);
-  letter-spacing: var(--text-display-section-letter-spacing);
+  letter-spacing: var(--text-display-letter-spacing);
   margin: var(--spacing-16) 0 var(--spacing-12);
 }
 .colophon {
@@ -16,7 +16,7 @@
   max-width: var(--layout-practice-measure);
   font-size: var(--text-body-practice-size);
   line-height: var(--text-body-practice-line-height);
-  letter-spacing: var(--text-body-practice-letter-spacing);
+  letter-spacing: var(--text-body-letter-spacing);
 }
 .method {
   min-width: 0;
@@ -45,8 +45,8 @@ details[open] summary::after {
   content: '−';
 }
 .method .answer {
-  font: var(--font-body-answer);
-  letter-spacing: var(--text-body-answer-letter-spacing);
+  font: var(--font-body);
+  letter-spacing: var(--text-body-letter-spacing);
   color: var(--color-muted);
   margin-bottom: var(--layout-answer-gap-optical);
   max-width: var(--layout-answer-measure);

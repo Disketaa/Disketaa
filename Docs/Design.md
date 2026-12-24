@@ -4,6 +4,10 @@ The 02-grid concept is the baseline. Editorial chapter structure, a monumental w
 
 The approved semantic color values are accent `#ffd22e`, foreground `#f7e9ca`, muted `#917f5f`, and divider `#2d2b25`; background remains `#111110`; the approved subtle surface `#1b1a18` is used by timeline badges. Their literal values live in the corresponding primitive tokens in `Tokens.css`.
 
+## Design status: frozen and owner-approved (2026-12-24)
+
+The visual foundation is complete. Future work is content and functional implementation using the existing design. Only the owner decides whether to alter the visual design, including existing token values, typography, spacing, colors, layout, graphics, navigation, and motion. Do not make opportunistic visual adjustments. The existing Design Registry now stores a SHA-256 fingerprint of production CSS declaration and rule order, including Tokens.css; CheckDesign rejects drift even when a changed value uses only approved tokens. Debug-only CSS is excluded and preview changes remain experimental. The fingerprint is a development guardrail, not an access-control boundary: update it only for explicitly approved edits, after visual verification, in the same commit as the approved change.
+
 ## Reuse and approval
 
 **Переиспользуй существующие либо спроси пользователя.** Check the existing tokens and components before editing. A unique layout does not automatically need a separate component: use the existing component, approved variants, or shared primitives. For a genuinely missing value/variant, state the reason and proposed usage to the owner; after approval, add one named token or extension, document intended scope, migrate matching occurrences where appropriate, and run checks. Avoid duplicating semantics or token values just to name a second one. Token definitions are allow-listed by location, not by arbitrary inline exceptions.
@@ -21,7 +25,7 @@ For shared spacing, use the existing 4 px scale (`--spacing-unit`, `--spacing-2`
 
 ### Typography roles
 
-Each role has five centralized parameters: `--text-{role}-family`, `-size`, `-weight`, `-line-height`, `-letter-spacing`. The `--font-{role}` shorthand composes the first four; apply the matching letter-spacing token separately. Existing optical variants reuse inherited/shared parameters instead of inventing five separate aliases per variant.
+Each role has five centralized parameters: `--text-{role}-family`, `-size`, `-weight`, `-line-height`, `-letter-spacing`. The `--font-{role}` shorthand composes the first four; apply the matching letter-spacing token separately. Existing optical variants reuse inherited/shared parameters instead of inventing five separate aliases per variant. Body, intro and disclosure answers share the actual 14 px Body size; their previous round/clamp expressions always evaluated to 14 px. Intro keeps distinct leading, and detail/practice remain fluid. Variants reuse the primary role tracking. The six primary roles and the independently fixed Timeline remain distinct even where their values coincide.
 
 | Role     | Current assignment                                                        |
 | -------- | ------------------------------------------------------------------------- |
@@ -36,7 +40,7 @@ The owner approved Tinylorder and Onest with the local-font typography configura
 
 ### Grid and optical exceptions
 
-The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px rules, 3/5/10 px marker/focus/caption details, 17/18 px disclosure/answer offsets, 22 px fluid rail minimum, 230 px section bound and negative marker offsets are optical exceptions rather than new spacing steps. Typography keeps the original non-grid font sizes (including 11/15/17/21/22/23/26/54/58/98/150/170/201 px), fractional line heights, letter spacing, and viewport-dependent clamps. The hidden skip link retains -9999 px; text measures in ch, responsive vw values, grid track ratios, angles, aspect ratios and the 680/1000 px breakpoints preserve the approved composition. No layout geometry is rounded merely to satisfy the grid. Tinylorder Body, Caption, Label and ScrollTimeline sizes use the 7 CSS px grid (128/896 font units), with the built-in one-cell letter gap and no additional tracking. Onest Heading/Display and Wordmark use the chosen real variable weights; responsive sizes and line heights retain their established scale.
+The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px rules, 3/5/10 px marker/focus/caption details, 17/18 px disclosure/answer offsets, 22 px fluid rail minimum, 230 px section bound and negative marker offsets are optical exceptions rather than new spacing steps. Typography keeps the original non-grid font sizes (including 17/21/22/23/26/54/58/98/150/170/201 px), fractional line heights, letter spacing, and viewport-dependent clamps. The hidden skip link retains -9999 px; text measures in ch, responsive vw values, grid track ratios, angles, aspect ratios and the 680/1000 px breakpoints preserve the approved composition. No layout geometry is rounded merely to satisfy the grid. Tinylorder Body, Caption, Label and ScrollTimeline sizes use the 7 CSS px grid (128/896 font units), with the built-in one-cell letter gap and no additional tracking. Onest Heading/Display and Wordmark use the chosen real variable weights; responsive sizes and line heights retain their established scale.
 
 ## Registry and validation
 
@@ -46,7 +50,7 @@ The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px ru
 - Semantic values compose registered tokens, not raw literal colors, dimensions or typography. All six registered typography roles must contain their full five parameters plus the font shorthand.
 - `$rawValues` allow-lists existing nonzero structural numeric signatures in the exact stylesheet, selector/at-rule context and property. Zero and structural keywords remain permitted. Changes to numeric signatures require documented approval; ordinary dimensional, motion, color and typography raw values remain forbidden. CSS media predicates, artwork SVG and the HTML theme-color fallback keep their existing separate scope.
 - TypeScript/JSX literal token references are inspected using the TypeScript AST; comments do not count as usage. For computed CSSOM token names or template interpolations, register an exact source file, token list, and reason in `$dynamicReferences`. Unknown references, missing files and stale computed-reference declarations fail. This is explicit tracking of runtime-generated names, not an unrestricted wildcard.
-- Recheck actual rendering when changing approved token values: the registry cannot judge design taste, all possible runtime-generated names, or whether the owner approved an edit.
+- Recheck actual rendering when changing approved token values: the registry cannot judge design taste, all possible runtime-generated names, or whether the owner approved an edit. The frozen production CSS fingerprint catches value and cascade changes; TypeScript, artwork and interaction behavior still require review against the owner-approved design.
 
 ## Verification
 

@@ -13,6 +13,11 @@
 - ESLint, Prettier and Stylelint caches live in ignored `.cache`; TypeScript uses `.cache/tsconfig.tsbuildinfo`. The runner invalidates formatter/linter caches when source or configuration fingerprints change. GitHub Actions caches `.cache`; do not commit cache files.
 - Preserve unrelated work. Do not change global Git settings. Commit only task-owned files.
 
+## Approved design freeze (2026-12-24)
+
+- The owner considers the design complete. Do not autonomously change appearance, typography, spacing, palette, composition, icons, scrollbar, animation, background, or responsive visual behavior, even by replacing an existing token. Propose the exact change and obtain explicit owner approval first. Content/case work may reuse the approved components and styles; nonvisual engineering fixes must preserve appearance.
+- The production CSS and token values are protected by the frozen fingerprint in the existing Design Registry. Never refresh or remove that fingerprint to make an unapproved change pass. An owner-approved visual change must be narrowly scoped, verified in a real browser, and update the registry fingerprint in the same commit. Dev-only experiments do not authorize production changes.
+
 ## React Bits registry workflow
 
 - Use the official shadcn MCP for read-only registry discovery. Prefer the TS-CSS variant (TypeScript with plain CSS), not Tailwind. For complete source use the read-only CLI view command if MCP returns only metadata.

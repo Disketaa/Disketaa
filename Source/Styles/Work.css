@@ -20,7 +20,7 @@
 }
 .index-title {
   font: var(--font-heading-index);
-  letter-spacing: var(--text-heading-index-letter-spacing);
+  letter-spacing: var(--text-heading-letter-spacing);
 }
 .arr {
   font-size: var(--text-label-arrow-size);
@@ -110,7 +110,7 @@
 .detail p {
   font-size: var(--text-body-detail-size);
   line-height: var(--text-body-detail-line-height);
-  letter-spacing: var(--text-body-detail-letter-spacing);
+  letter-spacing: var(--text-body-letter-spacing);
   max-width: var(--layout-detail-measure);
 }
 .reversed {

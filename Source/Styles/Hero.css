@@ -57,7 +57,7 @@ figure {
 }
 .cross {
   font: var(--font-label-symbol);
-  letter-spacing: var(--text-label-symbol-letter-spacing);
+  letter-spacing: var(--text-label-letter-spacing);
   color: var(--color-accent);
 }
 .intro h2 {
@@ -68,7 +68,7 @@ figure {
   max-width: var(--layout-intro-measure);
   margin-left: auto;
   color: var(--color-muted);
-  font-size: var(--text-body-intro-size);
+  font-size: var(--text-body-size);
   line-height: var(--text-body-intro-line-height);
 }
 :root[data-text-motion-pending] .word,
