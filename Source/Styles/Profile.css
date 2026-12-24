@@ -38,6 +38,7 @@
   padding: var(--spacing-4) var(--spacing-4) 0 0;
 }
 .profile-step::before {
+  transform-origin: bottom left;
   content: '';
   position: absolute;
   bottom: 100%;
@@ -50,11 +51,57 @@
   font: var(--font-heading);
   color: var(--color-accent);
 }
+.profile-label {
+  position: absolute;
+  inset-block-start: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  padding-inline: var(--spacing-unit);
+  background: var(--color-background);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  justify-content: center;
+  white-space: nowrap;
+}
+.profile-icon {
+  flex: none;
+  transform: translateY(calc(var(--layout-border-hairline) * -1));
+  width: var(--text-caption-size);
+  height: var(--text-caption-size);
+  background: currentcolor;
+  opacity: var(--color-muted-icon-opacity);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
 .profile-step h3 {
   font: var(--font-heading-index);
 }
+.profile-step p {
+  margin-block-start: calc(var(--spacing-3) / -2);
+}
 
 @media (max-width: 680px) {
+  .profile-label {
+    font-size: var(--text-label-serial-compact-size);
+    gap: var(--spacing-unit);
+  }
+  .profile-icon {
+    width: var(--text-label-serial-compact-size);
+    height: var(--text-label-serial-compact-size);
+  }
+  .profile-number,
+  .profile-step h3 {
+    font-size: var(--text-heading-compact-size);
+  }
+  .profile-step h3 {
+    line-height: var(--text-body-detail-line-height);
+    overflow-wrap: anywhere;
+  }
   .profile-title {
     display: grid;
     margin-bottom: var(--spacing-module);
@@ -62,5 +109,176 @@
   .profile-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: var(--spacing-module);
+  }
+}
+
+.profile-connection {
+  position: absolute;
+  inset: calc(var(--layout-border-hairline) * -1) 0 auto;
+  width: 100%;
+  height: var(--layout-border-hairline);
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile[data-profile-motion] .profile-step:nth-child(2) {
+    animation-delay: calc(var(--motion-profile-cycle) / 4);
+  }
+  .profile[data-profile-motion] .profile-step:nth-child(3) {
+    animation-delay: calc(var(--motion-profile-cycle) / 2);
+  }
+  .profile[data-profile-motion] .profile-step:nth-child(4) {
+    animation-delay: calc(var(--motion-profile-cycle) * 0.75);
+  }
+  .profile[data-profile-motion] .profile-step::before {
+    animation: profile-marker var(--motion-profile-cycle) ease-in-out infinite both;
+    animation-delay: inherit;
+  }
+  .profile[data-profile-motion] .profile-connection {
+    animation:
+      profile-fill-first var(--motion-profile-cycle) ease-in-out infinite both,
+      profile-line-fade var(--motion-profile-cycle) ease-in-out infinite both;
+  }
+  .profile[data-profile-motion] .profile-step:nth-child(2) .profile-connection {
+    animation-name: profile-fill-second, profile-line-fade;
+  }
+  .profile[data-profile-motion] .profile-step:nth-child(3) .profile-connection {
+    animation-name: profile-fill-third, profile-line-fade;
+  }
+  .profile[data-profile-motion] .profile-step:nth-child(4) .profile-connection {
+    animation-name: profile-fill-fourth, profile-line-fade;
+  }
+  .profile[data-profile-motion] .profile-label {
+    animation: profile-label-impact var(--motion-profile-cycle) ease-in-out infinite both;
+    animation-delay: inherit;
+  }
+  .profile[data-profile-motion] .profile-step :is(.profile-number, h3) {
+    animation: profile-impact var(--motion-profile-cycle) ease-in-out infinite both;
+    animation-delay: inherit;
+  }
+}
+
+@keyframes profile-marker {
+  0%,
+  25%,
+  100% {
+    background-color: var(--color-muted);
+    transform: scale(1);
+  }
+  5%,
+  17% {
+    background-color: var(--color-accent);
+    transform: scale(1.25);
+  }
+}
+
+@keyframes profile-fill-first {
+  0% {
+    transform: scaleX(0);
+    background-color: var(--color-accent);
+  }
+  20% {
+    transform: scaleX(1);
+    background-color: var(--color-accent);
+  }
+  25%,
+  100% {
+    transform: scaleX(1);
+    background-color: var(--color-muted);
+  }
+}
+
+@keyframes profile-fill-second {
+  0%,
+  25% {
+    transform: scaleX(0);
+    background-color: var(--color-accent);
+  }
+  45% {
+    transform: scaleX(1);
+    background-color: var(--color-accent);
+  }
+  50%,
+  100% {
+    transform: scaleX(1);
+    background-color: var(--color-muted);
+  }
+}
+
+@keyframes profile-fill-third {
+  0%,
+  50% {
+    transform: scaleX(0);
+    background-color: var(--color-accent);
+  }
+  70% {
+    transform: scaleX(1);
+    background-color: var(--color-accent);
+  }
+  75%,
+  100% {
+    transform: scaleX(1);
+    background-color: var(--color-muted);
+  }
+}
+
+@keyframes profile-fill-fourth {
+  0%,
+  75% {
+    transform: scaleX(0);
+    background-color: var(--color-accent);
+  }
+  92% {
+    transform: scaleX(1);
+    background-color: var(--color-accent);
+  }
+  94%,
+  100% {
+    transform: scaleX(1);
+    background-color: var(--color-muted);
+  }
+}
+
+@keyframes profile-line-fade {
+  0%,
+  94% {
+    opacity: initial;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes profile-impact {
+  0%,
+  9%,
+  100% {
+    filter: none;
+  }
+  3% {
+    filter: blur(calc(var(--motion-text-blur-radius) / 2));
+  }
+}
+
+@keyframes profile-label-impact {
+  0%,
+  8%,
+  25%,
+  100% {
+    color: var(--color-muted);
+    filter: none;
+  }
+  10% {
+    color: var(--color-accent);
+    filter: blur(calc(var(--motion-text-blur-radius) / 2));
+  }
+  15%,
+  20% {
+    color: var(--color-accent);
+    filter: none;
   }
 }

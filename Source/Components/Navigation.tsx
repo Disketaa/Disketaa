@@ -1,20 +1,4 @@
-import { Profile, Navigation, Projects } from '../Content/Portfolio.ts';
-export function Header() {
-  return (
-    <header className="top">
-      <div className="edition mono">
-        <i className="square" /> D / K <span className="year">— ПОРТФОЛИО, 2026</span>
-      </div>
-      <nav aria-label="Основная навигация">
-        {Navigation.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
-    </header>
-  );
-}
+import { Profile, Projects } from '../Content/Portfolio.ts';
 export function Footer() {
   return (
     <footer id="contact" className="end" data-timeline-label="Контакты">

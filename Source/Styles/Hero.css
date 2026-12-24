@@ -1,26 +1,3 @@
-.top {
-  padding: var(--spacing-6) 0 var(--spacing-4);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: var(--layout-border-hairline) solid var(--color-divider);
-  gap: var(--spacing-4);
-}
-.edition {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-3);
-}
-.square {
-  width: var(--spacing-3);
-  height: var(--spacing-3);
-  background: var(--color-accent);
-  display: inline-block;
-}
-nav {
-  display: flex;
-  gap: var(--layout-navigation-gap);
-}
 nav a:hover,
 .textlink:hover,
 summary:hover {
@@ -47,6 +24,41 @@ figure {
   font: var(--font-wordmark);
   letter-spacing: var(--text-wordmark-letter-spacing);
   fill: var(--color-foreground);
+}
+.word [data-wordmark-echo] {
+  user-select: none;
+  pointer-events: none;
+}
+.word .word-echo-fill {
+  fill: var(--color-background);
+}
+.word .word-echo-fill,
+.word [data-wordmark-solid] {
+  stroke: var(--color-background);
+  stroke-width: var(--spacing-2);
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+.word .word-echo-dither {
+  fill: var(--color-divider);
+  fill-opacity: initial;
+}
+.word .word-echo:first-child .word-echo-dither {
+  fill: var(--color-surface-subtle);
+  fill-opacity: var(--color-muted-icon-opacity);
+}
+.word .word-echo:nth-child(2) .word-echo-dither {
+  fill: var(--color-media-placeholder);
+  fill-opacity: initial;
+}
+.word [data-wordmark-raster] {
+  image-rendering: pixelated;
+}
+.word #wordmark-dither-half rect,
+.word #wordmark-dither-quarter rect,
+.word #wordmark-dither-eighth rect {
+  fill: var(--color-foreground);
+  shape-rendering: crispedges;
 }
 .intro {
   margin-top: var(--spacing-6);

@@ -56,3 +56,16 @@ The Mobile 4x audit of the old protocol (2026-12-24, HEAD 12f15b4, trace `PerfRe
 - **Measurement limitation (addressed in v2):** v1 first tap combined auto-positioning from scrollY 0 to ~3959 and actual interaction. V2 measures those separately. Aggregate RAF P99 includes cold load and is not a GPU-present FPS or isolated scroll score; CPU throttling does not emulate a physical mobile GPU, memory or thermals. Paint/composite remain N/A in ordinary metrics, trace has limited categories; do not ascribe a gap to React hydration or GPU without direct evidence.
 
 React Bits was not installed at the time of this audit. Preserve the existing visual effects and SVG/CSS until case media and design are finalized. Reprofile after approved changes; never approve a new baseline just to hide a regression.
+
+## Profile and wordmark finalization (2026-12-24)
+
+Two quick runs on the same Windows/Edge machine compared the approved dirty design before and after the atlas optimization; neither is an approved baseline. The first run used the approved visuals with a TypeScript-only narrowing fix. Three atlases are encoded once at initial load (verified in production at 1440, 390 and 320 px); redundant initial ResizeObserver encoding is skipped. Packed RGBA output preserves cell colors and geometry, and the 48-frame warp remains native animation.
+
+| Metric         | Desktop before → after | Mobile 4× before → after |
+| -------------- | ---------------------- | ------------------------ |
+| P95 frame time | 19.6 → 11.1 ms         | 47.3 → 47.2 ms           |
+| P99 frame time | 69.4 → 30.5 ms         | 133.3 → 111.1 ms         |
+| Frames >33 ms  | 10.5 → 4.5             | 37 → 45.5                |
+| Script time    | 415.6 → 170.7 ms       | 844 → 724.3 ms           |
+
+These two measured repetitions per profile are useful directional evidence, not proof of a stable regression or a general mobile speedup. Mobile slow/fast-scroll tails remain a concern; no change to the benchmark or approved baseline. Reports: `Run-2026-12-24T16-40-00-028Z-eee4cde1.json` and `Run-2026-12-24T16-42-52-743Z-89963269.json` in PerfResults.

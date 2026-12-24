@@ -19,7 +19,7 @@ type AnimationRecord = {
 
 const targetSelector = 'main h2.pixel-text, main h3, main p';
 const excludedSelector =
-  'a, button, summary, nav, .scroll-timeline, figcaption, .mono, .label, .eyebrow, .footer-meta, .skip, svg, video, img';
+  'a, button, summary, nav, .scroll-timeline, figcaption, .mono, .label, .eyebrow, .footer-meta, .skip, svg, video, img, [data-shelves-reveal]';
 const maxUnits = 48;
 const maxAnimationTime = 1800;
 

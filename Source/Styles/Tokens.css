@@ -59,7 +59,6 @@
   --primitive-vw-44: 44vw;
   --primitive-px-900: 900px;
   --primitive-vw-56: 56vw;
-  --primitive-vw-3: 3vw;
   --primitive-vw-10: 10vw;
   --primitive-vw-11: 11vw;
   --primitive-vw-13: 13vw;
@@ -78,6 +77,8 @@
   --primitive-duration-400ms: 0.4s;
   --primitive-duration-600ms: 0.6s;
   --primitive-duration-1100ms: 1.1s;
+  --primitive-duration-9600ms: 9.6s;
+  --primitive-duration-1600ms: 1.6s;
   --primitive-px-92: 92px;
   --primitive-angle-12deg: 12deg;
   --primitive-curve-smooth: cubic-bezier(0.45, 0, 0.2, 1);
@@ -173,11 +174,6 @@
   --layout-media-height-min-wide: var(--primitive-vw-44);
   --layout-media-height-max: var(--primitive-px-900);
   --layout-media-height-min-compact: var(--primitive-vw-56);
-  --layout-navigation-gap: clamp(
-    var(--primitive-px-12),
-    var(--primitive-vw-3),
-    var(--primitive-px-48)
-  );
   --layout-hero-bottom: max(var(--primitive-px-112), var(--primitive-vw-10));
   --layout-hero-art-gap: clamp(
     var(--primitive-px-80),
@@ -235,6 +231,8 @@
   --motion-text-blur-stagger: var(--primitive-duration-28ms);
   --motion-text-blur-radius: var(--primitive-px-4);
   --motion-wordmark-duration: var(--primitive-duration-1100ms);
+  --motion-profile-cycle: var(--primitive-duration-9600ms);
+  --motion-wordmark-warp-duration: var(--primitive-duration-1600ms);
   --motion-wordmark-travel: var(--primitive-px-92);
   --motion-wordmark-skew: var(--primitive-angle-12deg);
   --motion-wordmark-easing: var(--primitive-curve-smooth);

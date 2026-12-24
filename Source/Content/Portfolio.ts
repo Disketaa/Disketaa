@@ -16,7 +16,7 @@ export type Project = {
   blocks: readonly CaseBlock[];
 };
 export const Illustrations = {
-  word: { file: 'Wordmark', width: 768, height: 190, viewBoxY: -12, alt: '' },
+  word: { file: 'Wordmark', width: 768, height: 334, viewBoxY: -156, alt: '' },
   hero: { file: 'FoldedField', width: 1000, height: 310, alt: 'Складчатая форма из штрихов' },
   apricot: {
     file: 'Apricot',
@@ -40,11 +40,6 @@ export const Profile = {
     'Я Disketaa. Работаю на стыке визуального дизайна и разработки. Проверяю идеи в прототипах, чтобы понять, какие из них действительно работают.',
   github: 'https://github.com/Disketaa',
 };
-export const Navigation = [
-  { href: '#work', label: 'Работы' },
-  { href: '#practice', label: 'Подход' },
-  { href: '#contact', label: 'Контакты ↗' },
-];
 export const Projects: readonly Project[] = [
   {
     id: 'apricot',
@@ -105,8 +100,8 @@ export const Process = [
 ];
 
 export const ProfileSteps = [
-  ['Разобрать', 'Найти задачу', 'Контекст и ограничения.'],
-  ['Наметить', 'Собрать макет', 'Композиция и состояния.'],
-  ['Сделать', 'Оживить прототип', 'Компоненты и поведение.'],
-  ['Проверить', 'Сверить результат', 'Регрессии и замеры.'],
+  ['Разобрать', 'Начинаю с задачи', 'Определяю проблему и требования.', 'Search'],
+  ['Наметить', 'Проектирую вручную', 'Продумываю логику и интерфейс.', 'Move'],
+  ['Сделать', 'Собираю по частям', 'Управляю разработкой через ИИ.', 'Palette'],
+  ['Проверить', 'Проверяю сам', 'Тестирую, измеряю, исправляю.', 'Check'],
 ] as const;

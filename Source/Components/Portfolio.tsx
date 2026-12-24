@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { Projects } from '../Content/Portfolio.ts';
 import { Chapter } from './Chapter.tsx';
 import { Hero } from './Hero.tsx';
-import { Header, Footer } from './Navigation.tsx';
+import { Footer } from './Navigation.tsx';
 import { Practice } from './Practice.tsx';
 import { ProfileSection } from './Profile.tsx';
 import { WorkIndex } from './WorkIndex.tsx';
@@ -36,7 +36,6 @@ export function Portfolio() {
         Перейти к избранным работам
       </a>
       <main className="frame" id="top" style={contentStyle}>
-        <Header />
         <Hero />
         <ProfileSection />
         <WorkIndex />
