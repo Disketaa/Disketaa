@@ -65,6 +65,26 @@ summary {
   background: var(--color-surface-subtle);
 }
 
+.pixel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+}
+
+.pixel-tag {
+  padding-inline: var(--spacing-2);
+  gap: var(--spacing-unit);
+  white-space: nowrap;
+}
+
+.pixel-tag-icon {
+  flex: none;
+  width: var(--text-caption-size);
+  height: var(--text-caption-size);
+  opacity: var(--color-muted-icon-opacity);
+  transition: opacity var(--motion-duration-fast);
+}
+
 .pixel-icon {
   background: currentcolor;
   mask-position: center;
@@ -142,5 +162,41 @@ summary {
   :root[data-text-motion-pending]::after {
     opacity: 1;
     visibility: visible;
+  }
+}
+
+/* Shared four-step heading and impact effects, with section-specific timing curves. */
+@keyframes step-impact {
+  0%,
+  9%,
+  100% {
+    filter: none;
+  }
+  3% {
+    filter: blur(calc(var(--motion-text-blur-radius) / 2));
+  }
+}
+
+@keyframes step-heading-color {
+  0%,
+  25%,
+  100% {
+    color: var(--color-foreground);
+  }
+  5%,
+  17% {
+    color: var(--color-accent);
+  }
+}
+
+@keyframes step-muted-color {
+  0%,
+  25%,
+  100% {
+    color: var(--color-muted);
+  }
+  5%,
+  17% {
+    color: var(--color-accent);
   }
 }

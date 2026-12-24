@@ -6,6 +6,7 @@
   --primitive-color-coal: #111110;
   --primitive-color-cream: #f7e9ca;
   --primitive-color-bronze: #917f5f;
+  --primitive-color-sand: #b5a484;
   --primitive-color-umber: #2d2b25;
   --primitive-color-gold: #ffd22e;
   --primitive-color-ochre-muted: #bda15a;
@@ -55,8 +56,6 @@
   --primitive-px-420: 420px;
   --primitive-duration-4400ms: 4400ms;
   --primitive-ch-23: 23ch;
-  --primitive-ch-26: 26ch;
-  --primitive-ch-35: 35ch;
   --primitive-px-1: 1px;
   --primitive-px-2: 2px;
   --primitive-px-5: 5px;
@@ -64,8 +63,6 @@
   --primitive-px-3: 3px;
   --primitive-px-negative-3: -3px;
   --primitive-number-negative-1: -1;
-  --primitive-px-17: 17px;
-  --primitive-px-18: 18px;
   --primitive-px-negative-9999: -9999px;
   --primitive-vw-44: 44vw;
   --primitive-px-900: 900px;
@@ -118,11 +115,7 @@
   --primitive-line-0-92: 0.92;
   --primitive-vw-3-2: 3.2vw;
   --primitive-px-46: 46px;
-  --primitive-line-1-55: 1.55;
   --primitive-line-1-11: 1.11;
-  --primitive-px-26: 26px;
-  --primitive-vw-3-3: 3.3vw;
-  --primitive-line-1-13: 1.13;
   --primitive-px-28: 28px;
   --primitive-px-40: 40px;
   --primitive-px-58: 58px;
@@ -134,6 +127,7 @@
   --color-background: var(--primitive-color-coal);
   --color-foreground: var(--primitive-color-cream);
   --color-muted: var(--primitive-color-bronze);
+  --color-text-secondary: var(--primitive-color-sand);
   --color-muted-icon-opacity: var(--primitive-number-0-5);
   --color-divider: var(--primitive-color-umber);
   --color-accent: var(--primitive-color-gold);
@@ -156,7 +150,6 @@
   --spacing-module: var(--primitive-px-32);
   --spacing-11: var(--primitive-px-44);
   --spacing-12: var(--primitive-px-48);
-  --spacing-13: var(--primitive-px-52);
   --spacing-14: var(--primitive-px-56);
   --spacing-16: var(--primitive-px-64);
   --spacing-20: var(--primitive-px-80);
@@ -173,8 +166,6 @@
   --layout-index-max-width: var(--primitive-px-1180);
   --layout-intro-measure: var(--primitive-ch-38);
   --layout-detail-measure: var(--primitive-ch-23);
-  --layout-practice-measure: var(--primitive-ch-26);
-  --layout-answer-measure: var(--primitive-ch-35);
   --layout-border-hairline: var(--primitive-px-1);
   --layout-section-divider: var(--layout-border-hairline) var(--primitive-border-dotted)
     var(--color-divider);
@@ -186,8 +177,6 @@
   --layout-marker-stroke: var(--primitive-px-3);
   --layout-marker-offset-top: var(--primitive-px-negative-3);
   --layout-marker-offset-left: calc(var(--primitive-number-negative-1) * var(--spacing-unit));
-  --layout-disclosure-padding-optical: var(--primitive-px-17);
-  --layout-answer-gap-optical: var(--primitive-px-18);
   --layout-visually-hidden-offset: var(--primitive-px-negative-9999);
   --layout-media-height-min-wide: var(--primitive-vw-44);
   --layout-media-height-max: var(--primitive-px-900);
@@ -261,7 +250,7 @@
   --motion-text-blur-stagger: var(--primitive-duration-28ms);
   --motion-text-blur-radius: var(--primitive-px-4);
   --motion-wordmark-duration: var(--primitive-duration-1100ms);
-  --motion-profile-cycle: var(--primitive-duration-9600ms);
+  --motion-step-cycle: var(--primitive-duration-9600ms);
   --motion-wordmark-warp-duration: var(--primitive-duration-1600ms);
   --motion-wordmark-travel: var(--primitive-px-92);
   --motion-wordmark-skew: var(--primitive-angle-12deg);
@@ -374,7 +363,6 @@
   );
   --font-heading-contact: var(--text-heading-weight)
     var(--text-heading-contact-size)/var(--text-body-line-height) var(--text-heading-family);
-  --text-body-intro-line-height: var(--primitive-line-1-55);
   --text-body-detail-size: max(
     var(--primitive-px-14),
     round(
@@ -387,18 +375,6 @@
     )
   );
   --text-body-detail-line-height: var(--primitive-line-1-11);
-  --text-body-practice-size: max(
-    var(--primitive-px-14),
-    round(
-      nearest,
-      calc(
-        clamp(var(--primitive-px-26), var(--primitive-vw-3-3), var(--primitive-px-52)) *
-          var(--primitive-number-0-75)
-      ),
-      var(--primitive-px-7)
-    )
-  );
-  --text-body-practice-line-height: var(--primitive-line-1-13);
   --text-label-serial-compact-size: var(--primitive-px-7);
   --text-heading-compact-size: round(
     nearest,

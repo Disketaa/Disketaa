@@ -1,18 +1,13 @@
 import { Projects } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
 import { clearHoverBlur, pulseHoverBlur } from './HoverMotion.ts';
-import type { PointerEvent, FocusEvent, CSSProperties } from 'react';
-import { pixelBlockToken } from './PixelCornerGeometry.ts';
+import type { PointerEvent, FocusEvent } from 'react';
+import { PixelTagList, PixelTagIcon } from './PixelTags.tsx';
 
 const tagIcons: Partial<Record<string, string>> = {
   Automation: 'Gear',
   'Party Game': 'Gamepad',
 };
-
-const tagCorners = {
-  '--pixel-corner-block': pixelBlockToken(2),
-  '--pixel-corner-block-right': pixelBlockToken(2),
-} as CSSProperties;
 
 function pulse(event: PointerEvent<HTMLAnchorElement> | FocusEvent<HTMLAnchorElement>) {
   if ('pointerType' in event && event.pointerType === 'touch') return;
@@ -53,34 +48,15 @@ export function WorkIndex() {
               <span className="index-description motion-color">{entry.overview.description}</span>
             </span>
             <span className="index-meta mono motion-color" data-hover-blur>
-              <span className="index-tags">
-                {entry.overview.tags.map((tag) => {
-                  const icon = getIconMaskStyle(tagIcons[tag] ?? tag);
-                  return (
-                    <span
-                      className="index-tag pixel-plate pixel-corner-mask-1"
-                      key={tag}
-                      style={tagCorners}
-                      title={tag}
-                    >
-                      {icon && (
-                        <span
-                          className="index-meta-icon pixel-icon"
-                          aria-hidden="true"
-                          style={icon}
-                        />
-                      )}
-                      <span className="index-tag-text">{tag}</span>
-                    </span>
-                  );
-                })}
-              </span>
+              <PixelTagList
+                className="index-tags"
+                items={entry.overview.tags.map((label) => ({
+                  label,
+                  icon: tagIcons[label] ?? label,
+                }))}
+              />
               <time dateTime={entry.overview.createdAt} title={fullDate} aria-label={fullDate}>
-                <span
-                  className="index-meta-icon pixel-icon"
-                  aria-hidden="true"
-                  style={getIconMaskStyle('Clock')}
-                />
+                <PixelTagIcon icon="Clock" />
                 <span className="index-date-full" aria-hidden="true">
                   {fullDate}
                 </span>

@@ -96,7 +96,7 @@ figure {
 .hero-study-copy {
   grid-area: copy;
   max-width: var(--layout-intro-measure);
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
   font: var(--font-body);
 }
 .hero-study-copy p {
@@ -197,7 +197,7 @@ figure {
   opacity: 0;
 }
 .hero-study-muted {
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
 }
 .hero-study-title[data-shelves-hidden] > .hero-study-muted {
   color: transparent;

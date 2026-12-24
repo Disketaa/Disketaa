@@ -3,6 +3,7 @@ export const colorTokens = [
   { name: '--color-background', label: 'Background' },
   { name: '--color-foreground', label: 'Foreground' },
   { name: '--color-muted', label: 'Muted' },
+  { name: '--color-text-secondary', label: 'Secondary text' },
   { name: '--color-divider', label: 'Divider' },
   { name: '--color-mask-opaque', label: 'Mask' },
   { name: '--color-media-placeholder', label: 'Media placeholder' },

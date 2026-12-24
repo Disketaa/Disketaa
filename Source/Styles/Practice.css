@@ -1,53 +1,190 @@
-.colophon h2 {
-  font: var(--font-display-section);
-  letter-spacing: var(--text-display-letter-spacing);
-  margin: var(--spacing-16) 0 var(--spacing-12);
-}
 .colophon {
   padding: 0 0 var(--spacing-32);
 }
-.about {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: var(--spacing-16);
-  margin: var(--spacing-20) 0 var(--spacing-28) var(--layout-rail);
+
+.practice-content {
+  color: var(--color-foreground);
 }
-.about p {
-  max-width: var(--layout-practice-measure);
-  font-size: var(--text-body-practice-size);
-  line-height: var(--text-body-practice-line-height);
-  letter-spacing: var(--text-body-letter-spacing);
+
+.practice-content .practice-title {
+  font: var(--font-display-section);
+  letter-spacing: var(--text-display-letter-spacing);
+  margin: 0 0 var(--spacing-12);
 }
-.method {
-  min-width: 0;
+
+.practice-number {
+  color: var(--color-accent);
 }
-.method details {
-  border-top: var(--layout-section-divider);
-}
-.method details:last-child {
-  border-bottom: var(--layout-section-divider);
-}
-summary {
-  cursor: pointer;
-  list-style: none;
-  padding: var(--layout-disclosure-padding-optical) 0;
-  display: flex;
-  gap: var(--spacing-6);
-  justify-content: space-between;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary::after {
-  content: '+';
-}
-details[open] summary::after {
-  content: '−';
-}
-.method .answer {
-  font: var(--font-body);
-  letter-spacing: var(--text-body-letter-spacing);
+
+.practice-meta {
   color: var(--color-muted);
-  margin-bottom: var(--layout-answer-gap-optical);
-  max-width: var(--layout-answer-measure);
+  overflow-wrap: anywhere;
+}
+
+.practice-engineering-mark {
+  display: block;
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+  color: var(--color-muted);
+  flex: none;
+}
+
+.practice-icon-image {
+  image-rendering: pixelated;
+}
+
+/* 03 / Engineering diagram — four isometric plates and linked callouts. */
+.practice-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'one art' 'two art' 'three art' 'four art';
+  grid-template-rows: repeat(4, auto);
+  align-items: start;
+  column-gap: var(--spacing-6);
+}
+
+.practice-diagram-art-slot {
+  grid-area: art;
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.practice-diagram-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.practice-diagram-layer {
+  color: var(--color-muted);
+}
+
+.practice-diagram-layer .practice-engineering-mark {
+  width: var(--spacing-module);
+  height: var(--spacing-module);
+  color: inherit;
+}
+
+.practice-callout {
+  display: grid;
+  gap: var(--spacing-3);
+  text-align: left;
+  border: 0;
+  border-top: var(--layout-section-divider);
+  padding: var(--spacing-4) 0;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.practice-callout[data-callout='1'] {
+  grid-area: one;
+}
+
+.practice-callout[data-callout='2'] {
+  grid-area: two;
+}
+
+.practice-callout[data-callout='3'] {
+  grid-area: three;
+}
+
+.practice-callout[data-callout='4'] {
+  grid-area: four;
+}
+
+.practice-callout-title {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: baseline;
+  font: var(--font-heading-index);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.practice-callout-name {
+  color: var(--color-foreground);
+}
+
+.practice-callout-description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body);
+}
+
+.practice-callout .practice-number {
+  color: inherit;
+}
+
+@media (max-width: 680px) {
+  .practice-content .practice-title {
+    font-size: var(--text-display-compact-size);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .practice-engineering-mark {
+    width: var(--spacing-11);
+    height: var(--spacing-11);
+  }
+
+  .practice-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'one' 'two' 'three' 'four';
+    grid-template-rows: auto;
+    gap: var(--spacing-4);
+  }
+
+  .practice-diagram-art-slot {
+    display: none;
+  }
+
+  .practice-callout {
+    gap: var(--spacing-3);
+  }
+
+  .practice-callout-title {
+    gap: var(--spacing-2);
+    font-size: var(--text-heading-compact-size);
+    line-height: var(--text-body-detail-line-height);
+  }
+}
+
+/* Use the same color and impact keyframes as Profile; preserve Practice's smooth curve. */
+@media (prefers-reduced-motion: no-preference) {
+  .practice-diagram[data-practice-motion] :is(.practice-callout, .practice-diagram-layer) {
+    animation: step-muted-color var(--motion-step-cycle) var(--motion-wordmark-easing) infinite both;
+  }
+  .practice-diagram[data-practice-motion] .practice-callout-name {
+    animation: step-heading-color var(--motion-step-cycle) var(--motion-wordmark-easing) infinite
+      both;
+    animation-delay: inherit;
+  }
+  .practice-diagram[data-practice-motion] [data-practice-impact] {
+    animation: step-impact var(--motion-step-cycle) var(--motion-wordmark-easing) infinite both;
+    animation-delay: inherit;
+  }
+  .practice-diagram[data-practice-motion] :is(.practice-layer-body, .practice-layer-plane) {
+    animation-delay: inherit;
+  }
+  .practice-diagram[data-practice-motion] :is([data-callout='2'], [data-stack-index='1']) {
+    animation-delay: calc(var(--motion-step-cycle) * -0.75);
+  }
+  .practice-diagram[data-practice-motion] :is([data-callout='3'], [data-stack-index='2']) {
+    animation-delay: calc(var(--motion-step-cycle) / -2);
+  }
+  .practice-diagram[data-practice-motion] :is([data-callout='4'], [data-stack-index='3']) {
+    animation-delay: calc(var(--motion-step-cycle) / -4);
+  }
+  .practice-diagram[data-practice-paused]
+    :is(
+      .practice-callout,
+      .practice-diagram-layer,
+      .practice-callout-name,
+      [data-practice-impact]
+    ) {
+    animation-play-state: paused;
+  }
 }

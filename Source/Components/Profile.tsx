@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { isSiteMotionReady, onSiteMotionReady } from './AnimationStartup.ts';
+import { observeStepMotion } from './StepMotion.ts';
 import { ProfileSteps } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
 
@@ -7,24 +7,12 @@ export function ProfileSection() {
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === 'undefined') return;
-    let visible = false;
-    const sync = () =>
-      section.toggleAttribute(
-        'data-profile-motion',
-        isSiteMotionReady() && visible && !document.hidden,
-      );
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false;
-      sync();
+    if (!section) return;
+    const stop = observeStepMotion(section, (_visible, running) => {
+      section.toggleAttribute('data-profile-motion', running);
     });
-    observer.observe(section);
-    document.addEventListener('visibilitychange', sync);
-    const stopStartup = onSiteMotionReady(sync);
     return () => {
-      stopStartup();
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', sync);
+      stop();
       section.removeAttribute('data-profile-motion');
     };
   }, []);
@@ -36,7 +24,7 @@ export function ProfileSection() {
       data-timeline-label="Профиль"
       aria-labelledby="profile-title"
     >
-      <header className="eyebrow">02 / ПРОФИЛЬ</header>
+      <header className="eyebrow">03 / ПРОФИЛЬ</header>
       <div className="profile-title">
         <h2 id="profile-title" data-shelves-reveal="">
           Не в один

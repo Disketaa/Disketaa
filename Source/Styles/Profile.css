@@ -14,8 +14,7 @@
   letter-spacing: var(--text-display-letter-spacing);
 }
 .profile-title .mono,
-.profile-step .mono,
-.profile-step p {
+.profile-step .mono {
   color: var(--color-muted);
 }
 .profile-steps {
@@ -74,6 +73,7 @@
   font: var(--font-heading-index);
 }
 .profile-step p {
+  color: var(--color-text-secondary);
   margin-block-start: calc(var(--spacing-3) / -2);
 }
 
@@ -118,22 +118,22 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .profile[data-profile-motion] .profile-step:nth-child(2) {
-    animation-delay: calc(var(--motion-profile-cycle) / 4);
+    animation-delay: calc(var(--motion-step-cycle) / 4);
   }
   .profile[data-profile-motion] .profile-step:nth-child(3) {
-    animation-delay: calc(var(--motion-profile-cycle) / 2);
+    animation-delay: calc(var(--motion-step-cycle) / 2);
   }
   .profile[data-profile-motion] .profile-step:nth-child(4) {
-    animation-delay: calc(var(--motion-profile-cycle) * 0.75);
+    animation-delay: calc(var(--motion-step-cycle) * 0.75);
   }
   .profile[data-profile-motion] .profile-step::before {
-    animation: profile-marker var(--motion-profile-cycle) ease-in-out infinite both;
+    animation: profile-marker var(--motion-step-cycle) ease-in-out infinite both;
     animation-delay: inherit;
   }
   .profile[data-profile-motion] .profile-connection {
     animation:
-      profile-fill-first var(--motion-profile-cycle) ease-in-out infinite both,
-      profile-line-fade var(--motion-profile-cycle) ease-in-out infinite both;
+      profile-fill-first var(--motion-step-cycle) ease-in-out infinite both,
+      profile-line-fade var(--motion-step-cycle) ease-in-out infinite both;
   }
   .profile[data-profile-motion] .profile-step:nth-child(2) .profile-connection {
     animation-name: profile-fill-second, profile-line-fade;
@@ -145,11 +145,17 @@
     animation-name: profile-fill-fourth, profile-line-fade;
   }
   .profile[data-profile-motion] .profile-label {
-    animation: profile-label-impact var(--motion-profile-cycle) ease-in-out infinite both;
+    animation: profile-label-impact var(--motion-step-cycle) ease-in-out infinite both;
     animation-delay: inherit;
   }
-  .profile[data-profile-motion] .profile-step :is(.profile-number, h3) {
-    animation: profile-impact var(--motion-profile-cycle) ease-in-out infinite both;
+  .profile[data-profile-motion] .profile-step .profile-number {
+    animation: step-impact var(--motion-step-cycle) ease-in-out infinite both;
+    animation-delay: inherit;
+  }
+  .profile[data-profile-motion] .profile-step h3 {
+    animation:
+      step-impact var(--motion-step-cycle) ease-in-out infinite both,
+      step-heading-color var(--motion-step-cycle) ease-in-out infinite both;
     animation-delay: inherit;
   }
 }
@@ -242,17 +248,6 @@
   }
   100% {
     opacity: 0;
-  }
-}
-
-@keyframes profile-impact {
-  0%,
-  9%,
-  100% {
-    filter: none;
-  }
-  3% {
-    filter: blur(calc(var(--motion-text-blur-radius) / 2));
   }
 }
 

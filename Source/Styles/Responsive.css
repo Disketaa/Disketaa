@@ -39,15 +39,6 @@
   .reversed .name {
     text-align: left;
   }
-  .about {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-13);
-    margin: var(--spacing-11) 0 var(--spacing-20) var(--layout-rail);
-  }
-  .method {
-    width: 100%;
-  }
   .colophon {
     padding-bottom: var(--spacing-16);
   }

@@ -46,19 +46,9 @@ const headingTokens = {
 const bodyTokens = {
   family: ['--text-body-family'],
   weight: ['--text-body-weight'],
-  size: [
-    '--text-body-size',
-    '--text-body-detail-size',
-    '--text-body-practice-size',
-    '--text-body-detail-compact-size',
-  ],
+  size: ['--text-body-size', '--text-body-detail-size', '--text-body-detail-compact-size'],
   tracking: ['--text-body-letter-spacing'],
-  leading: [
-    '--text-body-line-height',
-    '--text-body-intro-line-height',
-    '--text-body-detail-line-height',
-    '--text-body-practice-line-height',
-  ],
+  leading: ['--text-body-line-height', '--text-body-detail-line-height'],
 } as const;
 
 const wordmarkTokens = {
