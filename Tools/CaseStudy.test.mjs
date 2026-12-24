@@ -109,6 +109,13 @@ test('case blocks and optional sections render on the server', async () => {
     });
     assert.match(body, /Problem statement[\s\S]*Verified result[\s\S]*>Result</i);
     assert.doesNotMatch(body, /<h\d[^>]*>Context<\/h\d>/i);
+    const { Portfolio } = await vite.ssrLoadModule('/Source/Components/Portfolio.tsx');
+    const portfolio = renderToStaticMarkup(createElement(Portfolio));
+    assert.equal(portfolio.match(/id="pixel-crisp"/g)?.length, 1);
+    assert.match(portfolio, /<feFuncA type="discrete" tableValues="0 1"/);
+    assert.match(portfolio, /<h2 class="name pixel-text">Apricot<\/h2>/i);
+    assert.match(portfolio, /<a class="contact-link"[^>]*><span class="pixel-text">/);
+    assert.doesNotMatch(portfolio, /<p class="[^"]*pixel-text/);
   } finally {
     await vite.close();
   }

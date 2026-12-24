@@ -57,6 +57,17 @@ summary {
   );
 }
 
+.pixel-filter-definitions {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Only approved Silkscreen text, not its surrounding background or media. */
+:root:not([data-debug-heading-plain]) .pixel-text {
+  font-synthesis: none;
+  filter: url('#pixel-crisp');
+}
+
 .motion-color {
   transition:
     color var(--motion-duration-fast),

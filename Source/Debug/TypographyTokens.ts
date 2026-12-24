@@ -163,8 +163,10 @@ export function createTypographyTokens(): TypographyController {
   return {
     apply(selection) {
       for (const [name, value] of declarations(selection)) style.setProperty(name, value);
+      root.toggleAttribute('data-debug-heading-plain', selection.heading.family === 'Onest');
     },
     reset() {
+      root.removeAttribute('data-debug-heading-plain');
       for (const [name, previous] of original) {
         if (previous.value) style.setProperty(name, previous.value, previous.priority);
         else style.removeProperty(name);

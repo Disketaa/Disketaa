@@ -65,7 +65,7 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   content.style.setProperty('--pixel-corner-block-right', 'var(--pixel-corner-cut-none)');
   link.append(content);
   const text = document.createElement('span');
-  text.className = 'scroll-timeline-label';
+  text.className = 'scroll-timeline-label pixel-text';
   text.textContent = item.label;
   content.append(text);
   let iconElement: HTMLSpanElement | undefined;

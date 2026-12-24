@@ -7,7 +7,7 @@ export function Practice() {
         <b>{String(Projects.length + 1).padStart(2, '0')} / PRACTICE</b>
         <span>Independent work</span>
       </div>
-      <h2>
+      <h2 className="pixel-text">
         From idea
         <br />
         to interface.

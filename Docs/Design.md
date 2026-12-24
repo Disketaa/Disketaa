@@ -82,3 +82,7 @@ The required upstream OFL license texts are excluded individually from source cl
 ## Pixel corner geometry
 
 Use the shared opt-in PixelCorner component for approved orthogonal corner masks rather than introducing new clip-path shapes or rounded approximations. See Docs/PixelCorner.md for the fixed mask contract, border and small-size fallback. Desktop ScrollTimeline badges use the common Radius 1 mask at a 2 px block on the left corners only, matching the icon pixel pitch. The temporary Pixel Radius preview has been removed. The full multi-radius renderer remains a reusable, explicitly registered entry point for future approved consumers.
+
+## Pixel typography rendering
+
+Use the shared `pixel-text` class only on Silkscreen text-only elements. The existing typography size/spacing tokens and fonts are unchanged. See Docs/PixelTypography.md for the measured glyph grid, browser evidence and limitations. Do not filter Onest, painted containers, media or the SVG wordmark.

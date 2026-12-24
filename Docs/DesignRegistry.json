@@ -10,6 +10,12 @@
     ".mono, figcaption, .eyebrow, nav, .ruler, .footer-meta, .label, summary | font",
     ".mono, figcaption, .eyebrow, nav, .ruler, .footer-meta, .label, summary | letter-spacing",
     ".mono, figcaption, .eyebrow, nav, .ruler, .footer-meta, .label, summary | text-transform",
+    ".pixel-filter-definitions | SELECTOR",
+    ".pixel-filter-definitions | pointer-events",
+    ".pixel-filter-definitions | position",
+    ":root:not([data-debug-heading-plain]) .pixel-text | SELECTOR",
+    ":root:not([data-debug-heading-plain]) .pixel-text | filter",
+    ":root:not([data-debug-heading-plain]) .pixel-text | font-synthesis",
     ".motion-color | SELECTOR",
     ".motion-color | transition",
     ".ruler | SELECTOR",
@@ -37,8 +43,8 @@
     "html | scroll-padding-top"
   ],
   "Source/Styles/Footer.css": [
-    ".contact-link span | SELECTOR",
-    ".contact-link span | color",
+    ".contact-link > span:last-child | SELECTOR",
+    ".contact-link > span:last-child | color",
     ".contact-link | SELECTOR",
     ".contact-link | align-items",
     ".contact-link | border-bottom",

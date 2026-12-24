@@ -14,7 +14,7 @@
   gap: var(--spacing-4);
   border-bottom: var(--layout-border-emphasis) solid var(--color-accent);
 }
-.contact-link span {
+.contact-link > span:last-child {
   color: var(--color-accent);
 }
 .footer-meta {

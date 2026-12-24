@@ -8,6 +8,21 @@ import { ScrollTimeline } from './ScrollTimeline.tsx';
 export function Portfolio() {
   return (
     <>
+      <svg
+        className="pixel-filter-definitions"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <filter id="pixel-crisp" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncA type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       <a className="skip" href="#work">
         Skip to selected work
       </a>

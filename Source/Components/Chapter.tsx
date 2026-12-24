@@ -12,7 +12,7 @@ export function Chapter({ project }: { project: Project }) {
         </b>
         <span className="minor">DISKETAA — SELECTED WORK</span>
       </div>
-      <h2 className="name">{project.title}</h2>
+      <h2 className="name pixel-text">{project.title}</h2>
       {project.blocks.map((block, index) => (
         <CaseBlockView key={block.kind + String(index)} block={block} />
       ))}

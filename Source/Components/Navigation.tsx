@@ -20,9 +20,9 @@ export function Footer() {
     <footer id="contact" className="end" data-timeline-label="Contact">
       <div className="ruler" />
       <p className="mono">{String(Projects.length + 2).padStart(2, '0')} / CONTACT</p>
-      <h2>Let’s build.</h2>
+      <h2 className="pixel-text">Let’s build.</h2>
       <a className="contact-link" href={Profile.github} target="_blank" rel="noopener noreferrer">
-        Find me on GitHub <span>↗</span>
+        <span className="pixel-text">Find me on GitHub</span> <span>↗</span>
       </a>
       <div className="footer-meta">
         <span>DISKETAA / SELECTED WORK</span>

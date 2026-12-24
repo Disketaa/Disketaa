@@ -8,7 +8,7 @@ export function Hero() {
       </h1>
       <div className="intro">
         <span className="cross">+</span>
-        <h2>
+        <h2 className="pixel-text">
           {Profile.role[0]}
           <br />
           {Profile.role[1]}
