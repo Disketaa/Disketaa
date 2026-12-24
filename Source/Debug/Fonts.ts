@@ -1,6 +1,6 @@
 const supportedWeights = new Map<string, readonly number[]>([
   ['Onest', [100, 200, 300, 400, 500, 600, 700, 800, 900]],
-  ['Silkscreen', [400]],
+  ['Tinylorder', [400]],
 ]);
 
 export const families: readonly string[] = [...supportedWeights.keys()];

@@ -8,11 +8,17 @@ import {
   isPixelSize,
   pixelSizes,
 } from '../Source/Components/PixelScannerStore.ts';
-import { configuration, defaultSettings, validState } from '../Source/Debug/PixelScannerState.ts';
+import {
+  configuration,
+  defaultSettings,
+  loadState,
+  persistState,
+  validState,
+} from '../Source/Debug/PixelScannerState.ts';
 
 test('only approved local families and weights are offered', () => {
-  assert.deepEqual(families, ['Onest', 'Silkscreen']);
-  assert.deepEqual(weights('Silkscreen'), [400]);
+  assert.deepEqual(families, ['Onest', 'Tinylorder']);
+  assert.deepEqual(weights('Tinylorder'), [400]);
   assert.deepEqual(weights('Onest'), [100, 200, 300, 400, 500, 600, 700, 800, 900]);
   assert.deepEqual(weights('Pixelify Sans'), []);
 });
@@ -46,16 +52,16 @@ test('local font requests share pending and loaded promises; failures permit ret
     value: { setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout },
   });
 
-  await assert.rejects(loadFont('Silkscreen', 700), /Unsupported/);
+  await assert.rejects(loadFont('Tinylorder', 700), /Unsupported/);
   assert.equal(requests.length, 0);
 
-  const first = loadFont('Silkscreen', 400);
-  assert.equal(loadFont('Silkscreen', 400), first);
+  const first = loadFont('Tinylorder', 400);
+  assert.equal(loadFont('Tinylorder', 400), first);
   assert.equal(requests.length, 1);
-  assert.equal(requests[0].font, '400 16px "Silkscreen"');
+  assert.equal(requests[0].font, '400 16px "Tinylorder"');
   requests[0].resolve([{ status: 'loaded' }]);
   await first;
-  assert.equal(loadFont('Silkscreen', 400), first);
+  assert.equal(loadFont('Tinylorder', 400), first);
   assert.equal(requests.length, 1);
 
   const failed = loadFont('Onest', 700);
@@ -148,4 +154,40 @@ test('pixel scanner export resolves semantic colors to hex', (t) => {
   assert.equal(exported.props.color1, '#1b1a18');
   assert.equal(exported.props.color2, '#2d2b25');
   assert.equal(exported.props.color3, '#272623');
+});
+
+test('scanner debug rebases changed defaults without resetting unrelated choices', (t) => {
+  const descriptors = ['window', 'localStorage'].map((key) => [
+    key,
+    Object.getOwnPropertyDescriptor(globalThis, key),
+  ]);
+  t.after(() => {
+    for (const [key, descriptor] of descriptors) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else Reflect.deleteProperty(globalThis, key);
+    }
+  });
+  const records = new Map();
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: {} });
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key) => records.get(key) ?? null,
+      setItem: (key, value) => records.set(key, value),
+    },
+  });
+  const defaults = defaultSettings();
+  const old = { ...defaults, opacity: 0.3, props: { ...defaults.props, speed: 0.3 } };
+  persistState(defaults);
+  const key = [...records.keys()][0];
+  records.set(
+    key,
+    JSON.stringify({ ...old, props: { ...old.props, pixelSize: 8 }, version: 1, defaults: old }),
+  );
+  const migrated = loadState();
+  assert.equal(migrated.opacity, defaults.opacity);
+  assert.equal(migrated.props.speed, defaults.props.speed);
+  assert.equal(migrated.props.pixelSize, 8);
+  persistState({ ...migrated, opacity: 0.2 });
+  assert.equal(loadState().opacity, 0.2);
 });

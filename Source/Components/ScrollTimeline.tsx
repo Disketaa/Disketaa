@@ -33,7 +33,7 @@ function DesktopTimeline() {
       detach?.();
     };
   }, []);
-  return <nav className="scroll-timeline" aria-label="Scroll timeline" ref={nav} />;
+  return <nav className="scroll-timeline" aria-label="Разделы страницы" ref={nav} />;
 }
 
 export function ScrollTimeline() {

@@ -27,6 +27,11 @@ REQUIRED_UNICODES = ",".join(
 # explicitly before authorizing any additional fallback.
 APPROVED_FALLBACK = {
     "SilkscreenRegular.ttf": {0x2191, 0x2197, 0x2198, 0x2212},
+    # Tinylorder supports all Russian and Latin letters; only reviewed punctuation falls back.
+    "Tinylorder.ttf": {
+        0x00AB, 0x00BB, 0x00B7, 0x2013, 0x2014, 0x2018, 0x2019,
+        0x201C, 0x201D, 0x2026, 0x2191, 0x2192, 0x2197, 0x2198, 0x2212,
+    },
 }
 
 

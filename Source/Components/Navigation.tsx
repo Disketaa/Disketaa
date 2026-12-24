@@ -3,9 +3,9 @@ export function Header() {
   return (
     <header className="top">
       <div className="edition mono">
-        <i className="square" /> D / K <span className="year">— PORTFOLIO, 2026</span>
+        <i className="square" /> D / K <span className="year">— ПОРТФОЛИО, 2026</span>
       </div>
-      <nav aria-label="Main">
+      <nav aria-label="Основная навигация">
         {Navigation.map((link) => (
           <a key={link.href} href={link.href}>
             {link.label}
@@ -17,17 +17,17 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer id="contact" className="end" data-timeline-label="Contact">
+    <footer id="contact" className="end" data-timeline-label="Контакты">
       <div className="ruler" />
-      <p className="mono">{String(Projects.length + 2).padStart(2, '0')} / CONTACT</p>
-      <h2 className="pixel-text">Let’s build.</h2>
+      <p className="mono">{String(Projects.length + 2).padStart(2, '0')} / КОНТАКТЫ</p>
+      <h2 className="pixel-text">Сделаем вместе.</h2>
       <a className="contact-link" href={Profile.github} target="_blank" rel="noopener noreferrer">
-        <span className="pixel-text">Find me on GitHub</span> <span>↗</span>
+        <span className="pixel-text">Мой профиль на GitHub</span> <span>↗</span>
       </a>
       <div className="footer-meta">
-        <span>DISKETAA / SELECTED WORK</span>
+        <span>DISKETAA / ИЗБРАННЫЕ РАБОТЫ</span>
         <a className="textlink" href="#top">
-          BACK TO TOP ↑
+          НАВЕРХ ↑
         </a>
       </div>
     </footer>

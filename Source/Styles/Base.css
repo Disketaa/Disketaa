@@ -62,7 +62,7 @@ summary {
   pointer-events: none;
 }
 
-/* Only approved Silkscreen text, not its surrounding background or media. */
+/* Only approved Tinylorder text, not its surrounding background or media. */
 :root:not([data-debug-heading-plain]) .pixel-text {
   font-weight: normal;
   font-synthesis: none;

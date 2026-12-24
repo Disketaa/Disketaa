@@ -27,8 +27,8 @@ const propertyKey = (decl) => context(decl) + ' | ' + decl.prop;
 // approved local assets and their descriptors may bypass typography literal rules.
 const fontSheet = 'Source/Styles/Fonts.css';
 const approvedFaces = [
-  ['Silkscreen', '400', 'SilkscreenRegular.woff2'],
-  ['Onest', '100 900', 'Onest.woff2'],
+  ['Tinylorder', '400', 'Tinylorder.woff2', 'block'],
+  ['Onest', '100 900', 'Onest.woff2', 'swap'],
 ];
 
 function faceIdentity(rule, source) {
@@ -45,12 +45,7 @@ function faceIdentity(rule, source) {
   )
     return undefined;
   const properties = new Map(declarations.map((node) => [node.prop, node.value.trim()]));
-  if (
-    properties.size !== 5 ||
-    properties.get('font-style') !== 'normal' ||
-    properties.get('font-display') !== 'swap'
-  )
-    return undefined;
+  if (properties.size !== 5 || properties.get('font-style') !== 'normal') return undefined;
   const family = properties.get('font-family')?.replace(/^(["'])(.*)\1$/, '$2');
   const weight = properties.get('font-weight')?.replace(/\s+/g, ' ');
   const src = properties
@@ -59,8 +54,11 @@ function faceIdentity(rule, source) {
       /^url\(\s*(["'])(\.\.\/Assets\/Fonts\/Prepared\/[A-Za-z]+\.woff2)\1\s*\)\s+format\(\s*(["'])woff2\3\s*\)$/,
     );
   return approvedFaces.find(
-    ([name, range, file]) =>
-      family === name && weight === range && src?.[2] === '../Assets/Fonts/Prepared/' + file,
+    ([name, range, file, display]) =>
+      family === name &&
+      weight === range &&
+      properties.get('font-display') === display &&
+      src?.[2] === '../Assets/Fonts/Prepared/' + file,
   )?.[2];
 }
 

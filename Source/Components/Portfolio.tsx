@@ -30,7 +30,7 @@ export function Portfolio() {
       </svg>
       <PixelScanner />
       <a className="skip" href="#work">
-        Skip to selected work
+        Перейти к избранным работам
       </a>
       <main className="frame" id="top" style={contentStyle}>
         <Header />

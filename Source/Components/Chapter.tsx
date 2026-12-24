@@ -5,12 +5,12 @@ export function Chapter({ project }: { project: Project }) {
   const sections = caseStudies.find((study) => study.slug === project.id)?.sections;
   return (
     <section className={['chapter', project.variant].filter(Boolean).join(' ')} id={project.id}>
-      <span className="serial mono">DK / SECTION {project.number}</span>
+      <span className="serial mono">DK / РАЗДЕЛ {project.number}</span>
       <div className="sect-label mono">
         <b>
           {project.number} / {project.category}
         </b>
-        <span className="minor">DISKETAA — SELECTED WORK</span>
+        <span className="minor">DISKETAA — ИЗБРАННЫЕ РАБОТЫ</span>
       </div>
       <h2 className="name pixel-text">{project.title}</h2>
       {project.blocks.map((block, index) => (

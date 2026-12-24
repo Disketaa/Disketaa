@@ -27,7 +27,7 @@ function ImageFigure({ block }: { block: ImageBlock }) {
         <figcaption className="caption">
           {caption && (
             <span>
-              {figureNumber && <>FIG. {figureNumber} / </>}
+              {figureNumber && <>РИС. {figureNumber} / </>}
               {caption}
             </span>
           )}
@@ -92,11 +92,11 @@ export function CaseBlockView({ block }: { block: CaseBlock }) {
       return (
         <div>
           <div>
-            <p className="label">Before</p>
+            <p className="label">До</p>
             <ImageFigure block={block.before} />
           </div>
           <div>
-            <p className="label">After</p>
+            <p className="label">После</p>
             <ImageFigure block={block.after} />
           </div>
           {block.caption && <p className="mono">{block.caption}</p>}
@@ -125,12 +125,12 @@ export function CaseBlockView({ block }: { block: CaseBlock }) {
 }
 
 const sectionOrder = [
-  ['problem', 'Problem'],
-  ['context', 'Context'],
-  ['solution', 'Solution'],
-  ['process', 'Process'],
-  ['implementation', 'Implementation'],
-  ['result', 'Verified result'],
+  ['problem', 'Проблема'],
+  ['context', 'Контекст'],
+  ['solution', 'Решение'],
+  ['process', 'Процесс'],
+  ['implementation', 'Реализация'],
+  ['result', 'Подтверждённый результат'],
 ] as const;
 
 export function CaseSections({ sections }: { sections: CaseStudy['sections'] }) {

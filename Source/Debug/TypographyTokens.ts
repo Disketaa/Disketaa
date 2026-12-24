@@ -78,14 +78,13 @@ export type TypographyController = {
 
 function scaled(value: string, factor: number, pixelGrid = false) {
   const result = factor === 1 ? value : `calc(${value} * ${String(factor)})`;
-  return pixelGrid ? `round(nearest, ${result}, 8px)` : result;
+  return pixelGrid ? `round(nearest, ${result}, 7px)` : result;
 }
 
-function tracked(value: string, offset: number, pixelGrid = false) {
+function tracked(value: string, offset: number) {
   if (offset === 0) return value;
   const baseline = value === 'normal' || value === '0' ? '0em' : value;
-  const result = `calc(${baseline} + ${String(offset)}em)`;
-  return pixelGrid ? `round(nearest, ${result}, 1px)` : result;
+  return `calc(${baseline} + ${String(offset)}em)`;
 }
 
 export function createTypographyTokens(): TypographyController {
@@ -132,7 +131,7 @@ export function createTypographyTokens(): TypographyController {
         values.set(name, scaled(read(name), settings.scale, pixelGrid)),
       );
       tokens.tracking.forEach((name) =>
-        values.set(name, tracked(read(name), settings.tracking, pixelGrid)),
+        values.set(name, pixelGrid ? read(name) : tracked(read(name), settings.tracking)),
       );
       tokens.leading.forEach((name) => values.set(name, scaled(read(name), settings.leading)));
     }

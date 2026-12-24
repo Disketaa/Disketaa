@@ -12,6 +12,8 @@
   --primitive-color-near-coal: #1b1a18;
   --primitive-px-4: 4px;
   --primitive-px-8: 8px;
+  --primitive-px-7: 7px;
+  --primitive-px-14: 14px;
   --primitive-px-12: 12px;
   --primitive-px-16: 16px;
   --primitive-px-20: 20px;
@@ -73,10 +75,9 @@
   --primitive-duration-180ms: 0.18s;
   --primitive-font-family-arial-helvetica: arial, helvetica, sans-serif;
   --primitive-font-family-system-mono: ui-monospace, consolas, 'Courier New', monospace;
-  --primitive-font-family-silkscreen: 'Silkscreen', sans-serif;
+  --primitive-font-family-tinylorder: 'Tinylorder', 'Onest', sans-serif;
   --primitive-font-family-onest: 'Onest', sans-serif;
   --primitive-number-0-75: 0.75;
-  --primitive-track-negative-0-03em: -0.03em;
   --primitive-track-0-03em: 0.03em;
   --primitive-normal: normal;
   --primitive-weight-500: 500;
@@ -90,23 +91,17 @@
   --primitive-px-68: 68px;
   --primitive-vw-12: 12vw;
   --primitive-line-0-83: 0.83;
-  --primitive-track-negative-0-09em: -0.09em;
   --primitive-px-23: 23px;
   --primitive-vw-3-8: 3.8vw;
-  --primitive-track-negative-0-063em: -0.063em;
   --primitive-vw-2-1: 2.1vw;
-  --primitive-track-negative-0-045em: -0.045em;
   --primitive-px-54: 54px;
   --primitive-px-150: 150px;
   --primitive-line-0-91: 0.91;
-  --primitive-track-negative-0-075em: -0.075em;
   --primitive-vw-10-5: 10.5vw;
   --primitive-px-170: 170px;
   --primitive-line-0-92: 0.92;
-  --primitive-track-negative-0-085em: -0.085em;
   --primitive-vw-3-2: 3.2vw;
   --primitive-px-46: 46px;
-  --primitive-track-negative-0-05em: -0.05em;
   --primitive-px-15: 15px;
   --primitive-px-21: 21px;
   --primitive-weight-300: 300;
@@ -265,58 +260,46 @@
   --text-wordmark-letter-spacing: var(--primitive-px-negative-14);
   --font-wordmark: var(--text-wordmark-weight)
     var(--text-wordmark-size)/var(--text-wordmark-line-height) var(--text-wordmark-family);
-  --text-display-family: var(--primitive-font-family-silkscreen);
+  --text-display-family: var(--primitive-font-family-tinylorder);
   --text-display-size: round(
     nearest,
     calc(
       clamp(var(--primitive-px-68), var(--primitive-vw-12), var(--primitive-px-200)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
   --text-display-weight: var(--primitive-weight-400);
   --text-display-line-height: var(--primitive-line-0-83);
-  --text-display-letter-spacing: round(
-    nearest,
-    calc(var(--primitive-track-negative-0-09em) + var(--primitive-track-negative-0-03em)),
-    var(--primitive-px-1)
-  );
+  --text-display-letter-spacing: var(--primitive-normal);
   --font-display: var(--text-display-weight)
     var(--text-display-size)/var(--text-display-line-height) var(--text-display-family);
-  --text-heading-family: var(--primitive-font-family-silkscreen);
+  --text-heading-family: var(--primitive-font-family-tinylorder);
   --text-heading-size: round(
     nearest,
     calc(
       clamp(var(--primitive-px-23), var(--primitive-vw-3-8), var(--primitive-px-64)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
   --text-heading-weight: var(--primitive-weight-400);
   --text-heading-line-height: var(--primitive-number-1);
-  --text-heading-letter-spacing: round(
-    nearest,
-    calc(var(--primitive-track-negative-0-063em) + var(--primitive-track-negative-0-03em)),
-    var(--primitive-px-1)
-  );
+  --text-heading-letter-spacing: var(--primitive-normal);
   --font-heading: var(--text-heading-weight)
     var(--text-heading-size)/var(--text-heading-line-height) var(--text-heading-family);
 
   /* Typography / role variants */
-  --text-heading-timeline-size: var(--primitive-px-16);
+  --text-heading-timeline-size: var(--primitive-px-14);
   --text-heading-index-size: round(
     nearest,
     calc(
       clamp(var(--primitive-px-20), var(--primitive-vw-2-1), var(--primitive-px-36)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
-  --text-heading-index-letter-spacing: round(
-    nearest,
-    calc(var(--primitive-track-negative-0-045em) + var(--primitive-track-negative-0-03em)),
-    var(--primitive-px-1)
-  );
+  --text-heading-index-letter-spacing: var(--primitive-normal);
   --font-heading-index: var(--text-heading-weight)
     var(--text-heading-index-size)/var(--text-body-line-height) var(--text-heading-family);
   --text-display-section-size: round(
@@ -325,14 +308,10 @@
       clamp(var(--primitive-px-54), var(--primitive-vw-9), var(--primitive-px-150)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
   --text-display-section-line-height: var(--primitive-line-0-91);
-  --text-display-section-letter-spacing: round(
-    nearest,
-    calc(var(--primitive-track-negative-0-075em) + var(--primitive-track-negative-0-03em)),
-    var(--primitive-px-1)
-  );
+  --text-display-section-letter-spacing: var(--primitive-normal);
   --font-display-section: var(--text-heading-weight)
     var(--text-display-section-size)/var(--text-display-section-line-height)
     var(--text-display-family);
@@ -342,14 +321,10 @@
       clamp(var(--primitive-px-54), var(--primitive-vw-10-5), var(--primitive-px-170)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
   --text-display-contact-line-height: var(--primitive-line-0-92);
-  --text-display-contact-letter-spacing: round(
-    nearest,
-    calc(var(--primitive-track-negative-0-085em) + var(--primitive-track-negative-0-03em)),
-    var(--primitive-px-1)
-  );
+  --text-display-contact-letter-spacing: var(--primitive-normal);
   --font-display-contact: var(--text-display-weight)
     var(--text-display-contact-size)/var(--text-display-contact-line-height)
     var(--text-display-family);
@@ -359,13 +334,9 @@
       clamp(var(--primitive-px-22), var(--primitive-vw-3-2), var(--primitive-px-46)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
-  --text-heading-contact-letter-spacing: round(
-    nearest,
-    calc(var(--primitive-track-negative-0-05em) + var(--primitive-track-negative-0-03em)),
-    var(--primitive-px-1)
-  );
+  --text-heading-contact-letter-spacing: var(--primitive-normal);
   --font-heading-contact: var(--text-heading-weight)
     var(--text-heading-contact-size)/var(--text-body-line-height) var(--text-heading-family);
   --text-body-answer-family: var(--primitive-font-family-onest);
@@ -410,7 +381,7 @@
       clamp(var(--primitive-px-28), var(--primitive-vw-6-6), var(--primitive-px-40)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
   --text-display-compact-size: round(
     nearest,
@@ -418,7 +389,7 @@
       clamp(var(--primitive-px-58), var(--primitive-vw-15), var(--primitive-px-98)) *
         var(--primitive-number-0-75)
     ),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
   --text-body-detail-compact-size: calc(
     clamp(var(--primitive-px-24), var(--primitive-vw-6-5), var(--primitive-px-36)) *
@@ -427,7 +398,7 @@
   --text-display-contact-compact-size: round(
     nearest,
     calc(var(--primitive-vw-14) * var(--primitive-number-0-75)),
-    var(--primitive-px-8)
+    var(--primitive-px-7)
   );
 }
 

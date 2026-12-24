@@ -86,12 +86,10 @@ export async function main() {
     console.log('No font originals found. Add TTF/OTF files to Source/Assets/Fonts/Originals.');
     return;
   }
-  const inputs = readdirSync(originals)
-    .filter((name) => fontExtensions.has(name.slice(name.lastIndexOf('.')).toLowerCase()))
-    .map((name) => join(originals, name));
-  if (!inputs.length) {
-    console.log('No TTF/OTF font originals found.');
-    return;
+  // Keep archived originals but prepare only the explicitly approved active faces.
+  const inputs = ['Onest.ttf', 'Tinylorder.ttf'].map((name) => join(originals, name));
+  for (const input of inputs) {
+    if (!existsSync(input)) throw new Error('Missing active font original: ' + input);
   }
   const licenses = join(fonts, 'LICENSES.md');
   if (!existsSync(licenses))

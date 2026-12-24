@@ -4,8 +4,8 @@ export function WorkIndex() {
   const last = Projects.at(-1)?.number;
   const range = first === last ? first : [first, last].filter(Boolean).join('—');
   return (
-    <section className="index" id="work" aria-label="Index">
-      <p className="eyebrow">{range} &nbsp; / &nbsp; INDEX OF WORK</p>
+    <section className="index" id="work" aria-label="Работы">
+      <p className="eyebrow">{range} &nbsp; / &nbsp; ИЗБРАННЫЕ РАБОТЫ</p>
       {Projects.map((entry) => (
         <a className="motion-color" key={entry.id} href={'#' + entry.id}>
           <span className="mono">{entry.number}</span>

@@ -11,48 +11,53 @@ export type Project = {
 };
 export const Illustrations = {
   word: { file: 'Wordmark', width: 768, height: 178, alt: '' },
-  hero: { file: 'FoldedField', width: 1000, height: 310, alt: 'Folded field made of ruled lines' },
+  hero: { file: 'FoldedField', width: 1000, height: 310, alt: 'Складчатая форма из штрихов' },
   apricot: {
     file: 'Apricot',
     width: 1000,
     height: 600,
-    alt: 'A halftone apricot with a single leaf',
+    alt: 'Полутоновое изображение абрикоса с листом',
   },
-  bezdna: { file: 'Bezdna', width: 1000, height: 600, alt: 'Woven monochrome sound wave' },
+  bezdna: {
+    file: 'Bezdna',
+    width: 1000,
+    height: 600,
+    alt: 'Переплетённая монохромная звуковая волна',
+  },
 } satisfies Record<string, Illustration>;
 export const Profile = {
   name: 'Disketaa',
-  role: ['Product Designer', '& Builder'] as const,
-  intro: 'I design interfaces, draw pixels, and build tools around the way people actually work.',
-  heroCaption: 'Construction study / folded field',
+  role: ['Продуктовый дизайнер', 'и разработчик'] as const,
+  intro: 'Проектирую интерфейсы, рисую пиксели и создаю инструменты под реальные рабочие задачи.',
+  heroCaption: 'Исследование формы / складчатое поле',
   about:
-    'I’m Disketaa. I work between visual design and software, using prototypes to find out which ideas hold up in use.',
+    'Я Disketaa. Работаю на стыке визуального дизайна и разработки. Проверяю идеи в прототипах, чтобы понять, какие из них действительно работают.',
   github: 'https://github.com/Disketaa',
 };
 export const Navigation = [
-  { href: '#work', label: 'Index' },
-  { href: '#practice', label: 'Practice' },
-  { href: '#contact', label: 'Contact ↗' },
+  { href: '#work', label: 'Работы' },
+  { href: '#practice', label: 'Подход' },
+  { href: '#contact', label: 'Контакты ↗' },
 ];
 export const Projects: readonly Project[] = [
   {
     id: 'apricot',
     number: '01',
     title: 'Apricot',
-    category: 'APPLICATION',
+    category: 'ПРИЛОЖЕНИЕ',
     variant: '',
     blocks: [
       {
         kind: 'image',
         source: { kind: 'illustration', illustration: Illustrations.apricot },
         figureNumber: '01',
-        caption: 'Halftone fruit / image pipeline',
-        note: 'Illustrated preview',
+        caption: 'Полутоновый абрикос / обработка фото',
+        note: 'Иллюстрация',
       },
       {
         kind: 'text',
-        text: 'A considered home for a repetitive task: apply a retouching template across a photo set, review the result and keep the original safe.',
-        label: 'Product design + build',
+        text: 'Инструмент для пакетной ретуши: применяет шаблон к серии фотографий, помогает проверить результат и сохраняет оригиналы.',
+        label: 'Дизайн продукта + разработка',
       },
     ],
   },
@@ -60,35 +65,35 @@ export const Projects: readonly Project[] = [
     id: 'bezdna',
     number: '02',
     title: 'Bezdna',
-    category: 'MUSIC DISCOVERY',
+    category: 'МУЗЫКАЛЬНЫЙ ПОИСК',
     variant: 'reversed',
     blocks: [
       {
         kind: 'image',
         source: { kind: 'illustration', illustration: Illustrations.bezdna },
         figureNumber: '02',
-        caption: 'Frequency landscape / artwork',
-        note: 'Illustrated preview',
+        caption: 'Ландшафт частот / обложка',
+        note: 'Иллюстрация',
       },
       {
         kind: 'text',
-        text: 'An interface for following one track into the next. Search, artwork and the listening queue share the same visual language.',
-        label: 'Interface + interaction',
+        text: 'Интерфейс для музыкального поиска: от одного трека к следующему. Поиск, обложки и очередь воспроизведения объединены общей визуальной системой.',
+        label: 'Интерфейс + взаимодействие',
       },
     ],
   },
 ];
 export const Process = [
   {
-    label: '01 / Define',
-    text: 'Start with the task and the person doing it. Sketch the smallest interface that makes the next action clear.',
+    label: '01 / Задача',
+    text: 'Начинаю с задачи и человека, который её решает. Нахожу простой интерфейс, в котором следующий шаг понятен.',
   },
   {
-    label: '02 / Build',
-    text: 'Move from Figma to a working prototype. Use AI-assisted development to try the interaction, not just draw it.',
+    label: '02 / Создание',
+    text: 'Перехожу от Figma к рабочему прототипу. С помощью ИИ проверяю взаимодействие на практике, а не только на макете.',
   },
   {
-    label: '03 / Verify',
-    text: 'Run the real workflow, keep the evidence and refine the parts that interrupt it.',
+    label: '03 / Проверка',
+    text: 'Проверяю реальный рабочий процесс, фиксирую результаты и улучшаю всё, что мешает работе.',
   },
 ];

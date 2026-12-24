@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import {
   getPixelScannerSettings,
   getServerPixelScannerSettings,
@@ -17,15 +17,10 @@ export function usePixelScanner(): PixelScannerSettings {
 }
 
 export function usePixelScannerDebug(): void {
-  const settings = usePixelScanner();
-  const [loaded, setLoaded] = useState(false);
-
   useEffect(() => {
     updatePixelScannerSettings(loadState());
-    setLoaded(true);
+    const persist = () => persistState(getPixelScannerSettings());
+    persist();
+    return subscribePixelScannerSettings(persist);
   }, []);
-
-  useEffect(() => {
-    if (loaded) persistState(settings);
-  }, [loaded, settings]);
 }

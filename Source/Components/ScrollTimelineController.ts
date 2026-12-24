@@ -47,7 +47,7 @@ function discover(main: HTMLElement) {
     ].find(Boolean);
     const icon =
       element.dataset.timelineIcon ??
-      icons.get(normalizeIconName(hero ? 'Intro' : id)) ??
+      icons.get(normalizeIconName(hero ? 'Intro' : id === 'work' ? 'Index' : id)) ??
       icons.get(normalizeIconName(label ?? ''));
     return id && label ? [{ element, id, label, icon }] : [];
   });

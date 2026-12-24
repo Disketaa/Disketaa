@@ -84,8 +84,8 @@ test('case blocks and optional sections render on the server', async () => {
       caption: 'Comparison caption',
     });
     assert.match(comparison, /Original screenshot[\s\S]*Updated screenshot/);
-    assert.match(comparison, /Before/i);
-    assert.match(comparison, /After/i);
+    assert.match(comparison, /До/i);
+    assert.match(comparison, /После/i);
     assert.match(comparison, /Comparison caption/);
     const metrics = render({
       kind: 'metrics',
@@ -107,8 +107,8 @@ test('case blocks and optional sections render on the server', async () => {
       context: [],
       problem: [{ kind: 'text', text: 'Problem statement' }],
     });
-    assert.match(body, /Problem statement[\s\S]*Verified result[\s\S]*>Result</i);
-    assert.doesNotMatch(body, /<h\d[^>]*>Context<\/h\d>/i);
+    assert.match(body, /Problem statement[\s\S]*Подтверждённый результат[\s\S]*>Result</i);
+    assert.doesNotMatch(body, /<h\d[^>]*>Контекст<\/h\d>/i);
     const { Portfolio } = await vite.ssrLoadModule('/Source/Components/Portfolio.tsx');
     const portfolio = renderToStaticMarkup(createElement(Portfolio));
     assert.equal(portfolio.match(/id="pixel-crisp"/g)?.length, 1);

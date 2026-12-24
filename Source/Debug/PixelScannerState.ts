@@ -14,7 +14,10 @@ const previousStorageKeys = [
 ];
 const storageKey = 'disketaa:design-playground:pixel-scanner:v5';
 
-export type PersistedPixelScannerState = PixelScannerSettings & { version: 1 };
+export type PersistedPixelScannerState = PixelScannerSettings & {
+  version: 1;
+  defaults?: PixelScannerSettings;
+};
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -59,9 +62,26 @@ function validProps(value: unknown): value is PixelScannerProps {
   );
 }
 
-export function validState(value: unknown): value is PersistedPixelScannerState {
-  if (!record(value) || value.version !== 1 || !validProps(value.props)) return false;
+function validSettings(value: unknown): value is PixelScannerSettings {
+  if (!record(value) || !validProps(value.props)) return false;
   return finiteNumber(value.opacity, 0) && value.opacity <= 1 && typeof value.paused === 'boolean';
+}
+
+export function validState(value: unknown): value is PersistedPixelScannerState {
+  return (
+    record(value) &&
+    value.version === 1 &&
+    validSettings(value) &&
+    (value.defaults === undefined || validSettings(value.defaults))
+  );
+}
+
+function rebase<T extends object>(saved: T, previous: T, current: T): T {
+  const merged = { ...saved };
+  for (const key of Object.keys(current) as (keyof T)[]) {
+    if (!Object.is(previous[key], current[key])) merged[key] = current[key];
+  }
+  return merged;
 }
 
 export function defaultSettings(): PixelScannerSettings {
@@ -86,6 +106,15 @@ export function loadState(): PixelScannerSettings {
     if (!source) return defaultSettings();
     const parsed: unknown = JSON.parse(source);
     if (!validState(parsed)) return defaultSettings();
+    if (parsed.defaults) {
+      // Code changes win only for fields whose defaults actually changed.
+      const current = defaultSettings();
+      return {
+        opacity: parsed.defaults.opacity === current.opacity ? parsed.opacity : current.opacity,
+        paused: parsed.defaults.paused === current.paused ? parsed.paused : current.paused,
+        props: rebase(parsed.props, parsed.defaults.props, current.props),
+      };
+    }
     if (previous) {
       // Update the approved main color once; migrate old motion settings only from v1.
       const defaults = defaultSettings();
@@ -116,7 +145,11 @@ export function loadState(): PixelScannerSettings {
 export function persistState(settings: PixelScannerSettings): void {
   if (typeof window === 'undefined') return;
   try {
-    const persisted: PersistedPixelScannerState = { ...settings, version: 1 };
+    const persisted: PersistedPixelScannerState = {
+      ...settings,
+      version: 1,
+      defaults: defaultSettings(),
+    };
     localStorage.setItem(storageKey, JSON.stringify(persisted));
   } catch {
     // Debug persistence is optional when storage is unavailable.
