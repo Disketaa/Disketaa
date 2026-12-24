@@ -1,0 +1,121 @@
+import {
+  defaultPixelScannerSettings,
+  isPixelSize,
+  isScanDirection,
+} from '../Components/PixelScannerStore.ts';
+import type { PixelScannerProps, PixelScannerSettings } from '../Components/PixelScannerStore.ts';
+import { colorTokens, normalizeColor, resolveColor } from './ColorTokens.ts';
+
+const previousStorageKey = 'disketaa:design-playground:pixel-scanner:v1';
+const storageKey = 'disketaa:design-playground:pixel-scanner:v2';
+
+export type PersistedPixelScannerState = PixelScannerSettings & { version: 1 };
+
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function validColor(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  try {
+    normalizeColor(value);
+    return true;
+  } catch {
+    const token = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
+    return token ? colorTokens.some((item) => item.name === token) : false;
+  }
+}
+
+function finiteNumber(value: unknown, min = -Infinity): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= min;
+}
+
+function validProps(value: unknown): value is PixelScannerProps {
+  if (!record(value)) return false;
+  return (
+    validColor(value.color1) &&
+    validColor(value.color2) &&
+    validColor(value.color3) &&
+    finiteNumber(value.glow, 0) &&
+    typeof value.mouseInteraction === 'boolean' &&
+    (value.clickEffect === 'none' || value.clickEffect === 'ping') &&
+    typeof value.intro === 'boolean' &&
+    finiteNumber(value.dpr, 0.1) &&
+    value.dpr <= 2 &&
+    typeof value.grain === 'boolean' &&
+    finiteNumber(value.speed, 0) &&
+    finiteNumber(value.sweepSpeed, 0) &&
+    finiteNumber(value.bandDensity, 0.5) &&
+    isScanDirection(value.scanDirection) &&
+    isPixelSize(value.pixelSize)
+  );
+}
+
+export function validState(value: unknown): value is PersistedPixelScannerState {
+  if (!record(value) || value.version !== 1 || !validProps(value.props)) return false;
+  return finiteNumber(value.opacity, 0) && value.opacity <= 1 && typeof value.paused === 'boolean';
+}
+
+export function defaultSettings(): PixelScannerSettings {
+  return {
+    ...defaultPixelScannerSettings,
+    props: { ...defaultPixelScannerSettings.props },
+  };
+}
+
+export function loadState(): PixelScannerSettings {
+  if (typeof window === 'undefined') return defaultSettings();
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const previous = raw === null;
+    const source = raw ?? localStorage.getItem(previousStorageKey);
+    if (!source) return defaultSettings();
+    const parsed: unknown = JSON.parse(source);
+    if (!validState(parsed)) return defaultSettings();
+    if (previous) {
+      // Adopt the newly approved motion preset once; preserve other debug choices.
+      const defaults = defaultSettings();
+      return {
+        opacity: defaults.opacity,
+        paused: parsed.paused,
+        props: {
+          ...parsed.props,
+          speed: defaults.props.speed,
+          sweepSpeed: defaults.props.sweepSpeed,
+          bandDensity: defaults.props.bandDensity,
+        },
+      };
+    }
+    return { opacity: parsed.opacity, paused: parsed.paused, props: { ...parsed.props } };
+  } catch {
+    return defaultSettings();
+  }
+}
+
+export function persistState(settings: PixelScannerSettings): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const persisted: PersistedPixelScannerState = { ...settings, version: 1 };
+    localStorage.setItem(storageKey, JSON.stringify(persisted));
+  } catch {
+    // Debug persistence is optional when storage is unavailable.
+  }
+}
+
+export function resolveScannerColor(value: string): string {
+  const token = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
+  if (token) return resolveColor(getComputedStyle(document.documentElement), token);
+  return normalizeColor(value);
+}
+
+export function configuration(settings: PixelScannerSettings): PixelScannerSettings {
+  return {
+    ...settings,
+    props: {
+      ...settings.props,
+      color1: resolveScannerColor(settings.props.color1),
+      color2: resolveScannerColor(settings.props.color2),
+      color3: resolveScannerColor(settings.props.color3),
+    },
+  };
+}

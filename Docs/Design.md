@@ -58,7 +58,7 @@ The regular spacing scale is 4 px, with a 32 px macro module. Existing 1/2 px ru
 
 ## React components and future changes
 
-Case data stays independent of TSX. Use text fields for content and declarative React markup; only checked-in SVG artwork may be inlined as trusted markup. Keep native links and disclosure elements. Evaluate React Bits one component at a time; no effects are included by default.
+Case data stays independent of TSX. Use text fields for content and declarative React markup; only checked-in SVG artwork may be inlined as trusted markup. Keep native links and disclosure elements. Evaluate React Bits one component at a time. The approved Pixel Scanner background is included by default; its editing controls are development-only.
 
 For future design passes, use the existing semantic roles and optical exceptions. Do not add a new family, scale, spacing step or effect without owner approval.
 
@@ -86,3 +86,7 @@ Use the shared opt-in PixelCorner component for approved orthogonal corner masks
 ## Pixel typography rendering
 
 Use the shared `pixel-text` class only on Silkscreen text-only elements. Existing typography roles use sizes snapped to the nearest 8 px and whole CSS-pixel tracking; only Regular 400 is permitted for Silkscreen. Font assets are unchanged. See Docs/PixelTypography.md for the measured glyph grid, browser evidence and limitations. Do not filter Onest, painted containers, media or the SVG wordmark.
+
+## Pixel Scanner background
+
+The approved Scanner is a local WebGL2 adaptation of React Bits with the license notice in `Source/Components/PixelScanner.LICENSE.md`. It uses the semantic foreground/accent colors, fixed viewport behind content, a 4 px pixel grid, no edge AA, pixelated scaling and subtle chromatic separation. Defaults: opacity 0.12, speed 0.1, sweep speed 0.06, band density 12; 12% scroll parallax, fade from 30% to 60% of the scroll range, and no animation frames while fully hidden. Reduced motion disables movement; no WebGL2 means no background. Debug-only Pixel Scanner controls support Copy JSON and Reset, with versioned local persistence; the previous setting is retained and the approved motion/opacity parameters migrate once. No new dependencies.

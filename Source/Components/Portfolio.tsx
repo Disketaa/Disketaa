@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Projects } from '../Content/Portfolio.ts';
 import { Chapter } from './Chapter.tsx';
 import { Hero } from './Hero.tsx';
@@ -5,6 +6,10 @@ import { Header, Footer } from './Navigation.tsx';
 import { Practice } from './Practice.tsx';
 import { WorkIndex } from './WorkIndex.tsx';
 import { ScrollTimeline } from './ScrollTimeline.tsx';
+import { PixelScanner } from './PixelScanner.tsx';
+
+const contentStyle: CSSProperties = { position: 'relative', zIndex: 1 };
+
 export function Portfolio() {
   return (
     <>
@@ -23,10 +28,11 @@ export function Portfolio() {
           </filter>
         </defs>
       </svg>
+      <PixelScanner />
       <a className="skip" href="#work">
         Skip to selected work
       </a>
-      <main className="frame" id="top">
+      <main className="frame" id="top" style={contentStyle}>
         <Header />
         <Hero />
         <WorkIndex />

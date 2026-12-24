@@ -6,6 +6,9 @@ import type { ColorToken } from './ColorTokens.ts';
 import type { RoleSettings } from './TypographyTokens.ts';
 import { useColors } from './UseColors.ts';
 import { useTypography } from './UseTypography.ts';
+import { Metric } from './Metric.tsx';
+import { PixelScannerPanel } from './PixelScannerPanel.tsx';
+import { usePixelScannerDebug } from './UsePixelScanner.ts';
 import './Playground.css';
 
 const defaultRole: RoleSettings = {
@@ -17,30 +20,6 @@ const defaultRole: RoleSettings = {
 };
 
 const ORIGINAL_WEIGHTS = [0, 400, 700];
-
-type MetricProps = {
-  label: string;
-  min: number;
-  max: number;
-  step: number;
-  value: number;
-  description: string;
-  onChange: (value: number) => void;
-};
-
-function Metric({ label, min, max, step, value, description, onChange }: MetricProps) {
-  function change(event: ChangeEvent<HTMLInputElement>) {
-    onChange(event.currentTarget.valueAsNumber);
-  }
-
-  return (
-    <label className="debug-playground-metric">
-      <span>{label}</span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={change} />
-      <output>{description}</output>
-    </label>
-  );
-}
 
 type RoleEditorProps = {
   label: string;
@@ -274,9 +253,11 @@ function Colors() {
 const designTools = [
   { id: 'typography', label: 'Typography', Component: Typography },
   { id: 'colors', label: 'Colors', Component: Colors },
+  { id: 'pixel-scanner', label: 'Pixel Scanner', Component: PixelScannerPanel },
 ];
 
 export function Playground() {
+  usePixelScannerDebug();
   const [expanded, setExpanded] = useState(false);
   const [toolId, setToolId] = useState('typography');
   const activeTool = designTools.find((tool) => tool.id === toolId);

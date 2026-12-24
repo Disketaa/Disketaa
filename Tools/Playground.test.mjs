@@ -3,6 +3,12 @@ import { test } from 'node:test';
 import { families, weights, loadFont } from '../Source/Debug/Fonts.ts';
 import { normalizeColor, resolveColor } from '../Source/Debug/ColorTokens.ts';
 import { validColorSelection } from '../Source/Debug/UseColors.ts';
+import {
+  defaultPixelScannerSettings,
+  isPixelSize,
+  pixelSizes,
+} from '../Source/Components/PixelScannerStore.ts';
+import { configuration, defaultSettings, validState } from '../Source/Debug/PixelScannerState.ts';
 
 test('only approved local families and weights are offered', () => {
   assert.deepEqual(families, ['Onest', 'Silkscreen']);
@@ -76,4 +82,69 @@ test('color preview resolves semantic variables and validates hex selections', (
   assert.equal(validColorSelection({ '--color-accent': '#12abef' }), true);
   assert.equal(validColorSelection({ '--color-unknown': '#12abef' }), false);
   assert.equal(validColorSelection({ '--color-accent': 'red' }), false);
+});
+
+function mockDesignTokens(t) {
+  const descriptors = [
+    ['document', Object.getOwnPropertyDescriptor(globalThis, 'document')],
+    ['getComputedStyle', Object.getOwnPropertyDescriptor(globalThis, 'getComputedStyle')],
+  ];
+  t.after(() => {
+    for (const [key, descriptor] of descriptors) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else Reflect.deleteProperty(globalThis, key);
+    }
+  });
+  const values = new Map([
+    ['--color-foreground', '#f7e9ca'],
+    ['--color-accent', '#ffd22e'],
+    ['--color-background', '#111110'],
+    ['--color-muted', '#917f5f'],
+    ['--color-divider', '#2d2b25'],
+    ['--color-surface-subtle', '#1b1a18'],
+  ]);
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { documentElement: {} },
+  });
+  Object.defineProperty(globalThis, 'getComputedStyle', {
+    configurable: true,
+    value: () => ({ getPropertyValue: (name) => values.get(name) ?? '' }),
+  });
+}
+
+test('pixel scanner production defaults use semantic colors and approved pixel sizes', () => {
+  const settings = defaultSettings();
+  assert.equal(settings.opacity, 0.12);
+  assert.equal(settings.props.speed, 0.1);
+  assert.equal(settings.props.sweepSpeed, 0.06);
+  assert.equal(settings.props.bandDensity, 12);
+  assert.equal(settings.paused, false);
+  assert.equal(settings.props.pixelSize, 4);
+  assert.equal(settings.props.color1, 'var(--color-foreground)');
+  assert.equal(settings.props.color2, 'var(--color-accent)');
+  assert.equal(settings.props.color3, 'var(--color-foreground)');
+  assert.equal(defaultPixelScannerSettings.props.dpr, 1.5);
+  assert.deepEqual(pixelSizes, [1, 2, 4, 8, 16, 32]);
+  for (const size of pixelSizes) assert.equal(isPixelSize(size), true);
+  assert.equal(isPixelSize(3), false);
+});
+
+test('pixel scanner state validation rejects invalid values', () => {
+  const valid = { version: 1, ...defaultSettings() };
+  assert.equal(validState(valid), true);
+  assert.equal(validState({ ...valid, opacity: 2 }), false);
+  assert.equal(validState({ ...valid, props: { ...valid.props, pixelSize: 3 } }), false);
+  assert.equal(
+    validState({ ...valid, props: { ...valid.props, scanDirection: 'missing' } }),
+    false,
+  );
+});
+
+test('pixel scanner export resolves semantic colors to hex', (t) => {
+  mockDesignTokens(t);
+  const exported = configuration(defaultSettings());
+  assert.equal(exported.props.color1, '#f7e9ca');
+  assert.equal(exported.props.color2, '#ffd22e');
+  assert.equal(exported.props.color3, '#f7e9ca');
 });
