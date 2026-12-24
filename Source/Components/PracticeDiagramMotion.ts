@@ -123,12 +123,16 @@ export function usePracticeDiagramMotion(ref: RefObject<HTMLDivElement | null>) 
     const stop = observeStepMotion(diagram, sync);
     reduced.addEventListener('change', start);
     mobile.addEventListener('change', start);
+    // CSS HMR can replace an animation without replacing the native geometry clock.
+    // Restart the pair after a hot update so the live design preview stays in phase.
+    import.meta.hot?.on('vite:afterUpdate', start);
     start();
     return () => {
       cancel();
       stop();
       reduced.removeEventListener('change', start);
       mobile.removeEventListener('change', start);
+      import.meta.hot?.off('vite:afterUpdate', start);
       diagram.removeAttribute('data-practice-motion');
       diagram.removeAttribute('data-practice-paused');
     };
