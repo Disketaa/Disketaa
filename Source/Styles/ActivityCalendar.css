@@ -32,6 +32,20 @@
   text-align: center;
 }
 
+.activity-month-number {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .activity-month-name {
+    display: none;
+  }
+
+  .activity-month-number {
+    display: inline;
+  }
+}
+
 .activity-chart-months > [data-current] {
   color: var(--color-accent);
 }

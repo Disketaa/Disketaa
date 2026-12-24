@@ -153,7 +153,8 @@ function CalendarMonths({ weeks }: { weeks: readonly Week[] }) {
           data-current={month.key === currentMonth || undefined}
           style={month.style}
         >
-          {month.label}
+          <span className="activity-month-name">{month.label}</span>
+          <span className="activity-month-number">{month.key.slice(5)}</span>
         </span>
       ))}
     </div>

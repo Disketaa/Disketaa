@@ -110,19 +110,19 @@ export const ProfileSteps = [
   {
     label: 'Разобрать',
     title: 'Начинаю с задачи',
-    detail: 'Определяю проблему и требования. Замеряю исходное состояние, нахожу узкие места.',
+    detail: 'Определяю проблему, требования и критерии результата.',
     icon: 'Search',
     tone: 'orange',
     tags: [
-      { label: 'BENCH', icon: 'Benchmark' },
-      { label: 'TRACE', icon: 'Log' },
-      { label: 'OPTIMIZE', icon: 'Expand' },
+      { label: 'RESEARCH', icon: 'Search' },
+      { label: 'SCOPE', icon: 'Expand' },
+      { label: 'BASELINE', icon: 'Clock' },
     ],
   },
   {
     label: 'Наметить',
     title: 'Проектирую вручную',
-    detail: 'Продумываю логику и интерфейс, собираю дизайн из компонентов и общих токенов.',
+    detail: 'Продумываю сценарии, логику и визуальную систему интерфейса.',
     icon: 'Move',
     tone: 'blue',
     tags: [
@@ -134,8 +134,7 @@ export const ProfileSteps = [
   {
     label: 'Сделать',
     title: 'Собираю по частям',
-    detail:
-      'Управляю разработкой через ИИ, устраняю дублирование и поддерживаю структуру кода линтерами и форматтерами.',
+    detail: 'Управляю разработкой через ИИ, контролирую архитектуру и качество кода.',
     icon: 'Palette',
     tone: 'green',
     tags: [
@@ -147,14 +146,13 @@ export const ProfileSteps = [
   {
     label: 'Проверить',
     title: 'Проверяю сам',
-    detail:
-      'Провожу ревью, тестирую изменения и проверяю, что старые сценарии продолжают работать.',
+    detail: 'Тестирую сценарии, измеряю производительность и проверяю регрессии.',
     icon: 'Check',
     tone: 'violet',
     tags: [
-      { label: 'REVIEW', icon: 'Search' },
+      { label: 'REVIEW', icon: 'Log' },
       { label: 'TEST', icon: 'Check' },
-      { label: 'REGRESSION', icon: 'Warning' },
+      { label: 'BENCH', icon: 'Benchmark' },
     ],
   },
 ] as const;

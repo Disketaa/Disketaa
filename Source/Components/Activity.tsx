@@ -32,7 +32,7 @@ const calendarMetrics = [
 ];
 const profileMetrics = [
   {
-    label: 'Контрибуции профиля',
+    label: 'Контрибуции',
     value: activity.contributions,
     note: 'Календарь GitHub / 12 мес.',
   },

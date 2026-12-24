@@ -79,8 +79,14 @@
   .profile-step h3 {
     font-size: var(--text-heading-compact-size);
   }
+  .profile-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .profile-step h3 {
     line-height: var(--text-body-detail-line-height);
+  }
+  .profile-step h3,
+  .profile-step p {
     overflow-wrap: anywhere;
   }
   .profile-title {
