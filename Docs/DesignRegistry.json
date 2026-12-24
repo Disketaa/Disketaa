@@ -144,6 +144,8 @@
     ".word | display",
     ".word | overflow",
     ".word | width",
+    ":root[data-text-motion-pending] .intro h2, :root[data-text-motion-pending] .intro p | SELECTOR",
+    ":root[data-text-motion-pending] .intro h2, :root[data-text-motion-pending] .intro p | opacity",
     "h1, h2, h3, p, figure | SELECTOR",
     "h1, h2, h3, p, figure | margin",
     "nav a:hover, .textlink:hover, summary:hover | SELECTOR",

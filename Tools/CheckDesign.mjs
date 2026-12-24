@@ -28,7 +28,7 @@ const propertyKey = (decl) => context(decl) + ' | ' + decl.prop;
 const fontSheet = 'Source/Styles/Fonts.css';
 const approvedFaces = [
   ['Tinylorder', '400', 'Tinylorder.woff2', 'block'],
-  ['Onest', '100 900', 'Onest.woff2', 'swap'],
+  ['Onest', '100 900', 'Onest.woff2', 'block'],
 ];
 
 function faceIdentity(rule, source) {

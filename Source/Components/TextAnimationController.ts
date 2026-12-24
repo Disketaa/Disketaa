@@ -280,7 +280,24 @@ export function createTextAnimationController(): TextAnimationController {
       },
       { threshold: 0.01, rootMargin: '120px 0px 120px 0px' },
     );
-    for (const element of elements) observer.observe(element);
+    // The initial hero is concealed before hydration. Start it synchronously so
+    // removing that gate never reveals the finished text for an intermediate frame.
+    const heroPending = document.documentElement.hasAttribute('data-text-motion-pending');
+    const initialHero = new Set(
+      elements.filter((element) => {
+        if (!element.closest('.intro')) return false;
+        const bounds = element.getBoundingClientRect();
+        return bounds.bottom >= 0 && bounds.top <= window.innerHeight;
+      }),
+    );
+    for (const element of elements) {
+      if (initialHero.has(element)) {
+        // If the boot gate expired, leave visible text alone rather than flashing it.
+        if (heroPending) startElement(element, template);
+      } else {
+        observer.observe(element);
+      }
+    }
   }
 
   return {
