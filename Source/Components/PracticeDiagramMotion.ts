@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { RefObject } from 'react';
-import { observeStepMotion } from './StepMotion.ts';
+import { alignStepAnimationClocks, observeStepMotion } from './StepMotion.ts';
 import { plateSideFill, projectPlate, quarterYawAt } from './PracticeDiagramGeometry.ts';
 
 // The geometry is shared by all four plates, built once rather than four times.
@@ -50,6 +50,10 @@ export function usePracticeDiagramMotion(ref: RefObject<HTMLDivElement | null>) 
     let visible = false;
     let ready = false;
     let animations: Animation[] = [];
+    let clockOrigin: number | undefined;
+    let clockFrame: number | undefined;
+    const stepEffects =
+      '.practice-callout, .practice-callout-name, .practice-diagram-layer, [data-practice-impact]';
 
     function animate(element: Element, frames: Keyframe[], delay: number, cycle = duration) {
       const animation = element.animate(frames, {
@@ -94,6 +98,41 @@ export function usePracticeDiagramMotion(ref: RefObject<HTMLDivElement | null>) 
       }
     }
 
+    // CSS can recreate individual animations independently of the WAAPI geometry
+    // (for example after a live style change). Use the existing native document-
+    // timeline origin, not elapsed wall time, for every effect in this diagram.
+    function syncClocks() {
+      clockFrame = undefined;
+      if (!ready || reduced.matches) return;
+      const css = diagram.getAnimations({ subtree: true }).filter((animation) => {
+        const effect = animation.effect;
+        return (
+          'animationName' in animation &&
+          effect instanceof KeyframeEffect &&
+          effect.target instanceof Element &&
+          effect.target.matches(stepEffects)
+        );
+      });
+      clockOrigin = alignStepAnimationClocks(animations, css, clockOrigin);
+    }
+
+    function scheduleClockSync() {
+      if (ready && !reduced.matches && clockFrame === undefined)
+        clockFrame = requestAnimationFrame(syncClocks);
+    }
+
+    function clearClock() {
+      if (clockFrame !== undefined) cancelAnimationFrame(clockFrame);
+      clockFrame = undefined;
+      clockOrigin = undefined;
+    }
+
+    function onAnimationStart(event: AnimationEvent) {
+      // The delegated event only schedules a single comparison; normal delayed
+      // starts keep their original delay and do not restart an aligned clock.
+      if (event.target instanceof Element && event.target.matches(stepEffects)) scheduleClockSync();
+    }
+
     function sync(nextVisible: boolean, nextRunning: boolean) {
       const wasVisible = visible;
       visible = nextVisible;
@@ -109,9 +148,12 @@ export function usePracticeDiagramMotion(ref: RefObject<HTMLDivElement | null>) 
         else animation.pause();
         if (wasVisible && !visible) animation.currentTime = 0;
       }
+      if (running) scheduleClockSync();
+      else clearClock();
     }
 
     function start() {
+      clearClock();
       cancel();
       // A breakpoint/reduced-motion change restarts the text and geometry together.
       diagram.removeAttribute('data-practice-motion');
@@ -120,6 +162,7 @@ export function usePracticeDiagramMotion(ref: RefObject<HTMLDivElement | null>) 
       sync(visible, ready);
     }
 
+    diagram.addEventListener('animationstart', onAnimationStart);
     const stop = observeStepMotion(diagram, sync);
     reduced.addEventListener('change', start);
     mobile.addEventListener('change', start);
@@ -128,8 +171,10 @@ export function usePracticeDiagramMotion(ref: RefObject<HTMLDivElement | null>) 
     import.meta.hot?.on('vite:afterUpdate', start);
     start();
     return () => {
+      clearClock();
       cancel();
       stop();
+      diagram.removeEventListener('animationstart', onAnimationStart);
       reduced.removeEventListener('change', start);
       mobile.removeEventListener('change', start);
       import.meta.hot?.off('vite:afterUpdate', start);
