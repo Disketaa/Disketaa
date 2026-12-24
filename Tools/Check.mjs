@@ -217,6 +217,7 @@ async function main() {
         'Tools/Media.test.mjs',
         'Tools/Check.test.mjs',
         'Tools/Playground.test.mjs',
+        'Tools/CaseStudy.test.mjs',
       ]),
     );
   if (mode === 'push') {

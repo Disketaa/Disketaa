@@ -1,0 +1,11 @@
+# Product case studies
+
+`Source/Content/CaseStudies.ts` defines a single typed case model with seven block kinds, shared by `Source/Components/CaseBlocks.tsx`. Current featured chapters in `Source/Content/Portfolio.ts` use the same renderer; their media, text, visual variants and index stay unchanged.
+
+## Adding supplied content
+
+- Apricot, Bezdna, Unorthodox, English and GeorgianWriter are registered by title and slug only. They are editorial identities, not public placeholder pages. A case becomes visible only after it is explicitly added to the existing featured `Projects` list with its approved introduction, number and editorial variant. No new route is created automatically.
+- Optional sections are ordered Problem, Context, Solution, Process, Implementation, Verified result. Omit a section when its content is unknown; undefined and empty sections render nothing. Add only factual content supplied or confirmed by the owner.
+- Blocks use the discriminated `kind` field: text (optional label), image (existing illustration or raster asset, optional dimensions/caption/note), video (native controls, poster, optional dimensions, WebVTT captions track), gallery (ordered image blocks), beforeAfter (two identified images), metrics (label/value and optional evidence source), caption. Use descriptive image alt text, accurate video labels, and evidence for claims. Avoid fake values or filler media. Before/After is a native, labeled comparison; do not assume an interactive slider.
+- Asset paths should resolve to approved bundled local URLs or explicitly reviewed media; use imported asset URLs for Vite-managed files. Images are lazy-loaded, videos do not autoplay and use metadata preload. Provide dimensions when known to reserve aspect ratio.
+- Existing approved classes/native elements define presentation. Future blocks intentionally have no speculative new styling; propose design refinements after actual case content arrives. Run the existing check and verify real mobile/desktop with supplied media.
