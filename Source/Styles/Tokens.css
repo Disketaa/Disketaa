@@ -6,6 +6,7 @@
   --primitive-color-coal: #111110;
   --primitive-color-cream: #f7e9ca;
   --primitive-color-bronze: #917f5f;
+  --primitive-color-dusky-bronze: #71644b;
   --primitive-color-sand: #b5a484;
   --primitive-color-umber: #2d2b25;
   --primitive-color-gold: #ffd22e;
@@ -43,7 +44,6 @@
   --primitive-px-120: 120px;
   --primitive-px-128: 128px;
   --primitive-px-144: 144px;
-  --primitive-px-152: 152px;
   --primitive-px-160: 160px;
   --primitive-px-200: 200px;
   --primitive-px-240: 240px;
@@ -132,6 +132,7 @@
   --color-background: var(--primitive-color-coal);
   --color-foreground: var(--primitive-color-cream);
   --color-muted: var(--primitive-color-bronze);
+  --color-section-caption: var(--primitive-color-dusky-bronze);
   --color-text-secondary: var(--primitive-color-sand);
   --color-muted-icon-opacity: var(--primitive-number-0-5);
   --color-art-surface-opacity: var(--primitive-number-0-6);
@@ -187,7 +188,6 @@
   --layout-border-emphasis: var(--primitive-px-2);
   --layout-focus-offset: var(--primitive-px-5);
   --layout-serial-compact-inset: var(--primitive-px-2);
-  --layout-ruler-mask-depth: var(--primitive-px-5);
   --layout-caption-gap-optical: var(--primitive-px-10);
   --layout-marker-stroke: var(--primitive-px-3);
   --layout-marker-offset-top: var(--primitive-px-negative-3);
@@ -238,11 +238,6 @@
     var(--primitive-px-48),
     var(--primitive-vw-7),
     var(--primitive-px-128)
-  );
-  --layout-contact-title-before: clamp(
-    var(--primitive-px-64),
-    var(--primitive-vw-9),
-    var(--primitive-px-152)
   );
   --layout-footer-before: clamp(
     var(--primitive-px-80),

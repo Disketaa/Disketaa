@@ -1,0 +1,44 @@
+# Draft only: move to .github/workflows/Activity.yml after owner approval.
+name: Activity snapshot
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: activity-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache/restore@v4
+        with:
+          path: Source/Content/ActivitySnapshot.json
+          key: activity-snapshot-${{ github.run_id }}
+          restore-keys: activity-snapshot-
+      - id: refresh
+        continue-on-error: true
+        run: node Tools/UpdateActivity.mjs
+        env:
+          ACTIVITY_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.refresh.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: Source/Content/ActivitySnapshot.json
+          key: activity-snapshot-${{ github.run_id }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: activity-snapshot
+          path: Source/Content/ActivitySnapshot.json
+          if-no-files-found: error
+      - if: steps.refresh.outcome != 'success'
+        run: |
+          echo "::error::Activity refresh failed; retained the last available snapshot."
+          exit 1

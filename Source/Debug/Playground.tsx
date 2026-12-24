@@ -11,6 +11,9 @@ import { Metric } from './Metric.tsx';
 import { PixelScannerPanel } from './PixelScannerPanel.tsx';
 import { usePixelScannerDebug } from './UsePixelScanner.ts';
 import './Playground.css';
+import { usePlaygroundDrag } from './UsePlaygroundDrag.ts';
+import { ParticleRaysPanel } from './ParticleRaysPanel.tsx';
+import { useParticleRaysDebug } from './UseParticleRays.ts';
 
 const ORIGINAL_WEIGHTS = [0, ...weights('Onest')];
 const PIXEL_ORIGINAL_WEIGHTS = [0, 400];
@@ -283,10 +286,13 @@ const designTools = [
   { id: 'typography', label: 'Typography', Component: Typography },
   { id: 'colors', label: 'Colors', Component: Colors },
   { id: 'pixel-scanner', label: 'Pixel Scanner', Component: PixelScannerPanel },
+  { id: 'particle-rays', label: 'Particle Rays', Component: ParticleRaysPanel },
 ];
 
 export function Playground() {
   usePixelScannerDebug();
+  const drag = usePlaygroundDrag();
+  useParticleRaysDebug();
   const [expanded, setExpanded] = useState(false);
   const [toolId, setToolId] = useState('typography');
   const activeTool = designTools.find((tool) => tool.id === toolId);
@@ -300,9 +306,24 @@ export function Playground() {
   }
 
   return (
-    <aside className="debug-playground" aria-label="Design Playground">
+    <aside ref={drag.panel} className="debug-playground" aria-label="Design Playground">
       <header className="debug-playground-header">
-        <span>Design Playground / DEV</span>
+        <span
+          className="debug-playground-drag"
+          role="button"
+          tabIndex={0}
+          title="Drag or double-click to reset position"
+          aria-label="Move Design Playground"
+          onPointerDown={drag.start}
+          onPointerMove={drag.move}
+          onPointerUp={drag.end}
+          onPointerCancel={drag.end}
+          onLostPointerCapture={drag.end}
+          onDoubleClick={drag.reset}
+          onKeyDown={drag.keyboard}
+        >
+          Design Playground / DEV ⠿
+        </span>
         <select aria-label="Design tool" value={toolId} onChange={changeTool}>
           {designTools.map((tool) => (
             <option key={tool.id} value={tool.id}>

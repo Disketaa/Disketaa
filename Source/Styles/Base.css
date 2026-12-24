@@ -35,7 +35,6 @@ summary:focus-visible {
 figcaption,
 .eyebrow,
 nav,
-.ruler,
 .footer-meta,
 .label,
 summary {
@@ -43,13 +42,55 @@ summary {
   letter-spacing: var(--text-caption-letter-spacing);
   text-transform: uppercase;
 }
-.section-start {
-  border-top: var(--layout-section-divider);
-  padding-block-start: var(--spacing-5);
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-section-caption);
+  font: var(--font-label);
+  letter-spacing: var(--text-label-letter-spacing);
+  text-align: center;
 }
 
-.section-start > .eyebrow {
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  border-top: var(--layout-section-divider);
+}
+
+.section-start > .section-divider {
   margin-bottom: var(--spacing-6);
+}
+
+.section-title {
+  font: var(--font-display-section);
+  letter-spacing: var(--text-display-letter-spacing);
+}
+
+.section-heading {
+  margin: 0 0 var(--spacing-12);
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+@media (max-width: 680px) {
+  .section-title-compact {
+    font-size: var(--text-display-compact-size);
+  }
+
+  .section-heading {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .section-heading-row {
+    display: grid;
+  }
 }
 
 .eyebrow {
@@ -95,21 +136,6 @@ summary {
   mask-repeat: no-repeat;
   mask-size: contain;
   image-rendering: pixelated;
-}
-
-.ruler {
-  height: var(--spacing-3);
-  border-top: var(--layout-section-divider);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-divider) 0 var(--layout-border-hairline),
-    transparent var(--layout-border-hairline) var(--spacing-module)
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    var(--color-mask-opaque) 0 var(--layout-ruler-mask-depth),
-    transparent var(--layout-ruler-mask-depth)
-  );
 }
 
 .pixel-filter-definitions {

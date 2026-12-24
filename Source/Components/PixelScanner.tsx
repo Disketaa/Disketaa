@@ -1,3 +1,4 @@
+import { linkWebGlShader } from './WebGlShader.ts';
 /*
  * Based on React Bits Scanner (https://reactbits.dev/backgrounds/scanner).
  * Copyright (c) 2026 David Haz. MIT + Commons Clause License Condition v1.0.
@@ -62,11 +63,6 @@ type ScannerSettings = {
   paused: boolean;
 };
 
-type LinkedShader = {
-  program: WebGLProgram;
-  uniforms: Map<string, WebGLUniformLocation | null>;
-};
-
 type Rgb = [number, number, number];
 
 type ColorResolver = {
@@ -128,50 +124,6 @@ function createScannerSettings(settings: PixelScannerSettings): ScannerSettings 
     pixelSize: props.pixelSize,
     paused: settings.paused,
   };
-}
-
-function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS) as boolean) return shader;
-  gl.deleteShader(shader);
-  return null;
-}
-
-function createProgram(gl: WebGL2RenderingContext): WebGLProgram | null {
-  return gl.createProgram();
-}
-
-function link(gl: WebGL2RenderingContext): LinkedShader | null {
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-  const program = createProgram(gl);
-  if (!vertex || !fragment || !program) {
-    if (vertex) gl.deleteShader(vertex);
-    if (fragment) gl.deleteShader(fragment);
-    if (program) gl.deleteProgram(program);
-    return null;
-  }
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
-  if (!(gl.getProgramParameter(program, gl.LINK_STATUS) as boolean)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms = new Map<string, WebGLUniformLocation | null>();
-  const total = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS) as number;
-  for (let i = 0; i < total; i += 1) {
-    const info = gl.getActiveUniform(program, i);
-    if (info) {
-      uniforms.set(info.name.replace(/\[0\]$/, ''), gl.getUniformLocation(program, info.name));
-    }
-  }
-  return { program, uniforms };
 }
 
 function hexRgb(value: string): Rgb | null {
@@ -253,7 +205,7 @@ export function PixelScanner() {
       stencil: false,
     });
     if (!container || !canvas || !gl) return undefined;
-    const shader = link(gl);
+    const shader = linkWebGlShader(gl, VERTEX, FRAGMENT);
     if (!shader) return undefined;
     const vao = gl.createVertexArray();
     const colorResolver = createColorResolver();

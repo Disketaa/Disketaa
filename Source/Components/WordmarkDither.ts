@@ -1,11 +1,6 @@
 import { isSiteMotionReady, onSiteMotionReady } from './AnimationStartup.ts';
 
-const bayer = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-] as const;
+import { bayer4 } from './PixelBayer.ts';
 const namespace = 'http://www.w3.org/2000/svg';
 const thresholds = [2, 4, 8] as const;
 const mod = (value: number, divisor: number) => ((value % divisor) + divisor) % divisor;
@@ -208,7 +203,7 @@ export function startWordmarkDither(): () => void {
       for (const [shiftIndex, rows] of shiftRows.entries()) {
         const shift = shiftIndex - 1;
         for (let y = minY; y <= maxY; y += 1) {
-          const patternRow = bayer[mod(-row - y - 1, 4)];
+          const patternRow = mod(-row - y - 1, 4) * 4;
           const foregroundPixel = colors[y - minY + 1] ?? backgroundPixel;
           const dest = (y - minY) * frameWidth - minX;
           const source = y * width - shift;
@@ -217,7 +212,7 @@ export function startWordmarkDither(): () => void {
             const value = sourceX >= 0 && sourceX < width ? mask[source + x] : 0;
             if (!value) continue;
             rows[dest + x] =
-              value === 1 && (patternRow?.[mod(col + x, 4)] ?? 16) < threshold
+              value === 1 && (bayer4[patternRow + mod(col + x, 4)] ?? 16) < threshold
                 ? foregroundPixel
                 : backgroundPixel;
           }

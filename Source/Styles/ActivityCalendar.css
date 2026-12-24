@@ -1,0 +1,156 @@
+.activity-chart {
+  display: grid;
+  gap: var(--spacing-3);
+  min-width: 0;
+}
+
+.activity-chart-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.activity-calendar-track {
+  min-width: calc(var(--spacing-module) * 14);
+  padding: var(--spacing-unit);
+}
+
+.activity-chart-months,
+.activity-calendar-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--spacing-unit);
+}
+
+.activity-chart-months {
+  margin-bottom: var(--spacing-2);
+  color: var(--color-muted);
+}
+
+.activity-chart-months > span {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.activity-chart-months > [data-current] {
+  color: var(--color-accent);
+}
+
+.activity-calendar-grid {
+  grid-template-rows: repeat(7, 1fr);
+}
+
+.activity-calendar-cell {
+  position: relative;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-accent);
+  aspect-ratio: 1;
+  display: grid;
+}
+
+.activity-calendar-cell > span,
+.activity-chart-swatch {
+  background: var(--color-accent);
+}
+
+.activity-chart-swatch {
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+}
+
+.activity-calendar-cell[data-level='0'] > span,
+.activity-chart-swatch[data-level='0'] {
+  background: var(--color-divider);
+}
+
+.activity-calendar-cell[data-level='1'] > span,
+.activity-chart-swatch[data-level='1'] {
+  opacity: calc(var(--color-muted-icon-opacity) / 2);
+}
+
+.activity-calendar-cell[data-level='2'] > span,
+.activity-chart-swatch[data-level='2'] {
+  opacity: var(--color-muted-icon-opacity);
+}
+
+.activity-calendar-cell[data-level='3'] > span,
+.activity-chart-swatch[data-level='3'] {
+  opacity: calc(var(--color-muted-icon-opacity) * 1.5);
+}
+
+.activity-interactive-grid button:focus-visible {
+  outline: var(--layout-border-hairline) solid var(--color-foreground);
+  outline-offset: var(--layout-border-hairline);
+}
+
+.activity-calendar-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-foreground);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-fast) var(--motion-wordmark-easing);
+}
+
+.activity-calendar-cell[data-selected]::after {
+  opacity: 1;
+}
+
+.activity-chart-note,
+.activity-chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+  color: var(--color-muted);
+}
+
+.activity-chart-note {
+  padding-inline: var(--spacing-unit);
+}
+
+.activity-chart-note output {
+  color: var(--color-text-secondary);
+}
+
+.activity-chart-empty {
+  padding: var(--spacing-module);
+  border: var(--layout-section-divider);
+  color: var(--color-muted);
+}
+
+/* Only the strongest days breathe; the chart's visibility gate stops offscreen work. */
+@media (prefers-reduced-motion: no-preference) {
+  .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4'] > span {
+    animation: activity-calendar-shimmer calc(var(--motion-step-cycle) / 2)
+      var(--motion-wordmark-easing) infinite;
+  }
+
+  .activity-chart[data-calendar-motion]
+    .activity-calendar-cell[data-level='4']:nth-child(3n + 1)
+    > span {
+    animation-delay: calc(var(--motion-step-cycle) / -6);
+  }
+
+  .activity-chart[data-calendar-motion]
+    .activity-calendar-cell[data-level='4']:nth-child(3n + 2)
+    > span {
+    animation-delay: calc(var(--motion-step-cycle) / -3);
+  }
+}
+
+@keyframes activity-calendar-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--color-muted-icon-opacity);
+  }
+}

@@ -1,3 +1,4 @@
+import { SectionDivider } from './SectionDivider.tsx';
 import { Projects } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
 import { clearHoverBlur, pulseHoverBlur } from './HoverMotion.ts';
@@ -19,12 +20,9 @@ function clearPulse(event: PointerEvent<HTMLAnchorElement> | FocusEvent<HTMLAnch
 }
 
 export function WorkIndex() {
-  const first = Projects.at(0)?.number;
-  const last = Projects.at(-1)?.number;
-  const range = first === last ? first : [first, last].filter(Boolean).join('–');
   return (
     <section className="index section-start" id="work" aria-label="Работы">
-      <p className="eyebrow">{range} &nbsp; / &nbsp; ИЗБРАННЫЕ РАБОТЫ</p>
+      <SectionDivider label="Избранные работы" />
       {Projects.map((entry) => {
         const fullDate = entry.overview.createdAt.split('-').reverse().join('.');
         return (

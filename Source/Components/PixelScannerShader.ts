@@ -1,3 +1,5 @@
+import { bayerThresholdGlsl } from './PixelBayer.ts';
+
 export const MAX_PINGS = 6;
 const MAX_PINGS_GLSL = String(MAX_PINGS);
 export const INTRO_SECONDS = 2;
@@ -55,16 +57,7 @@ vec2 pixelGridSize() {
   return max(floor(uPixelSize * uPixelRatio + 0.5), vec2(1.0));
 }
 
-float bayerThreshold(vec2 coord) {
-  const int bayer[16] = int[16](
-    0, 8, 2, 10,
-    12, 4, 14, 6,
-    3, 11, 1, 9,
-    15, 7, 13, 5
-  );
-  ivec2 cell = ivec2(mod(floor(coord / pixelGridSize()), vec2(4.0)));
-  return (float(bayer[cell.y * 4 + cell.x]) + 0.5) / 16.0;
-}
+${bayerThresholdGlsl}
 
 vec4 ditheredColor(vec3 color, float alpha, float threshold) {
   float density = min(alpha, MAX_DITHER_COVERAGE) * uDitherVisibility;
@@ -126,7 +119,7 @@ float coverage(float lc, float width) {
 
 void main() {
   // Coverage is capped even without scrolling; fade all line alpha through the same grid.
-  float threshold = bayerThreshold(gl_FragCoord.xy);
+  float threshold = bayerThreshold(gl_FragCoord.xy, pixelGridSize());
   if (threshold >= MAX_DITHER_COVERAGE * uDitherVisibility) discard;
   vec2 pixelCoord = quantizeFrag(gl_FragCoord.xy);
   vec2 uv = fragToUv(pixelCoord);

@@ -18,6 +18,27 @@
   color-scheme: dark;
 }
 
+.debug-playground[data-floating] {
+  inset: 0 auto auto 0;
+  width: min(calc(100% - var(--spacing-4)), var(--layout-index-max-width));
+  margin: 0;
+}
+
+.debug-playground-drag {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.debug-playground[data-dragging] .debug-playground-drag {
+  cursor: grabbing;
+}
+
+.debug-playground-drag:focus-visible {
+  outline: var(--layout-border-emphasis) solid var(--color-accent);
+  outline-offset: var(--layout-focus-offset);
+}
+
 .debug-playground-header {
   display: flex;
   align-items: center;

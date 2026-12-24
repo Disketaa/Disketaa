@@ -37,6 +37,10 @@ try {
       new URL(name, licenses),
     );
   }
+  await copyFile(
+    new URL('../Source/Components/ReactBits.LICENSE.md', import.meta.url),
+    new URL('ReactBits.LICENSE.md', licenses),
+  );
 } finally {
   await vite.close();
 }

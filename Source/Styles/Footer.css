@@ -1,10 +1,26 @@
 .end {
+  position: relative;
   padding: 0 0 var(--spacing-module);
 }
+.footer-rays {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle-rays {
+  position: absolute;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
 .end h2 {
   font: var(--font-display-contact);
   letter-spacing: var(--text-display-letter-spacing);
-  margin: var(--layout-contact-title-before) 0 var(--spacing-module);
+  margin: 0 0 var(--spacing-module);
 }
 .contact-link {
   display: inline-flex;

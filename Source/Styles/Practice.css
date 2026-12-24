@@ -6,12 +6,6 @@
   color: var(--color-foreground);
 }
 
-.practice-content .practice-title {
-  font: var(--font-display-section);
-  letter-spacing: var(--text-display-letter-spacing);
-  margin: 0 0 var(--spacing-12);
-}
-
 .practice-number {
   color: var(--color-accent);
 }
@@ -130,11 +124,6 @@
 }
 
 @media (max-width: 680px) {
-  .practice-content .practice-title {
-    font-size: var(--text-display-compact-size);
-    margin-bottom: var(--spacing-6);
-  }
-
   .practice-engineering-mark {
     width: var(--spacing-11);
     height: var(--spacing-11);

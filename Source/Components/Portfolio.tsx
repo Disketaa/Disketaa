@@ -4,6 +4,7 @@ import { Chapter } from './Chapter.tsx';
 import { Hero } from './Hero.tsx';
 import { Footer } from './Navigation.tsx';
 import { Practice } from './Practice.tsx';
+import { Activity } from './Activity.tsx';
 import { ProfileSection } from './Profile.tsx';
 import { WorkIndex } from './WorkIndex.tsx';
 import { ScrollTimeline } from './ScrollTimeline.tsx';
@@ -43,6 +44,7 @@ export function Portfolio() {
         ))}
         <ProfileSection />
         <Practice />
+        <Activity />
         <Footer />
       </main>
       <ScrollTimeline />

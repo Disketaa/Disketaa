@@ -24,6 +24,7 @@
     "deadcode": "knip",
     "duplicates": "jscpd Source Tools vite.config.ts --baseline .jscpd-baseline.json --fail-on-new-clones --fail-on-empty",
     "fonts": "node Tools/Fonts.mjs",
+    "activity:refresh": "node Tools/UpdateActivity.mjs",
     "media": "node Tools/Media.mjs",
     "media:check": "node Tools/Media.mjs --check",
     "react:diagnose": "react-doctor Source --no-telemetry --no-supply-chain",

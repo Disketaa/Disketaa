@@ -1,7 +1,10 @@
+import { SectionDivider } from './SectionDivider.tsx';
 import { useEffect, useRef } from 'react';
 import { observeStepMotion } from './StepMotion.ts';
 import { ProfileSteps } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
+
+const profileLabel = 'Профиль';
 
 export function ProfileSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -21,12 +24,12 @@ export function ProfileSection() {
       className="profile section-start"
       ref={sectionRef}
       id="profile"
-      data-timeline-label="Профиль"
+      data-timeline-label={profileLabel}
       aria-labelledby="profile-title"
     >
-      <header className="eyebrow">03 / ПРОФИЛЬ</header>
-      <div className="profile-title">
-        <h2 id="profile-title" data-shelves-reveal="">
+      <SectionDivider label={profileLabel} />
+      <div className="profile-title section-heading section-heading-row">
+        <h2 id="profile-title" className="section-title" data-shelves-reveal="">
           Не в один
           <br />
           промпт.

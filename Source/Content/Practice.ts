@@ -1,5 +1,4 @@
 export const practiceHeading = 'Качество реализации.';
-export const practiceEyebrow = '04 / МОЙ ПОДХОД';
 export const practiceLabel = 'Мой подход';
 
 export const engineeringTopics = [

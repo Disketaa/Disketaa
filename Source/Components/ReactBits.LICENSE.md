@@ -1,6 +1,6 @@
-# PixelScanner license notice
+# React Bits license notice
 
-Based on React Bits Scanner: https://reactbits.dev/backgrounds/scanner
+Adapted components: React Bits Scanner (https://reactbits.dev/backgrounds/scanner) and Particle Rays (https://reactbits.dev/backgrounds/particle-rays).
 Upstream source: https://github.com/DavidHDev/react-bits
 
 MIT + Commons Clause License Condition v1.0
