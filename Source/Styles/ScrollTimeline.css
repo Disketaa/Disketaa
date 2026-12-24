@@ -47,6 +47,10 @@
     background: var(--color-surface-subtle);
   }
 
+  .scroll-timeline-segment[aria-current='location'] .scroll-timeline-content {
+    background: var(--color-divider);
+  }
+
   .scroll-timeline-label {
     overflow: hidden;
     min-height: 0;

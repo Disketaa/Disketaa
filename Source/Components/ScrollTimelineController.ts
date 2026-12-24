@@ -60,7 +60,7 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   link.title = item.label;
   link.setAttribute('aria-label', item.label);
   const content = document.createElement('span');
-  content.className = 'scroll-timeline-content pixel-corner-mask-1';
+  content.className = 'scroll-timeline-content pixel-corner-mask-1 motion-color';
   content.style.setProperty('--pixel-corner-block', pixelBlockToken(2));
   content.style.setProperty('--pixel-corner-block-right', 'var(--pixel-corner-cut-none)');
   link.append(content);

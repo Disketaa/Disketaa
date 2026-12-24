@@ -966,6 +966,8 @@
     "@media (min-width: 1000px) / .scroll-timeline-segment | position",
     "@media (min-width: 1000px) / .scroll-timeline-segment:hover | SELECTOR",
     "@media (min-width: 1000px) / .scroll-timeline-segment:hover | color",
+    "@media (min-width: 1000px) / .scroll-timeline-segment[aria-current='location'] .scroll-timeline-content | SELECTOR",
+    "@media (min-width: 1000px) / .scroll-timeline-segment[aria-current='location'] .scroll-timeline-content | background",
     "@media (min-width: 1000px) / .scroll-timeline-segment[aria-current='location'] | SELECTOR",
     "@media (min-width: 1000px) / .scroll-timeline-segment[aria-current='location'] | color"
   ],
