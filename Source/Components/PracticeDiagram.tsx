@@ -31,13 +31,22 @@ function DiagramLayer({ topic, index }: { topic: EngineeringTopic; index: number
           <path
             key={faceIndex}
             data-stack-face={faceIndex}
+            className="practice-layer-surface"
             fill={plateSideFill(faceIndex % 2 === 0 ? 1 : 0)}
             d={face.path}
             opacity={face.opacity}
           />
         ))}
         <g className="practice-layer-plane" transform={basePlate.plane}>
-          <rect fill={plateTopFill} width={diagramSide} height={diagramSide} />
+          <foreignObject width={diagramSide} height={diagramSide}>
+            <div className="practice-layer-glass" />
+          </foreignObject>
+          <rect
+            className="practice-layer-surface"
+            fill={plateTopFill}
+            width={diagramSide}
+            height={diagramSide}
+          />
           <g transform="translate(40 40)" data-practice-impact>
             <EngineeringMark topic={topic.id} />
           </g>
@@ -81,7 +90,7 @@ export function PracticeDiagram({ diagramRef }: { diagramRef: RefObject<HTMLDivE
           </span>
           <p className="practice-callout-description">{topic.description}</p>
           <span className="practice-meta mono">
-            <PixelTagList items={topic.meta} />
+            <PixelTagList items={topic.meta} tone={topic.tone} />
           </span>
         </article>
       ))}

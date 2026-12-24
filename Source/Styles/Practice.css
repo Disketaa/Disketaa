@@ -63,6 +63,16 @@
   color: var(--color-muted);
 }
 
+.practice-layer-surface {
+  fill-opacity: var(--color-art-surface-opacity);
+}
+
+.practice-layer-glass {
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(var(--effect-art-backdrop-blur-radius));
+}
+
 .practice-diagram-layer .practice-engineering-mark {
   width: var(--spacing-module);
   height: var(--spacing-module);

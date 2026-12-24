@@ -5,6 +5,7 @@ export const practiceLabel = 'Мой подход';
 export const engineeringTopics = [
   {
     id: 'modularity',
+    tone: 'blue',
     icon: 'Modular',
     number: '01',
     title: 'Модульность',
@@ -17,6 +18,7 @@ export const engineeringTopics = [
   },
   {
     id: 'clean-code',
+    tone: 'green',
     icon: 'Code',
     number: '02',
     title: 'Чистота кода',
@@ -30,6 +32,7 @@ export const engineeringTopics = [
   },
   {
     id: 'performance',
+    tone: 'orange',
     icon: 'Benchmark',
     number: '03',
     title: 'Производительность',
@@ -42,6 +45,7 @@ export const engineeringTopics = [
   },
   {
     id: 'quality',
+    tone: 'violet',
     icon: 'Cross',
     number: '04',
     title: 'Контроль качества',

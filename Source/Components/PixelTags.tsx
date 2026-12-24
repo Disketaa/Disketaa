@@ -2,6 +2,9 @@ import type { CSSProperties } from 'react';
 import { getIconMaskStyle } from './IconAssets.ts';
 import { pixelBlockToken } from './PixelCornerGeometry.ts';
 
+import { getTagToneStyle } from './TagTone.ts';
+import type { TagTone } from './TagTone.ts';
+
 export type PixelTagItem = { label: string; icon?: string };
 
 const corners = {
@@ -19,12 +22,18 @@ export function PixelTagIcon({ icon }: { icon?: string }) {
 export function PixelTagList({
   items,
   className,
+  tone,
 }: {
   items: readonly PixelTagItem[];
   className?: string;
+  tone?: TagTone;
 }) {
   return (
-    <span className={className ? 'pixel-tags ' + className : 'pixel-tags'}>
+    <span
+      className={className ? 'pixel-tags ' + className : 'pixel-tags'}
+      data-tone={tone}
+      style={getTagToneStyle(tone)}
+    >
       {items.map(({ label, icon }) => (
         <span
           className="pixel-tag pixel-plate pixel-corner-mask-1"

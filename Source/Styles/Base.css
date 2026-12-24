@@ -77,6 +77,10 @@ summary {
   white-space: nowrap;
 }
 
+.pixel-tags[data-tone] .pixel-tag {
+  color: var(--color-tag-tone);
+}
+
 .pixel-tag-icon {
   flex: none;
   width: var(--text-caption-size);

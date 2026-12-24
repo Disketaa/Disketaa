@@ -17,6 +17,10 @@
   --primitive-color-apricot-light: #f2b36e;
   --primitive-color-violet-dust: #9b89bc;
   --primitive-color-violet-light: #c6b2ea;
+  --primitive-color-rose-dust: #b97d80;
+  --primitive-color-sage-dust: #91a878;
+  --primitive-color-teal-dust: #71a7a2;
+  --primitive-color-blue-dust: #829dbd;
   --primitive-px-4: 4px;
   --primitive-px-8: 8px;
   --primitive-px-7: 7px;
@@ -94,6 +98,7 @@
   --primitive-font-family-onest: 'Onest', sans-serif;
   --primitive-number-0-5: 0.5;
   --primitive-number-0-75: 0.75;
+  --primitive-number-0-6: 0.6;
   --primitive-normal: normal;
   --primitive-line-1-5: 1.5;
   --primitive-weight-400: 400;
@@ -129,15 +134,25 @@
   --color-muted: var(--primitive-color-bronze);
   --color-text-secondary: var(--primitive-color-sand);
   --color-muted-icon-opacity: var(--primitive-number-0-5);
+  --color-art-surface-opacity: var(--primitive-number-0-6);
+  --effect-art-backdrop-blur-radius: var(--primitive-px-12);
   --color-divider: var(--primitive-color-umber);
   --color-accent: var(--primitive-color-gold);
-  --color-accent-muted: var(--primitive-color-ochre-muted);
+  --color-tone-red: var(--primitive-color-rose-dust);
+  --color-tone-orange: var(--primitive-color-apricot-dust);
+  --color-tone-yellow: var(--primitive-color-ochre-muted);
+  --color-tone-green: var(--primitive-color-sage-dust);
+  --color-tone-teal: var(--primitive-color-teal-dust);
+  --color-tone-blue: var(--primitive-color-blue-dust);
+  --color-tone-violet: var(--primitive-color-violet-dust);
+  --color-tag-tone: var(--color-muted);
+  --color-accent-muted: var(--color-tone-yellow);
   --color-mask-opaque: var(--primitive-color-black);
   --color-media-placeholder: var(--primitive-color-charcoal);
   --color-surface-subtle: var(--primitive-color-near-coal);
-  --color-project-apricot-icon: var(--primitive-color-apricot-dust);
+  --color-project-apricot-icon: var(--color-tone-orange);
   --color-project-apricot-icon-hover: var(--primitive-color-apricot-light);
-  --color-project-bezdna-icon: var(--primitive-color-violet-dust);
+  --color-project-bezdna-icon: var(--color-tone-violet);
   --color-project-bezdna-icon-hover: var(--primitive-color-violet-light);
 
   /* Spacing / 4px modular scale */
