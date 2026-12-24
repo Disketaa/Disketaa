@@ -3,7 +3,7 @@ const supportedWeights = new Map<string, readonly number[]>([
   ['Tinylorder', [400]],
 ]);
 
-export const families: readonly string[] = [...supportedWeights.keys()];
+export const wordmarkFamily = 'Wordmark (Arial)';
 
 // Only the development playground imports this catalog. Assets are registered on demand.
 const previews = new Map<string, { source: string; min: number; max: number }>([
@@ -53,9 +53,15 @@ const previews = new Map<string, { source: string; min: number; max: number }>([
   ],
 ]);
 
-export const bodyFamilies: readonly string[] = [...families, ...previews.keys()];
+export const bodyFamilies: readonly string[] = [...supportedWeights.keys(), ...previews.keys()];
+export const families: readonly string[] = [
+  ...supportedWeights.keys(),
+  wordmarkFamily,
+  ...previews.keys(),
+];
 
 export function weights(family: string): readonly number[] {
+  if (family === wordmarkFamily) return [400, 700];
   const preview = previews.get(family);
   return preview
     ? Array.from(
@@ -103,6 +109,8 @@ export function loadFont(family: string, weight: number): Promise<void> {
   if (!weights(family).includes(weight)) {
     return Promise.reject(new Error('Unsupported font family or weight.'));
   }
+  // The wordmark uses the existing installed system font stack, not a webfont.
+  if (family === wordmarkFamily) return Promise.resolve();
   // One variable face covers every offered weight; do not download it again on weight change.
   const key = previews.has(family) ? family : `${family}:${String(weight)}`;
   const existing = loaded.get(key);

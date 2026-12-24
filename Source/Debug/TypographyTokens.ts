@@ -1,3 +1,5 @@
+import { wordmarkFamily } from './Fonts.ts';
+
 export type RoleSettings = {
   family: string;
   weight: number;
@@ -87,6 +89,10 @@ function tracked(value: string, offset: number) {
   return `calc(${baseline} + ${String(offset)}em)`;
 }
 
+function isPixelHeading(family: string) {
+  return family === 'Site default' || family === 'Tinylorder';
+}
+
 export function createTypographyTokens(): TypographyController {
   const root = document.documentElement;
   const style = root.style;
@@ -95,6 +101,7 @@ export function createTypographyTokens(): TypographyController {
     ...Object.values(headingTokens).flat(),
     ...Object.values(bodyTokens).flat(),
     '--text-wordmark-family',
+    '--text-wordmark-weight',
     '--font-heading-index',
     '--font-heading-contact',
     '--font-display-contact',
@@ -120,7 +127,10 @@ export function createTypographyTokens(): TypographyController {
   function declarations(selection: Selection) {
     const values = new Map<string, string>();
     function role(tokens: RoleTokens, settings: RoleSettings, pixelGrid = false) {
-      const family = `${JSON.stringify(settings.family)}, sans-serif`;
+      const family =
+        settings.family === wordmarkFamily
+          ? read('--text-wordmark-family')
+          : `${JSON.stringify(settings.family)}, sans-serif`;
       tokens.family.forEach((name) =>
         values.set(name, settings.family === 'Site default' ? read(name) : family),
       );
@@ -136,11 +146,23 @@ export function createTypographyTokens(): TypographyController {
       tokens.leading.forEach((name) => values.set(name, scaled(read(name), settings.leading)));
     }
 
-    role(headingTokens, selection.heading, selection.heading.family !== 'Onest');
+    role(headingTokens, selection.heading, isPixelHeading(selection.heading.family));
     role(bodyTokens, selection.body);
 
-    // Keep the SVG mark's originally resolved family even when the Body family changes.
-    values.set('--text-wordmark-family', read('--text-wordmark-family'));
+    // An explicit Heading preview also previews the wordmark; default/reset preserves the original logo.
+    const previewWordmark = selection.heading.family !== 'Site default';
+    values.set(
+      '--text-wordmark-family',
+      previewWordmark
+        ? (values.get('--text-heading-family') ?? read('--text-wordmark-family'))
+        : read('--text-wordmark-family'),
+    );
+    values.set(
+      '--text-wordmark-weight',
+      previewWordmark
+        ? (values.get('--text-heading-weight') ?? read('--text-wordmark-weight'))
+        : read('--text-wordmark-weight'),
+    );
     // Variants normally share body/wordmark values. Use the independent Heading choice
     // without changing the original relative typography rhythm.
     const headingLeading = scaled(read('--text-body-line-height'), selection.heading.leading);
@@ -165,7 +187,7 @@ export function createTypographyTokens(): TypographyController {
   return {
     apply(selection) {
       for (const [name, value] of declarations(selection)) style.setProperty(name, value);
-      root.toggleAttribute('data-debug-heading-plain', selection.heading.family === 'Onest');
+      root.toggleAttribute('data-debug-heading-plain', !isPixelHeading(selection.heading.family));
     },
     reset() {
       root.removeAttribute('data-debug-heading-plain');

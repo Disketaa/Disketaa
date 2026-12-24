@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { bodyFamilies, families, weights } from './Fonts.ts';
+import { bodyFamilies, families, weights, wordmarkFamily } from './Fonts.ts';
 import { colorTokens } from './ColorTokens.ts';
 import type { ColorToken } from './ColorTokens.ts';
 import type { RoleSettings } from './TypographyTokens.ts';
@@ -36,7 +36,7 @@ function RoleEditor({ label, role, onChange, availableFamilies }: RoleEditorProp
       return;
     }
     const availableWeights = weights(family);
-    const targetWeight = role.weight || 400;
+    const targetWeight = family === wordmarkFamily ? 700 : role.weight || 400;
     const weight = availableWeights.reduce(
       (nearest, candidate) =>
         Math.abs(candidate - targetWeight) < Math.abs(nearest - targetWeight) ? candidate : nearest,
