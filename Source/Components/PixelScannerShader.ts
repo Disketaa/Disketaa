@@ -24,10 +24,11 @@ uniform float uDensity;
 uniform float uLineWidth;
 uniform float uGlow;
 uniform float uDirection;
-uniform float uSpread;
+uniform float uAccentOffset;
 uniform float uBrightness;
 uniform float uVignette;
 uniform float uOpacity;
+uniform float uDitherVisibility;
 uniform float uScanline;
 uniform float uRatio;
 uniform float uGrain;
@@ -48,8 +49,27 @@ uniform vec2 uPixelRatio;
 
 out vec4 fragColor;
 
+const float MAX_DITHER_COVERAGE = 0.5;
+
 vec2 pixelGridSize() {
   return max(floor(uPixelSize * uPixelRatio + 0.5), vec2(1.0));
+}
+
+float bayerThreshold(vec2 coord) {
+  const int bayer[16] = int[16](
+    0, 8, 2, 10,
+    12, 4, 14, 6,
+    3, 11, 1, 9,
+    15, 7, 13, 5
+  );
+  ivec2 cell = ivec2(mod(floor(coord / pixelGridSize()), vec2(4.0)));
+  return (float(bayer[cell.y * 4 + cell.x]) + 0.5) / 16.0;
+}
+
+vec4 ditheredColor(vec3 color, float alpha, float threshold) {
+  float density = min(alpha, MAX_DITHER_COVERAGE) * uDitherVisibility;
+  if (threshold >= density) discard;
+  return vec4(clamp(color, 0.0, 1.0) * uOpacity, uOpacity);
 }
 
 vec2 quantizeFrag(vec2 coord) {
@@ -105,6 +125,9 @@ float coverage(float lc, float width) {
 }
 
 void main() {
+  // Coverage is capped even without scrolling; fade all line alpha through the same grid.
+  float threshold = bayerThreshold(gl_FragCoord.xy);
+  if (threshold >= MAX_DITHER_COVERAGE * uDitherVisibility) discard;
   vec2 pixelCoord = quantizeFrag(gl_FragCoord.xy);
   vec2 uv = fragToUv(pixelCoord);
   // Shift only the sampled world, not the viewport-aligned pixel cells.
@@ -155,10 +178,9 @@ void main() {
   float width = uLineWidth * (1.0 + lit * 1.4 + hot * 0.9);
   float thread = 0.62 + 0.38 * hash(vec2(floor(lc + 0.5), 3.7));
   float fw = uPixelSize > 1.0 ? pixelFootprint() : max(fwidth(lc), 1e-5);
-  float split = uSpread * (0.5 + lit * 1.3) * fw;
-  float cg = coverage(lc, width);
-  float cr = coverage(lc + split, width);
-  float cb = coverage(lc - split, width);
+  float offset = uAccentOffset * (0.5 + lit * 1.3) * fw;
+  float coreCoverage = coverage(lc, width);
+  float accentCoverage = coverage(lc + offset, width) * (1.0 - coreCoverage);
 
   float dist = abs(fract(lc + 0.5) - 0.5) / fw;
   float crowd = smoothstep(0.2, 0.55, fw);
@@ -167,17 +189,15 @@ void main() {
   float base = 0.11 * reveal;
   float level = (base + lit * (1.0 - base)) * thread * uBrightness;
 
-  vec3 tone = mix(uColor1, uColor2, smoothstep(0.05, 0.75, lit));
-  tone = mix(tone, uColor3, hot);
-  vec3 haloTone = mix(uColor1, uColor2, 0.65);
+  vec3 tone = mix(uColor1, uColor3, max(smoothstep(0.05, 0.75, lit), hot));
+  vec3 haloTone = mix(uColor1, uColor3, 0.65);
 
   float vx = smoother((1.0 - abs(uv.x / (uResolution.x / uResolution.y))) / 0.6);
   float vy = smoother((1.0 - abs(uv.y)) / 0.6);
   float vignette = mix(1.0, vx * vy, uVignette);
 
-  vec3 cover3 = vec3(cr, cg, cb);
-  float alphaLine = max(max(cr, cg), cb) * level;
-  vec3 colLine = tone * cover3 * level;
+  float alphaLine = (coreCoverage + accentCoverage) * level;
+  vec3 colLine = (tone * coreCoverage + uColor2 * accentCoverage) * level;
 
   float grain = (hash(pixelCoord + fract(uTime) * 91.7) - 0.5) * uGrain;
   float scan = 1.0 - uScanline * 0.55 * (0.5 + 0.5 * cos(pixelCoord.y * 6.2831853 / (3.0 * uRatio)));
@@ -185,9 +205,9 @@ void main() {
   if (uLightMode > 0.5) {
     float ink = clamp(alphaLine * vignette * scan, 0.0, 1.0);
     float wash = clamp(halo * 0.28 * vignette, 0.0, 1.0);
-    float alpha = clamp(ink + wash * (1.0 - ink) + grain * 0.5 * ink, 0.0, 1.0) * uOpacity;
+    float alpha = clamp(ink + wash * (1.0 - ink) + grain * 0.5 * ink, 0.0, 1.0);
     vec3 col = (tone * ink + haloTone * wash * (1.0 - ink)) / max(ink + wash * (1.0 - ink), 1e-4);
-    fragColor = vec4(col * alpha, alpha);
+    fragColor = ditheredColor(col, alpha, threshold);
     return;
   }
 
@@ -195,5 +215,5 @@ void main() {
   float alpha = clamp(max(alphaLine, halo) * vignette * scan + grain * max(alphaLine, 0.04), 0.0, 1.0);
   col = clamp(col + grain * 0.6 * alpha, 0.0, 1.0);
   col = min(col, vec3(alpha));
-  fragColor = vec4(col * uOpacity, alpha * uOpacity);
+  fragColor = ditheredColor(col / max(alpha, 1e-4), alpha, threshold);
 }`;

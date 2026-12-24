@@ -102,6 +102,7 @@ function mockDesignTokens(t) {
     ['--color-muted', '#917f5f'],
     ['--color-divider', '#2d2b25'],
     ['--color-surface-subtle', '#1b1a18'],
+    ['--color-media-placeholder', '#272623'],
   ]);
   Object.defineProperty(globalThis, 'document', {
     configurable: true,
@@ -121,9 +122,9 @@ test('pixel scanner production defaults use semantic colors and approved pixel s
   assert.equal(settings.props.bandDensity, 12);
   assert.equal(settings.paused, false);
   assert.equal(settings.props.pixelSize, 4);
-  assert.equal(settings.props.color1, 'var(--color-foreground)');
-  assert.equal(settings.props.color2, 'var(--color-accent)');
-  assert.equal(settings.props.color3, 'var(--color-foreground)');
+  assert.equal(settings.props.color1, 'var(--color-surface-subtle)');
+  assert.equal(settings.props.color2, 'var(--color-divider)');
+  assert.equal(settings.props.color3, 'var(--color-media-placeholder)');
   assert.equal(defaultPixelScannerSettings.props.dpr, 1.5);
   assert.deepEqual(pixelSizes, [1, 2, 4, 8, 16, 32]);
   for (const size of pixelSizes) assert.equal(isPixelSize(size), true);
@@ -144,7 +145,7 @@ test('pixel scanner state validation rejects invalid values', () => {
 test('pixel scanner export resolves semantic colors to hex', (t) => {
   mockDesignTokens(t);
   const exported = configuration(defaultSettings());
-  assert.equal(exported.props.color1, '#f7e9ca');
-  assert.equal(exported.props.color2, '#ffd22e');
-  assert.equal(exported.props.color3, '#f7e9ca');
+  assert.equal(exported.props.color1, '#1b1a18');
+  assert.equal(exported.props.color2, '#2d2b25');
+  assert.equal(exported.props.color3, '#272623');
 });

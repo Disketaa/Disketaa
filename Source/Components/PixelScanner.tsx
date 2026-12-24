@@ -43,7 +43,7 @@ type ScannerSettings = {
   lineWidth: number;
   glow: number;
   direction: number;
-  colorSpread: number;
+  accentOffset: number;
   brightness: number;
   vignette: number;
   scanline: number;
@@ -110,7 +110,7 @@ function createScannerSettings(settings: PixelScannerSettings): ScannerSettings 
     lineWidth: 1.2,
     glow: props.glow,
     direction: DIRECTIONS[props.scanDirection],
-    colorSpread: 0.7,
+    accentOffset: 0.7,
     brightness: 1,
     vignette: 0.3,
     scanline: 0.5,
@@ -287,24 +287,27 @@ export function PixelScanner() {
       (view.height - y * 2) / view.height,
     ];
 
-    const effectiveOpacity = () => {
+    const scrollVisibility = () => {
       const progress = maxScroll > 0 ? clamp(scrollY / maxScroll, 0, 1) : 0;
       const fade = clamp(
         (SCROLL_FADE_END - progress) / (SCROLL_FADE_END - SCROLL_FADE_START),
         0,
         1,
       );
-      return settingsRef.current.opacity * fade * fade * (3 - 2 * fade);
+      return fade * fade * (3 - 2 * fade);
     };
+
+    const isDrawable = () => settingsRef.current.opacity > 0 && scrollVisibility() > 0;
 
     const draw = () => {
       const current = settingsRef.current;
-      const opacity = effectiveOpacity();
-      if (opacity <= 0 && backgroundCleared) return;
+      const visibility = scrollVisibility();
+      const hidden = current.opacity <= 0 || visibility <= 0;
+      if (hidden && backgroundCleared) return;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      backgroundCleared = opacity <= 0;
+      backgroundCleared = hidden;
       if (backgroundCleared) return;
       gl.useProgram(shader.program);
       gl.uniform2f(uniform('uResolution'), canvas.width, canvas.height);
@@ -323,10 +326,11 @@ export function PixelScanner() {
       gl.uniform1f(uniform('uLineWidth'), current.lineWidth * view.ratio);
       gl.uniform1f(uniform('uGlow'), current.glow);
       gl.uniform1f(uniform('uDirection'), current.direction);
-      gl.uniform1f(uniform('uSpread'), current.colorSpread);
+      gl.uniform1f(uniform('uAccentOffset'), current.accentOffset);
       gl.uniform1f(uniform('uBrightness'), current.brightness);
       gl.uniform1f(uniform('uVignette'), current.vignette);
-      gl.uniform1f(uniform('uOpacity'), opacity);
+      gl.uniform1f(uniform('uOpacity'), current.opacity);
+      gl.uniform1f(uniform('uDitherVisibility'), visibility);
       gl.uniform1f(uniform('uScanline'), current.scanline);
       gl.uniform1f(uniform('uRatio'), view.ratio);
       gl.uniform1f(uniform('uGrain'), current.grain);
@@ -367,7 +371,7 @@ export function PixelScanner() {
       if (!visible || document.hidden) return;
       const current = settingsRef.current;
       if (current.dpr !== sizedDpr) resize();
-      if (effectiveOpacity() <= 0) {
+      if (!isDrawable()) {
         draw();
         last = 0;
         return;
@@ -410,7 +414,7 @@ export function PixelScanner() {
 
     function wake() {
       quiet = 0;
-      if (!raf && visible && !document.hidden && (effectiveOpacity() > 0 || !backgroundCleared)) {
+      if (!raf && visible && !document.hidden && (isDrawable() || !backgroundCleared)) {
         last = 0;
         raf = requestAnimationFrame(frame);
       }
@@ -459,9 +463,9 @@ export function PixelScanner() {
     };
 
     const onScroll = () => {
-      const wasVisible = effectiveOpacity() > 0;
+      const wasVisible = isDrawable();
       scrollY = window.scrollY;
-      if (wasVisible || effectiveOpacity() > 0) wake();
+      if (wasVisible || isDrawable()) wake();
     };
 
     const onVisibility = () => {

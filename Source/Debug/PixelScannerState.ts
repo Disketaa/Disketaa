@@ -6,8 +6,13 @@ import {
 import type { PixelScannerProps, PixelScannerSettings } from '../Components/PixelScannerStore.ts';
 import { colorTokens, normalizeColor, resolveColor } from './ColorTokens.ts';
 
-const previousStorageKey = 'disketaa:design-playground:pixel-scanner:v1';
-const storageKey = 'disketaa:design-playground:pixel-scanner:v2';
+const legacyStorageKey = 'disketaa:design-playground:pixel-scanner:v1';
+const previousStorageKeys = [
+  'disketaa:design-playground:pixel-scanner:v4',
+  'disketaa:design-playground:pixel-scanner:v3',
+  'disketaa:design-playground:pixel-scanner:v2',
+];
+const storageKey = 'disketaa:design-playground:pixel-scanner:v5';
 
 export type PersistedPixelScannerState = PixelScannerSettings & { version: 1 };
 
@@ -22,7 +27,10 @@ function validColor(value: unknown): value is string {
     return true;
   } catch {
     const token = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
-    return token ? colorTokens.some((item) => item.name === token) : false;
+    return (
+      token === '--color-surface-subtle' ||
+      (token ? colorTokens.some((item) => item.name === token) : false)
+    );
   }
 }
 
@@ -68,21 +76,34 @@ export function loadState(): PixelScannerSettings {
   try {
     const raw = localStorage.getItem(storageKey);
     const previous = raw === null;
-    const source = raw ?? localStorage.getItem(previousStorageKey);
+    const previousRaw = previous
+      ? (previousStorageKeys
+          .map((key) => localStorage.getItem(key))
+          .find((value) => value !== null) ?? null)
+      : null;
+    const legacy = previous && previousRaw === null;
+    const source = raw ?? previousRaw ?? localStorage.getItem(legacyStorageKey);
     if (!source) return defaultSettings();
     const parsed: unknown = JSON.parse(source);
     if (!validState(parsed)) return defaultSettings();
     if (previous) {
-      // Adopt the newly approved motion preset once; preserve other debug choices.
+      // Update the approved main color once; migrate old motion settings only from v1.
       const defaults = defaultSettings();
       return {
-        opacity: defaults.opacity,
+        opacity: legacy ? defaults.opacity : parsed.opacity,
         paused: parsed.paused,
         props: {
           ...parsed.props,
-          speed: defaults.props.speed,
-          sweepSpeed: defaults.props.sweepSpeed,
-          bandDensity: defaults.props.bandDensity,
+          color1: defaults.props.color1,
+          color2: defaults.props.color2,
+          color3: defaults.props.color3,
+          ...(legacy
+            ? {
+                speed: defaults.props.speed,
+                sweepSpeed: defaults.props.sweepSpeed,
+                bandDensity: defaults.props.bandDensity,
+              }
+            : {}),
         },
       };
     }
