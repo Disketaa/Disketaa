@@ -24,7 +24,7 @@ export function Illustration({ illustration }: { illustration: IllustrationData 
     <svg
       xmlns="http://www.w3.org/2000/svg"
       {...accessible}
-      viewBox={`0 0 ${String(illustration.width)} ${String(illustration.height)}`}
+      viewBox={`0 ${String(illustration.viewBoxY ?? 0)} ${String(illustration.width)} ${String(illustration.height)}`}
       dangerouslySetInnerHTML={artwork}
     />
   );

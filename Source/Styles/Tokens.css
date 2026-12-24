@@ -77,8 +77,13 @@
   --primitive-duration-32ms: 0.032s;
   --primitive-duration-400ms: 0.4s;
   --primitive-duration-600ms: 0.6s;
+  --primitive-duration-1100ms: 1.1s;
+  --primitive-px-92: 92px;
+  --primitive-angle-12deg: 12deg;
+  --primitive-curve-smooth: cubic-bezier(0.45, 0, 0.2, 1);
   --primitive-font-family-tinylorder: 'Tinylorder', 'Onest', sans-serif;
   --primitive-font-family-onest: 'Onest', sans-serif;
+  --primitive-number-0-5: 0.5;
   --primitive-number-0-75: 0.75;
   --primitive-normal: normal;
   --primitive-line-1-5: 1.5;
@@ -120,6 +125,7 @@
   --color-background: var(--primitive-color-coal);
   --color-foreground: var(--primitive-color-cream);
   --color-muted: var(--primitive-color-bronze);
+  --color-muted-icon-opacity: var(--primitive-number-0-5);
   --color-divider: var(--primitive-color-umber);
   --color-accent: var(--primitive-color-gold);
   --color-mask-opaque: var(--primitive-color-black);
@@ -230,6 +236,10 @@
   --motion-text-blur-duration: var(--primitive-duration-400ms);
   --motion-text-blur-stagger: var(--primitive-duration-28ms);
   --motion-text-blur-radius: var(--primitive-px-4);
+  --motion-wordmark-duration: var(--primitive-duration-1100ms);
+  --motion-wordmark-travel: var(--primitive-px-92);
+  --motion-wordmark-skew: var(--primitive-angle-12deg);
+  --motion-wordmark-easing: var(--primitive-curve-smooth);
 
   /* Typography / shared family and roles */
   --text-body-family: var(--primitive-font-family-tinylorder);

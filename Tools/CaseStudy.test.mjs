@@ -111,6 +111,8 @@ test('case blocks and optional sections render on the server', async () => {
     assert.doesNotMatch(body, /<h\d[^>]*>Контекст<\/h\d>/i);
     const { Portfolio } = await vite.ssrLoadModule('/Source/Components/Portfolio.tsx');
     const portfolio = renderToStaticMarkup(createElement(Portfolio));
+    assert.match(portfolio, /<svg[^>]*class="word"[^>]*viewBox="0 -12 768 190"/);
+    assert.doesNotMatch(portfolio, /wordmark-motion-viewport/);
     assert.equal(portfolio.match(/id="pixel-crisp"/g)?.length, 1);
     assert.match(portfolio, /<feFuncA type="discrete" tableValues="0 1"/);
     assert.match(portfolio, /<h2 class="name pixel-text">Apricot<\/h2>/i);

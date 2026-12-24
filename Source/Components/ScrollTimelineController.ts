@@ -29,8 +29,7 @@ type Entry = {
   label: string;
   icon: string | undefined;
   link: HTMLAnchorElement;
-  text: HTMLSpanElement;
-  iconElement: HTMLSpanElement | undefined;
+  content: HTMLSpanElement;
   start: number;
 };
 
@@ -68,9 +67,8 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   text.className = 'scroll-timeline-label pixel-text';
   text.textContent = item.label;
   content.append(text);
-  let iconElement: HTMLSpanElement | undefined;
   if (item.icon) {
-    iconElement = document.createElement('span');
+    const iconElement = document.createElement('span');
     iconElement.className = 'scroll-timeline-icon';
     iconElement.setAttribute('aria-hidden', 'true');
     iconElement.style.maskImage = 'url(' + JSON.stringify(item.icon) + ')';
@@ -79,20 +77,9 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   return {
     ...item,
     link,
-    text,
-    iconElement,
+    content,
     start: 0,
   };
-}
-
-function compact(label: string) {
-  const words = label.trim().split(/\s+/);
-  return words.length > 1
-    ? words
-        .map((word) => word.slice(0, 1))
-        .join('')
-        .toUpperCase()
-    : label.slice(0, 3).toUpperCase();
 }
 
 function findActive(entries: readonly Entry[], position: number) {
@@ -112,8 +99,16 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
   if (!found) return () => undefined;
   const main = found;
   const page = document.documentElement;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const style = getComputedStyle(page);
+  const pulseDistance = style.getPropertyValue('--spacing-unit').trim();
+  const duration = style.getPropertyValue('--motion-duration-fast').trim();
+  const pulseDuration = Number.parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+  const pulses = new Map<HTMLSpanElement, Animation>();
   let entries: Entry[] = [];
   let active = -1;
+  let pendingId: string | null = null;
+  let settledPosition: number | null = null;
   let raf = 0;
   let structureDirty = true;
   let layoutDirty = true;
@@ -131,7 +126,6 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
 
   const resize = new ResizeObserver(invalidateLayout);
   resize.observe(main);
-  resize.observe(nav);
 
   function reconcile() {
     const discovered = discover(main);
@@ -165,6 +159,13 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
       entry.link.removeAttribute('aria-current');
       resize.observe(entry.element);
     });
+    const retained = new Set(entries.map((entry) => entry.content));
+    for (const [content, animation] of pulses) {
+      if (!retained.has(content)) {
+        animation.cancel();
+        pulses.delete(content);
+      }
+    }
     nav.replaceChildren(...entries.map((entry) => entry.link));
     active = -1;
   }
@@ -174,58 +175,133 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
     maxScroll = Math.max(0, height - page.clientHeight);
     const padding = Number.parseFloat(getComputedStyle(page).scrollPaddingTop) || 0;
     const y = window.scrollY;
-    const tops = entries.map((entry, index) =>
-      index === 0 ? 0 : entry.element.getBoundingClientRect().top + y,
-    );
     entries.forEach((entry, index) => {
-      const top = tops[index] ?? 0;
-      const next = tops[index + 1] ?? height;
+      const top = index === 0 ? 0 : entry.element.getBoundingClientRect().top + y;
       entry.start = Math.max(0, Math.min(maxScroll, top - padding));
-      entry.link.style.flexGrow = String(Math.max(1, next - top));
-      entry.text.textContent = entry.label;
-      entry.text.hidden = false;
-      if (entry.iconElement) entry.iconElement.hidden = false;
-      delete entry.link.dataset.timelineCompact;
     });
-    // These measurements run only after layout/content changes, never during scrolling.
-    const short = entries.map(
-      (entry) =>
-        entry.text.scrollHeight > Math.min(entry.text.clientHeight, entry.link.clientHeight),
-    );
-    entries.forEach((entry, index) => {
-      if (short[index]) {
-        if (entry.iconElement) entry.text.hidden = true;
-        else entry.text.textContent = compact(entry.label);
-        entry.link.dataset.timelineCompact = 'true';
+  }
+
+  function pulse(entry: Entry) {
+    const content = entry.content;
+    for (const [other, animation] of pulses) {
+      if (other !== content) {
+        animation.cancel();
+        pulses.delete(other);
       }
-      entry.link.removeAttribute('aria-current');
-    });
-    // Keep an icon when the full label does not fit. Its accessible name and
-    // tooltip remain on the anchor, and iconless entries keep a short label.
-    active = -1;
+    }
+    const previous = pulses.get(content);
+    if (
+      motion.matches ||
+      !pulseDistance ||
+      !(pulseDuration > 0) ||
+      typeof content.animate !== 'function'
+    ) {
+      previous?.cancel();
+      pulses.delete(content);
+      return;
+    }
+    // A rapid repeat starts from the actual transform; each tab owns at most one impulse.
+    const from = previous ? getComputedStyle(content).transform : 'translateX(0)';
+    previous?.cancel();
+    const animation = content.animate(
+      [
+        { transform: from },
+        { transform: `translateX(${pulseDistance})`, offset: 0.4 },
+        { transform: 'translateX(0)' },
+      ],
+      { duration: pulseDuration, easing: 'ease-out' },
+    );
+    pulses.set(content, animation);
+    animation.onfinish = () => {
+      if (pulses.get(content) === animation) pulses.delete(content);
+    };
+  }
+
+  function setActive(next: number) {
+    if (active === next) return;
+    entries[active]?.link.removeAttribute('aria-current');
+    const current = entries[next];
+    current?.link.setAttribute('aria-current', 'location');
+    active = next;
+    if (current) pulse(current);
+  }
+
+  function cancelPending() {
+    if (pendingId === null) return;
+    pendingId = null;
+    settledPosition = null;
+    schedule();
+  }
+
+  function selectNavigation(event: MouseEvent) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link =
+      event.target instanceof Element ? event.target.closest('a.scroll-timeline-segment') : null;
+    const index = entries.findIndex((entry) => entry.link === link);
+    const entry = entries[index];
+    if (!entry) return;
+    // Keep native hash navigation, but announce and highlight its destination immediately.
+    pendingId = entry.id;
+    settledPosition = Math.abs(window.scrollY - entry.start) <= 1 ? window.scrollY : null;
+    if (active === index) pulse(entry);
+    else setActive(index);
+    schedule();
+  }
+
+  function cancelOnScrollKey(event: KeyboardEvent) {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key))
+      cancelPending();
+  }
+
+  function cancelOnPointer(event: Event) {
+    // A second tab's pointerdown must not expose the old in-between scroll position.
+    if (!(event.target instanceof Node) || !nav.contains(event.target)) cancelPending();
+  }
+
+  function markNavigationSettled() {
+    if (pendingId === null) return;
+    const target = entries.find((entry) => entry.id === pendingId);
+    // An old scrollend can arrive after a newer click. Only accept the current destination.
+    if (target && Math.abs(window.scrollY - target.start) <= 1) settledPosition = window.scrollY;
+  }
+
+  function cancelOnHashChange() {
+    if (pendingId !== null && location.hash !== '#' + encodeURIComponent(pendingId))
+      cancelPending();
   }
 
   function render() {
     if (!entries.length) return;
     const position = Math.max(0, Math.min(maxScroll, window.scrollY));
+    if (settledPosition !== null && Math.abs(position - settledPosition) > 1) {
+      pendingId = null;
+      settledPosition = null;
+    }
+    if (pendingId !== null) {
+      const index = entries.findIndex((entry) => entry.id === pendingId);
+      const target = entries[index];
+      if (target) {
+        setActive(index);
+        return;
+      }
+      pendingId = null;
+      settledPosition = null;
+    }
     // Native hash scrolling snaps fractional targets to the nearest pixel.
     const next =
       position >= maxScroll && maxScroll > 0
         ? entries.length - 1
         : findActive(entries, position + 0.5);
-    if (active !== next) {
-      const previous = entries[active];
-      const current = entries[next];
-      if (previous) {
-        previous.link.removeAttribute('aria-current');
-      }
-      if (current) {
-        current.link.setAttribute('aria-current', 'location');
-      }
-      active = next;
-    }
+    setActive(next);
   }
-
   function update() {
     raf = 0;
     if (structureDirty) {
@@ -251,6 +327,13 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
     attributes: true,
     attributeFilter: ['id', 'aria-label', 'data-timeline-label', 'data-timeline-icon'],
   });
+  nav.addEventListener('click', selectNavigation);
+  document.addEventListener('scrollend', markNavigationSettled);
+  window.addEventListener('hashchange', cancelOnHashChange);
+  window.addEventListener('wheel', cancelPending, { passive: true });
+  window.addEventListener('touchstart', cancelOnPointer, { passive: true });
+  window.addEventListener('pointerdown', cancelOnPointer, { passive: true });
+  window.addEventListener('keydown', cancelOnScrollKey);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', invalidateLayout, { passive: true });
   main.addEventListener('load', invalidateLayout, true);
@@ -262,6 +345,15 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
     if (raf) cancelAnimationFrame(raf);
     resize.disconnect();
     mutation.disconnect();
+    for (const animation of pulses.values()) animation.cancel();
+    pulses.clear();
+    nav.removeEventListener('click', selectNavigation);
+    document.removeEventListener('scrollend', markNavigationSettled);
+    window.removeEventListener('hashchange', cancelOnHashChange);
+    window.removeEventListener('wheel', cancelPending);
+    window.removeEventListener('touchstart', cancelOnPointer);
+    window.removeEventListener('pointerdown', cancelOnPointer);
+    window.removeEventListener('keydown', cancelOnScrollKey);
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', invalidateLayout);
     main.removeEventListener('load', invalidateLayout, true);

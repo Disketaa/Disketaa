@@ -1,6 +1,12 @@
 import type { CaseBlock } from './CaseStudies.ts';
 
-export type Illustration = { file: string; width: number; height: number; alt: string };
+export type Illustration = {
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  viewBoxY?: number;
+};
 export type Project = {
   id: string;
   number: string;
@@ -10,7 +16,7 @@ export type Project = {
   blocks: readonly CaseBlock[];
 };
 export const Illustrations = {
-  word: { file: 'Wordmark', width: 768, height: 178, alt: '' },
+  word: { file: 'Wordmark', width: 768, height: 190, viewBoxY: -12, alt: '' },
   hero: { file: 'FoldedField', width: 1000, height: 310, alt: 'Складчатая форма из штрихов' },
   apricot: {
     file: 'Apricot',

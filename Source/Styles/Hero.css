@@ -41,7 +41,7 @@ figure {
 .word {
   width: 100%;
   display: block;
-  overflow: visible;
+  overflow: hidden;
 }
 .word text {
   font: var(--font-wordmark);
@@ -71,6 +71,7 @@ figure {
   font-size: var(--text-body-intro-size);
   line-height: var(--text-body-intro-line-height);
 }
+:root[data-text-motion-pending] .word,
 :root[data-text-motion-pending] .intro h2,
 :root[data-text-motion-pending] .intro p {
   opacity: 0;
