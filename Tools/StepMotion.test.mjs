@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { alignStepAnimationClocks } from '../Source/Components/StepMotion.ts';
+import {
+  alignHeldStepAnimationTimes,
+  alignStepAnimationClocks,
+} from '../Source/Components/StepMotion.ts';
 
 // A runtime CSS animation replacement can have a new start time although the
 // native geometry is still running. HMR is not required for this failure.
@@ -58,4 +61,27 @@ test('step clocks realign recreated CSS animations without restarting geometry o
     mobile.map((item) => item.startTime),
     [2300, 2300],
   );
+});
+
+test('paused CSS recreation resumes from the geometry’s held current time', () => {
+  const native = [
+    { currentTime: 3528, delay: 0 },
+    { currentTime: 3528, delay: 2400 },
+  ];
+  const css = [
+    { currentTime: 0, delay: 0 },
+    { currentTime: 0, delay: -7200 },
+  ];
+  alignHeldStepAnimationTimes(native, css);
+  assert.deepEqual(
+    css.map((item) => item.currentTime),
+    [3528, 3528],
+  );
+  assert.deepEqual(
+    css.map((item) => item.delay),
+    [0, -7200],
+  );
+  const mobile = [{ currentTime: 0 }];
+  alignHeldStepAnimationTimes([], mobile, 3528);
+  assert.equal(mobile[0].currentTime, 3528);
 });

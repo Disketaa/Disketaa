@@ -45,3 +45,23 @@ export function alignStepAnimationClocks(
   }
   return origin;
 }
+
+/** Preserve the held native phase when CSS is recreated while the tab is paused. */
+export function alignHeldStepAnimationTimes(
+  native: readonly Animation[],
+  css: readonly Animation[],
+  previousTime?: number,
+): void {
+  const nativeTime = native.find(
+    (animation) => typeof animation.currentTime === 'number',
+  )?.currentTime;
+  const elapsed = typeof nativeTime === 'number' ? nativeTime : previousTime;
+  if (typeof elapsed !== 'number') return;
+  for (const animation of [...native, ...css]) {
+    if (
+      typeof animation.currentTime !== 'number' ||
+      Math.abs(animation.currentTime - elapsed) > 0.5
+    )
+      animation.currentTime = elapsed;
+  }
+}
