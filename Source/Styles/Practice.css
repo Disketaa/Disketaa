@@ -22,10 +22,10 @@
   min-width: 0;
 }
 .method details {
-  border-top: var(--layout-border-hairline) solid var(--color-divider);
+  border-top: var(--layout-section-divider);
 }
 .method details:last-child {
-  border-bottom: var(--layout-border-hairline) solid var(--color-divider);
+  border-bottom: var(--layout-section-divider);
 }
 summary {
   cursor: pointer;

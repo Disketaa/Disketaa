@@ -2,6 +2,7 @@
   color-scheme: dark;
 
   /* Primitives: exact approved values, no component or role semantics. */
+  --primitive-border-dotted: dotted;
   --primitive-color-coal: #111110;
   --primitive-color-cream: #f7e9ca;
   --primitive-color-bronze: #917f5f;
@@ -156,12 +157,16 @@
   --layout-rail: clamp(var(--primitive-px-22), var(--primitive-vw-6-6), var(--primitive-px-112));
   --layout-edge: clamp(var(--primitive-px-16), var(--primitive-vw-4-4), var(--primitive-px-80));
   --layout-frame-max-width: var(--primitive-px-1840);
+  --layout-index-icon-size: var(--primitive-px-56);
+  --layout-index-arrow-size: var(--primitive-px-28);
   --layout-index-max-width: var(--primitive-px-1180);
   --layout-intro-measure: var(--primitive-ch-38);
   --layout-detail-measure: var(--primitive-ch-23);
   --layout-practice-measure: var(--primitive-ch-26);
   --layout-answer-measure: var(--primitive-ch-35);
   --layout-border-hairline: var(--primitive-px-1);
+  --layout-section-divider: var(--layout-border-hairline) var(--primitive-border-dotted)
+    var(--color-divider);
   --layout-border-emphasis: var(--primitive-px-2);
   --layout-focus-offset: var(--primitive-px-5);
   --layout-serial-compact-inset: var(--primitive-px-2);
@@ -379,8 +384,6 @@
     )
   );
   --text-body-practice-line-height: var(--primitive-line-1-13);
-  --text-label-arrow-size: var(--primitive-px-24);
-  --text-label-arrow-line-height: var(--primitive-number-1);
   --text-label-serial-compact-size: var(--primitive-px-7);
   --text-heading-compact-size: round(
     nearest,
@@ -418,6 +421,8 @@
 
 @media (max-width: 680px) {
   :root {
+    --layout-index-icon-size: var(--primitive-px-28);
+    --layout-index-arrow-size: var(--primitive-px-14);
     --layout-rail: var(--spacing-5);
     --layout-edge: var(--spacing-4);
   }

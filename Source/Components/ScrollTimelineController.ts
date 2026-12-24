@@ -1,27 +1,7 @@
 import '../Styles/ScrollTimeline.css';
-import '../Styles/PixelCornerRadius1.css';
 import { pixelBlockToken } from './PixelCornerGeometry.ts';
 
-const iconFiles = import.meta.glob<string>('../Assets/Icons/*.svg', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-});
-const icons = new Map(
-  Object.entries(iconFiles).map(([path, url]) => [
-    normalizeIconName(
-      path
-        .split('/')
-        .pop()
-        ?.replace(/\.svg$/i, '') ?? '',
-    ),
-    url,
-  ]),
-);
-
-function normalizeIconName(name: string) {
-  return name.toLowerCase().replace(/[^a-z0-9]/g, '');
-}
+import { getIconUrl } from './IconAssets.ts';
 
 type Entry = {
   element: HTMLElement;
@@ -46,8 +26,8 @@ function discover(main: HTMLElement) {
     ].find(Boolean);
     const icon =
       element.dataset.timelineIcon ??
-      icons.get(normalizeIconName(hero ? 'Intro' : id === 'work' ? 'Index' : id)) ??
-      icons.get(normalizeIconName(label ?? ''));
+      getIconUrl(hero ? 'Intro' : id === 'work' ? 'Index' : id) ??
+      getIconUrl(label ?? '');
     return id && label ? [{ element, id, label, icon }] : [];
   });
 }
@@ -59,7 +39,7 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   link.title = item.label;
   link.setAttribute('aria-label', item.label);
   const content = document.createElement('span');
-  content.className = 'scroll-timeline-content pixel-corner-mask-1 motion-color';
+  content.className = 'scroll-timeline-content pixel-plate pixel-corner-mask-1 motion-color';
   content.style.setProperty('--pixel-corner-block', pixelBlockToken(2));
   content.style.setProperty('--pixel-corner-block-right', 'var(--pixel-corner-cut-none)');
   link.append(content);
@@ -69,7 +49,7 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
   content.append(text);
   if (item.icon) {
     const iconElement = document.createElement('span');
-    iconElement.className = 'scroll-timeline-icon';
+    iconElement.className = 'scroll-timeline-icon pixel-icon';
     iconElement.setAttribute('aria-hidden', 'true');
     iconElement.style.maskImage = 'url(' + JSON.stringify(item.icon) + ')';
     content.append(iconElement);

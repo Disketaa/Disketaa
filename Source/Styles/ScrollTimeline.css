@@ -41,13 +41,8 @@
   }
 
   .scroll-timeline-content {
-    position: relative;
-    display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: var(--spacing-2);
-    padding: var(--spacing-unit);
     min-width: var(--spacing-6);
     background: var(--color-surface-subtle);
   }
@@ -72,12 +67,8 @@
     flex: none;
     width: calc(var(--spacing-4) - var(--layout-border-emphasis));
     height: calc(var(--spacing-4) - var(--layout-border-emphasis));
-    background: currentcolor;
     opacity: var(--color-muted-icon-opacity);
     transition: opacity var(--motion-duration-fast);
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: contain;
     transform: rotate(-90deg);
   }
 

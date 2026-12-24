@@ -1,11 +1,10 @@
 .profile {
   margin-bottom: var(--layout-index-bottom);
-  border-block: var(--layout-border-hairline) solid var(--color-divider);
+  border-top: var(--layout-section-divider);
   padding-block: var(--spacing-5) var(--spacing-module);
 }
 .profile-caption {
   margin-bottom: var(--spacing-6);
-  color: var(--color-accent);
 }
 .profile-title {
   display: flex;
@@ -73,11 +72,7 @@
   transform: translateY(calc(var(--layout-border-hairline) * -1));
   width: var(--text-caption-size);
   height: var(--text-caption-size);
-  background: currentcolor;
   opacity: var(--color-muted-icon-opacity);
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
 }
 .profile-step h3 {
   font: var(--font-heading-index);

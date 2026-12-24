@@ -43,9 +43,30 @@ summary {
   letter-spacing: var(--text-caption-letter-spacing);
   text-transform: uppercase;
 }
+.eyebrow {
+  color: var(--color-accent);
+}
+
+.pixel-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-unit);
+  background: var(--color-surface-subtle);
+}
+
+.pixel-icon {
+  background: currentcolor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  image-rendering: pixelated;
+}
+
 .ruler {
   height: var(--spacing-3);
-  border-top: var(--layout-border-hairline) solid var(--color-divider);
+  border-top: var(--layout-section-divider);
   background: repeating-linear-gradient(
     90deg,
     var(--color-divider) 0 var(--layout-border-hairline),

@@ -13,6 +13,7 @@ export type Project = {
   title: string;
   category: string;
   variant: '' | 'reversed';
+  overview: { icon: string; description: string; tags: readonly string[]; createdAt: string };
   blocks: readonly CaseBlock[];
 };
 export const Illustrations = {
@@ -45,6 +46,12 @@ export const Projects: readonly Project[] = [
     id: 'apricot',
     number: '01',
     title: 'Apricot',
+    overview: {
+      icon: 'Apricot',
+      description: 'Автоматизирует обработку фотографий',
+      tags: ['Desktop', 'Automation'],
+      createdAt: '2026-12-15', // Git root commit 7f1bc5be69b75ef6ec740d9064845c167ab056d5.
+    },
     category: 'ПРИЛОЖЕНИЕ',
     variant: '',
     blocks: [
@@ -66,6 +73,12 @@ export const Projects: readonly Project[] = [
     id: 'bezdna',
     number: '02',
     title: 'Bezdna',
+    overview: {
+      icon: 'Bezdna',
+      description: 'Помогает открывать новую музыку',
+      tags: ['Desktop', 'Music'],
+      createdAt: '2026-11-26', // Git root commit f7297d30d5ab1f1dedc8cb6e70d70afbea4365b7.
+    },
     category: 'МУЗЫКАЛЬНЫЙ ПОИСК',
     variant: 'reversed',
     blocks: [

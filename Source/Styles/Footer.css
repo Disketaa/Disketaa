@@ -20,7 +20,7 @@
 .footer-meta {
   margin-top: var(--layout-footer-before);
   padding-top: var(--spacing-4);
-  border-top: var(--layout-border-hairline) solid var(--color-divider);
+  border-top: var(--layout-section-divider);
   display: flex;
   justify-content: space-between;
   align-items: center;
