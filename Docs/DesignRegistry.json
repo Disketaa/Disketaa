@@ -701,6 +701,11 @@
     ],
     "Source/Styles/PixelCornerRadius1.css": [
       ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | clip-path | 100% 100% 100% 100% 100% 100% 100% 100% 100% 100% 100% 100%"
+    ],
+    "Source/Styles/Profile.css": [
+      ".profile-step::before | bottom | 100%",
+      ".profile-steps | grid-template-columns | 4 1fr",
+      "@media (max-width: 680px) / .profile-steps | grid-template-columns | 2 1fr"
     ]
   },
   "$dynamicReferences": {
@@ -1006,5 +1011,56 @@
     ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | SELECTOR",
     ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | clip-path"
   ],
-  "$frozenStyleFingerprint": "2dc8562d70d009b12124dd71a972cfc4751e20e07c55b1ae4c50b96715e9a515"
+  "$frozenStyleFingerprint": "8122a2faa2bf5ca3c4528520b25967f1a6ec6be87443cf6fbc40f2942d8de117",
+  "Source/Styles/Profile.css": [
+    ".profile | SELECTOR",
+    ".profile | border-block",
+    ".profile | margin-bottom",
+    ".profile | padding-block",
+    ".profile-caption | SELECTOR",
+    ".profile-caption | margin-bottom",
+    ".profile-number | SELECTOR",
+    ".profile-number | color",
+    ".profile-number | font",
+    ".profile-step h3 | SELECTOR",
+    ".profile-step h3 | font",
+    ".profile-step | SELECTOR",
+    ".profile-step | align-content",
+    ".profile-step | border-top",
+    ".profile-step | display",
+    ".profile-step | gap",
+    ".profile-step | padding",
+    ".profile-step | position",
+    ".profile-step::before | SELECTOR",
+    ".profile-step::before | background",
+    ".profile-step::before | bottom",
+    ".profile-step::before | content",
+    ".profile-step::before | height",
+    ".profile-step::before | left",
+    ".profile-step::before | position",
+    ".profile-step::before | width",
+    ".profile-steps | SELECTOR",
+    ".profile-steps | display",
+    ".profile-steps | grid-template-columns",
+    ".profile-steps | list-style",
+    ".profile-steps | margin",
+    ".profile-steps | padding",
+    ".profile-title .mono, .profile-step .mono, .profile-step p | SELECTOR",
+    ".profile-title .mono, .profile-step .mono, .profile-step p | color",
+    ".profile-title h2 | SELECTOR",
+    ".profile-title h2 | font",
+    ".profile-title h2 | letter-spacing",
+    ".profile-title | SELECTOR",
+    ".profile-title | align-items",
+    ".profile-title | display",
+    ".profile-title | gap",
+    ".profile-title | justify-content",
+    ".profile-title | margin-bottom",
+    "@media (max-width: 680px) / .profile-steps | SELECTOR",
+    "@media (max-width: 680px) / .profile-steps | grid-template-columns",
+    "@media (max-width: 680px) / .profile-steps | row-gap",
+    "@media (max-width: 680px) / .profile-title | SELECTOR",
+    "@media (max-width: 680px) / .profile-title | display",
+    "@media (max-width: 680px) / .profile-title | margin-bottom"
+  ]
 }

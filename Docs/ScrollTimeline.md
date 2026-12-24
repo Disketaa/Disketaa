@@ -25,7 +25,7 @@ Explicit diagnostic comparison reported a single Desktop cold-navigation frame P
 
 Live Edge tests confirmed native anchors (all eight), keyboard Enter, scroll boundary/fast direction changes, final progress, zero section geometry reads during steady scrolling, dynamic section addition/removal and resizing, no overlap/horizontal overflow at 1440 and 1000 px, and removal of the scroll listener/ResizeObserver/MutationObserver when crossing to 390 px. Fresh mobile production loaded no timeline controller or CSS chunk; both desktop and mobile production hydrated without page errors. The screenshot is .reports/ScrollTimeline.png.
 
-The owner approved a 6 kB aggregate CSS budget, retaining 5 kB for main CSS and allowing 1 kB for the lazy desktop timeline. The performance baseline remains unchanged. The earlier comparison predates removal of Wallpaper Engine and Pixel Studies and the icon/typography design iteration; the final integrated performance run below is a separate diagnostic snapshot.
+At that stage the owner approved a 6 kB aggregate CSS budget, retaining 5 kB for main CSS and allowing 1 kB for the lazy desktop timeline. On 2026-12-24 the owner subsequently removed all absolute CSS budgets; those figures are historical, not current gates. The performance baseline remains unchanged. The earlier comparison predates removal of Wallpaper Engine and Pixel Studies and the icon/typography design iteration; the final integrated performance run below is a separate diagnostic snapshot.
 
 ## Final integrated design
 

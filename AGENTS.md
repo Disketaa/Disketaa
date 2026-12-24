@@ -16,7 +16,7 @@
 ## Approved design freeze (2026-12-24)
 
 - The owner considers the design complete. Do not autonomously change appearance, typography, spacing, palette, composition, icons, scrollbar, animation, background, or responsive visual behavior, even by replacing an existing token. Propose the exact change and obtain explicit owner approval first. Content/case work may reuse the approved components and styles; nonvisual engineering fixes must preserve appearance.
-- The production CSS and token values are protected by the frozen fingerprint in the existing Design Registry. Never refresh or remove that fingerprint to make an unapproved change pass. An owner-approved visual change must be narrowly scoped, verified in a real browser, and update the registry fingerprint in the same commit. Dev-only experiments do not authorize production changes.
+- The production CSS and token values are protected by the frozen fingerprint in the existing Design Registry. Never refresh or remove that fingerprint to make an unapproved change pass. An owner-approved visual change must be narrowly scoped, verified in a real browser, and update the registry fingerprint in the same commit. Dev-only experiments do not authorize production changes. The owner explicitly approved the Profile route (variant 5) on 2026-12-24; the design is frozen again with that localized addition.
 
 ## React Bits registry workflow
 

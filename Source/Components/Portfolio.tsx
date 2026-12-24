@@ -4,6 +4,7 @@ import { Chapter } from './Chapter.tsx';
 import { Hero } from './Hero.tsx';
 import { Header, Footer } from './Navigation.tsx';
 import { Practice } from './Practice.tsx';
+import { ProfileSection } from './Profile.tsx';
 import { WorkIndex } from './WorkIndex.tsx';
 import { ScrollTimeline } from './ScrollTimeline.tsx';
 import { PixelScanner } from './PixelScanner.tsx';
@@ -37,6 +38,7 @@ export function Portfolio() {
       <main className="frame" id="top" style={contentStyle}>
         <Header />
         <Hero />
+        <ProfileSection />
         <WorkIndex />
         {Projects.map((project) => (
           <Chapter key={project.id} project={project} />
