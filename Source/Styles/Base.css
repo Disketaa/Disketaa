@@ -66,6 +66,19 @@ summary {
   margin-bottom: var(--spacing-6);
 }
 
+.section-bookend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-3);
+  border-top: var(--layout-section-divider);
+  color: var(--color-muted);
+}
+.section-start > .section-bookend {
+  margin-block-end: var(--spacing-3);
+}
+
 .section-intro {
   display: grid;
   gap: var(--spacing-2);
@@ -98,6 +111,12 @@ summary {
 }
 
 @media (max-width: 680px) {
+  .section-bookend {
+    gap: var(--spacing-unit);
+    flex-wrap: wrap;
+    font-size: var(--text-caption-size);
+  }
+
   .section-intro h2 {
     font-size: var(--text-heading-compact-size);
   }

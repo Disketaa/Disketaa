@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { SectionDivider } from './SectionDivider.tsx';
+import { SectionBookend } from './SectionBookend.tsx';
 import { ContactRays } from './ContactRays.tsx';
 import { ContactButtons } from './ContactButtons.tsx';
 import { ContactArt } from './ContactArt.tsx';
@@ -19,7 +19,7 @@ export function Contact() {
   return (
     <section id="contact" className="end section-start" data-timeline-label={contactLabel}>
       <ContactRays />
-      <SectionDivider label={contactLabel} />
+      <SectionBookend label={'02 / ' + contactLabel} />
       <div className="section-intro">
         <h2>Открыт к предложениям.</h2>
         <p>Ищу команду или проект, где смогу проектировать и создавать продукты.</p>

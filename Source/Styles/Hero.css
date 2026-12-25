@@ -63,15 +63,6 @@ figure {
   margin-block: var(--spacing-12) var(--spacing-6);
   color: var(--color-foreground);
 }
-.hero-study-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-4);
-  padding-block: var(--spacing-3);
-  border-top: var(--layout-section-divider);
-  color: var(--color-muted);
-}
 .hero-study-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
@@ -223,11 +214,6 @@ figure {
   }
   .hero-study-portrait {
     max-width: min(60%, calc(var(--spacing-26) * 2));
-  }
-  .hero-study-meta {
-    gap: var(--spacing-unit);
-    flex-wrap: wrap;
-    font-size: var(--text-caption-size);
   }
   .artnote {
     margin-top: var(--spacing-2);

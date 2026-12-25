@@ -2,6 +2,7 @@ import { Profile } from '../Content/Portfolio.ts';
 import { Wordmark } from './Wordmark.tsx';
 import { HeroPortrait } from './HeroPortrait.tsx';
 import { HeroFloppy } from './HeroFloppy.tsx';
+import { SectionBookend } from './SectionBookend.tsx';
 
 export function Hero() {
   return (
@@ -10,10 +11,7 @@ export function Hero() {
         <Wordmark />
       </h1>
       <div className="hero-introduction">
-        <div className="hero-study-meta mono">
-          <span className="eyebrow">01 / Введение</span>
-          <span>Disketaa / Портфолио</span>
-        </div>
+        <SectionBookend label="01 / Введение" />
         <div className="hero-study-grid">
           <h2 className="hero-study-title" data-shelves-reveal="">
             <span className="hero-study-muted">Продуктовый</span> дизайнер
