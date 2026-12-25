@@ -3,6 +3,7 @@ import { getIconMaskStyle } from './IconAssets.ts';
 import { hoverBlurEvents, pulseHoverBlur } from './HoverMotion.ts';
 import { recordFontPrank } from './Analytics.ts';
 import { milliseconds } from './MotionTokens.ts';
+import { onSiteMotionReady } from './AnimationStartup.ts';
 
 const seenKey = 'disketaa:font-prank:seen';
 const question = ['Не нравится', 'пиксельный шрифт?'];
@@ -70,14 +71,18 @@ export function FontPrank() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
     const target = sections[sections.indexOf(works) + 2];
     let pending = 0;
+    const pastTarget = () =>
+      target && target.getBoundingClientRect().top <= window.innerHeight * 0.5;
     function stop() {
+      cancelReady();
       observer.disconnect();
       window.clearTimeout(pending);
       window.removeEventListener('scroll', continued);
+      window.removeEventListener('scroll', settle);
     }
     function check() {
       pending = 0;
-      if (target && target.getBoundingClientRect().top <= window.innerHeight * 0.5) {
+      if (pastTarget()) {
         stop();
         setVisible(false);
         recordFontPrank('dismissed');
@@ -88,7 +93,8 @@ export function FontPrank() {
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
+        // A restored scroll position or direct case link must not consume an unseen prompt.
+        if (!entry?.isIntersecting || entry.intersectionRatio < 0.1 || pastTarget()) return;
         observer.disconnect();
         remember();
         setVisible(true);
@@ -100,12 +106,23 @@ export function FontPrank() {
         );
         if (target) {
           window.addEventListener('scroll', continued, { passive: true });
-          continued();
         }
       },
       { threshold: 0.1 },
     );
-    observer.observe(works);
+    const settle = () => {
+      window.clearTimeout(pending);
+      pending = window.setTimeout(() => {
+        pending = 0;
+        window.removeEventListener('scroll', settle);
+        observer.observe(works);
+      }, 250);
+    };
+    // Hash navigation and restored scroll can continue after the initial motion gate.
+    const cancelReady = onSiteMotionReady(() => {
+      window.addEventListener('scroll', settle, { passive: true });
+      settle();
+    });
     stopTrigger.current = stop;
     return stop;
   }, []);
