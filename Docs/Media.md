@@ -70,7 +70,7 @@ SVGO uses a small explicit allowlist: comments, metadata, editor namespace data,
 
 ## external assets and lazy loading
 
-For future case media, use external files rather than adding more inline SVG DOM. The existing `Illustration` component and temporary placeholders remain unchanged until a separate design approval.
+Case media uses external image/video files. The owner removed the two temporary inline case illustrations on 2026-12-25; the wordmark is the only inline artwork that requires its own SVG layers for motion.
 
 Import prepared files through Vite so they are emitted in production; hardcoded `/Source/...` URLs are not a production asset pipeline.
 

@@ -98,9 +98,6 @@
   --primitive-px-negative-3: -3px;
   --primitive-number-negative-1: -1;
   --primitive-px-negative-9999: -9999px;
-  --primitive-vw-44: 44vw;
-  --primitive-px-900: 900px;
-  --primitive-vw-56: 56vw;
   --primitive-vw-10: 10vw;
   --primitive-vw-13: 13vw;
   --primitive-px-230: 230px;
@@ -226,9 +223,6 @@
   --layout-marker-offset-top: var(--primitive-px-negative-3);
   --layout-marker-offset-left: calc(var(--primitive-number-negative-1) * var(--spacing-unit));
   --layout-visually-hidden-offset: var(--primitive-px-negative-9999);
-  --layout-media-height-min-wide: var(--primitive-vw-44);
-  --layout-media-height-max: var(--primitive-px-900);
-  --layout-media-height-min-compact: var(--primitive-vw-56);
   --text-hero-copy-size: calc(var(--text-body-size) * var(--primitive-line-1-5));
   --text-hero-title-compact-size: max(var(--text-heading-compact-size), var(--spacing-6));
   --text-hero-title-size: clamp(

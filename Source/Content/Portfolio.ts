@@ -1,12 +1,5 @@
 import type { CaseBlock } from './CaseStudies.ts';
 
-export type Illustration = {
-  file: string;
-  width: number;
-  height: number;
-  alt: string;
-  viewBoxY?: number;
-};
 export type Project = {
   id: string;
   number: string;
@@ -16,22 +9,6 @@ export type Project = {
   overview: { icon: string; description: string; tags: readonly string[]; createdAt: string };
   blocks: readonly CaseBlock[];
 };
-export const Illustrations = {
-  word: { file: 'Wordmark', width: 768, height: 334, viewBoxY: -156, alt: '' },
-  hero: { file: 'FoldedField', width: 1000, height: 310, alt: 'Складчатая форма из штрихов' },
-  apricot: {
-    file: 'Apricot',
-    width: 1000,
-    height: 600,
-    alt: 'Полутоновое изображение абрикоса с листом',
-  },
-  bezdna: {
-    file: 'Bezdna',
-    width: 1000,
-    height: 600,
-    alt: 'Переплетённая монохромная звуковая волна',
-  },
-} satisfies Record<string, Illustration>;
 export const Profile = {
   name: 'Disketaa',
   github: 'https://github.com/Disketaa',
@@ -50,13 +27,6 @@ export const Projects: readonly Project[] = [
     category: 'ПРИЛОЖЕНИЕ',
     variant: '',
     blocks: [
-      {
-        kind: 'image',
-        source: { kind: 'illustration', illustration: Illustrations.apricot },
-        figureNumber: '01',
-        caption: 'Полутоновый абрикос / обработка фото',
-        note: 'Иллюстрация',
-      },
       {
         kind: 'text',
         text: 'Инструмент для пакетной ретуши: применяет шаблон к серии фотографий, помогает проверить результат и сохраняет оригиналы.',
@@ -77,13 +47,6 @@ export const Projects: readonly Project[] = [
     category: 'МУЗЫКАЛЬНЫЙ ПОИСК',
     variant: 'reversed',
     blocks: [
-      {
-        kind: 'image',
-        source: { kind: 'illustration', illustration: Illustrations.bezdna },
-        figureNumber: '02',
-        caption: 'Ландшафт частот / обложка',
-        note: 'Иллюстрация',
-      },
       {
         kind: 'text',
         text: 'Интерфейс для музыкального поиска: от одного трека к следующему. Поиск, обложки и очередь воспроизведения объединены общей визуальной системой.',

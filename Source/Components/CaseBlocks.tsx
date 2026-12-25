@@ -1,5 +1,4 @@
 import type { CaseBlock, CaseStudy, ImageBlock } from '../Content/CaseStudies.ts';
-import { Illustration } from './Illustration.tsx';
 
 // Native media must fit narrow viewports without stretching or changing the approved plate.
 const mediaSizing = { maxWidth: '100%', height: 'auto' };
@@ -9,19 +8,15 @@ function ImageFigure({ block }: { block: ImageBlock }) {
   return (
     <figure>
       <div className="plate">
-        {source.kind === 'illustration' ? (
-          <Illustration illustration={source.illustration} />
-        ) : (
-          <img
-            src={source.src}
-            alt={source.alt}
-            width={source.width}
-            height={source.height}
-            loading="lazy"
-            decoding="async"
-            style={mediaSizing}
-          />
-        )}
+        <img
+          src={source.src}
+          alt={source.alt}
+          width={source.width}
+          height={source.height}
+          loading="lazy"
+          decoding="async"
+          style={mediaSizing}
+        />
       </div>
       {(Boolean(caption) || Boolean(note)) && (
         <figcaption className="caption">

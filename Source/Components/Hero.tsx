@@ -1,5 +1,5 @@
-import { Illustrations, Profile } from '../Content/Portfolio.ts';
-import { Illustration } from './Illustration.tsx';
+import { Profile } from '../Content/Portfolio.ts';
+import { Wordmark } from './Wordmark.tsx';
 import { HeroPortrait } from './HeroPortrait.tsx';
 import { HeroFloppy } from './HeroFloppy.tsx';
 
@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section className="hero" data-timeline-label="Начало">
       <h1 aria-label={Profile.name}>
-        <Illustration illustration={Illustrations.word} />
+        <Wordmark />
       </h1>
       <div className="hero-introduction">
         <div className="hero-study-meta mono">

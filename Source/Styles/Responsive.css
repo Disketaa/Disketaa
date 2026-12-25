@@ -1,10 +1,3 @@
-@media (min-width: 1000px) {
-  .chapter .plate svg {
-    min-height: var(--layout-media-height-min-wide);
-    max-height: var(--layout-media-height-max);
-  }
-}
-
 @media (max-width: 680px) {
   .hero {
     padding-bottom: var(--spacing-20);
@@ -31,9 +24,6 @@
   }
   .detail p {
     font-size: var(--text-body-detail-compact-size);
-  }
-  .chapter figure svg {
-    min-height: var(--layout-media-height-min-compact);
   }
   .reversed .name {
     text-align: left;

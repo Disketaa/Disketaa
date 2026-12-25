@@ -1,12 +1,8 @@
-import type { Illustration } from './Portfolio.ts';
-
 type TextBlock = { kind: 'text'; text: string; label?: string };
 
 export type ImageBlock = {
   kind: 'image';
-  source:
-    | { kind: 'illustration'; illustration: Illustration }
-    | { kind: 'raster'; src: string; alt: string; width?: number; height?: number };
+  source: { kind: 'raster'; src: string; alt: string; width?: number; height?: number };
   caption?: string;
   figureNumber?: string;
   note?: string;

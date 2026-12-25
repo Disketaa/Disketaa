@@ -189,11 +189,6 @@
   width: 100%;
   background: var(--color-media-placeholder);
 }
-.plate svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .caption {
   padding: var(--spacing-3) 0 0;
   display: flex;
