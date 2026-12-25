@@ -181,14 +181,18 @@ export function ActivityCalendar({ days }: ChartProps) {
   useEffect(() => {
     const chart = chartRef.current;
     if (!chart) return;
+    const shimmer = chart.querySelectorAll('.activity-calendar-cell[data-level="4"] > span');
+    const sync = (running: boolean) => {
+      for (const cell of shimmer) cell.toggleAttribute('data-calendar-motion', running);
+    };
     const stop = observeStepMotion(chart, (_visible, running) => {
-      chart.toggleAttribute('data-calendar-motion', running);
+      sync(running);
     });
     return () => {
       stop();
-      chart.removeAttribute('data-calendar-motion');
+      sync(false);
     };
-  }, []);
+  }, [days]);
   const weeks = splitWeeks(days);
   const cells = weeks.flatMap((week) => week.days);
   const last = cells.map((day) => day !== null).lastIndexOf(true);

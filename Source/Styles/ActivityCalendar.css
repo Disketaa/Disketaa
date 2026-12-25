@@ -141,20 +141,16 @@
 
 /* Only the strongest days breathe; the chart's visibility gate stops offscreen work. */
 @media (prefers-reduced-motion: no-preference) {
-  .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4'] > span {
+  .activity-calendar-cell[data-level='4'] > span[data-calendar-motion] {
     animation: activity-calendar-shimmer calc(var(--motion-step-cycle) / 2)
       var(--motion-wordmark-easing) infinite;
   }
 
-  .activity-chart[data-calendar-motion]
-    .activity-calendar-cell[data-level='4']:nth-child(3n + 1)
-    > span {
+  .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span[data-calendar-motion] {
     animation-delay: calc(var(--motion-step-cycle) / -6);
   }
 
-  .activity-chart[data-calendar-motion]
-    .activity-calendar-cell[data-level='4']:nth-child(3n + 2)
-    > span {
+  .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span[data-calendar-motion] {
     animation-delay: calc(var(--motion-step-cycle) / -3);
   }
 }

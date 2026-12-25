@@ -916,9 +916,9 @@
       ".activity-calendar-track | min-width | 14",
       ".activity-chart-months, .activity-calendar-grid | grid-auto-columns | 1fr",
       "@keyframes activity-calendar-shimmer / 0%, 100% | opacity | 1",
-      "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4'] > span | animation | 2",
-      "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span | animation-delay | -6",
-      "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span | animation-delay | -3"
+      "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4'] > span[data-calendar-motion] | animation | 2",
+      "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span[data-calendar-motion] | animation-delay | -6",
+      "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span[data-calendar-motion] | animation-delay | -3"
     ],
     "Source/Styles/Contact.css": [
       ".contact-button | grid-template-columns | 1fr",
@@ -1246,7 +1246,7 @@
     ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | SELECTOR",
     ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | clip-path"
   ],
-  "$frozenStyleFingerprint": "04649542f3d04bfe529ef0149c4d496f0426c34cdacde165b83285dd70b3fedc",
+  "$frozenStyleFingerprint": "210ef68a90fdeae4a684fc2d755ff87e62872b33bf82791c1faac6eca7734a1d",
   "Source/Styles/Profile.css": [
     ".profile | SELECTOR",
     ".profile | margin-bottom",
@@ -1632,12 +1632,12 @@
     "@media (max-width: 680px) / .activity-month-name | display",
     "@media (max-width: 680px) / .activity-month-number | SELECTOR",
     "@media (max-width: 680px) / .activity-month-number | display",
-    "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4'] > span | SELECTOR",
-    "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4'] > span | animation",
-    "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span | SELECTOR",
-    "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span | animation-delay",
-    "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span | SELECTOR",
-    "@media (prefers-reduced-motion: no-preference) / .activity-chart[data-calendar-motion] .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span | animation-delay"
+    "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4'] > span[data-calendar-motion] | SELECTOR",
+    "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4'] > span[data-calendar-motion] | animation",
+    "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span[data-calendar-motion] | SELECTOR",
+    "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4']:nth-child(3n + 1) > span[data-calendar-motion] | animation-delay",
+    "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span[data-calendar-motion] | SELECTOR",
+    "@media (prefers-reduced-motion: no-preference) / .activity-calendar-cell[data-level='4']:nth-child(3n + 2) > span[data-calendar-motion] | animation-delay"
   ],
   "Source/Styles/Contact.css": [
     ".contact-art | SELECTOR",
