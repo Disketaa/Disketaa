@@ -2,6 +2,8 @@
 
 `Source/Content/CaseStudies.ts` defines a single typed case model with seven block kinds, shared by `Source/Components/CaseBlocks.tsx`. Current featured chapters in `Source/Content/Portfolio.ts` use the same renderer; their media, text, visual variants and index stay unchanged.
 
+The approved site design is frozen. Apricot, Bezdna and Unorthodox are in the current index; English and GeorgianWriter remain registered, unpublished identities. The next pass fills approved case content without redesigning the site or inventing outcomes.
+
 ## Adding supplied content
 
 - Apricot, Bezdna, Unorthodox, English and GeorgianWriter are registered by title and slug only. They are editorial identities, not public placeholder pages. A case becomes visible only after it is explicitly added to the existing featured `Projects` list with its approved introduction, number and editorial variant. No new route is created automatically.

@@ -30,12 +30,7 @@ export function ContactRays() {
       observer.disconnect();
     };
   }, []);
-  const style = useMemo(
-    () => ({
-      height: 'calc(' + String(settings.area) + ' * (100% + var(--layout-contact-rays-extension)))',
-    }),
-    [settings.area],
-  );
+  const style = useMemo(() => ({ height: String(settings.area * 100) + '%' }), [settings.area]);
   return (
     <div ref={host} className="contact-rays" aria-hidden="true" style={style}>
       {mounted && <ParticleRays settings={settings} />}

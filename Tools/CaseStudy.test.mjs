@@ -123,7 +123,22 @@ test('case blocks and optional sections render on the server', async () => {
     assert.match(portfolio, /<h2 class="name pixel-text">Apricot<\/h2>/i);
     assert.match(portfolio, /<span class="index-title pixel-text">Apricot<\/span>/i);
     assert.doesNotMatch(portfolio, /<strong class="pixel-text"/);
-    assert.match(portfolio, /<a class="contact-link"[^>]*><span class="pixel-text">/);
+    assert.match(
+      portfolio,
+      /<a class="contact-button motion-color"[^>]*href="https:\/\/t\.me\/Disketaa"/,
+    );
+    assert.match(
+      portfolio,
+      /<a class="contact-button motion-color"[^>]*href="mailto:duubknight@gmail\.com"/,
+    );
+    assert.match(
+      portfolio,
+      /<a class="contact-button motion-color"[^>]*href="https:\/\/github\.com\/Disketaa"/,
+    );
+    assert.match(portfolio, /<div class="contact-button motion-color"[^>]*aria-disabled="true"/);
+    assert.equal((portfolio.match(/class="contact-button motion-color"/g) ?? []).length, 4);
+    assert.match(portfolio, /class="contact-art"/);
+    assert.doesNotMatch(portfolio, /class="footer-meta/);
     assert.doesNotMatch(portfolio, /<p class="[^"]*pixel-text/);
   } finally {
     await vite.close();

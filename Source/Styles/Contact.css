@@ -17,21 +17,122 @@
   pointer-events: none;
 }
 
-.end h2 {
-  font: var(--font-display-contact);
-  letter-spacing: var(--text-display-letter-spacing);
-  margin: 0 0 var(--spacing-module);
+.contact-intro {
+  display: grid;
+  gap: var(--spacing-2);
+  margin-block-end: var(--spacing-6);
 }
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  font: var(--font-heading-contact);
+.contact-intro h2 {
+  font: var(--font-display-section);
+  font-size: var(--text-contact-intro-size);
+  line-height: var(--text-body-detail-line-height);
   letter-spacing: var(--text-heading-letter-spacing);
-  gap: var(--spacing-4);
-  border-bottom: var(--layout-border-emphasis) solid var(--color-accent);
 }
-.contact-link > span:last-child {
-  color: var(--color-accent);
+.contact-intro p {
+  color: var(--color-text-secondary);
+}
+.contact-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+.contact-button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'icon label .' 'caption caption arrow';
+  align-items: center;
+  align-content: start;
+  gap: var(--spacing-unit) var(--spacing-2);
+  min-width: 0;
+  padding: var(--spacing-4);
+  color: var(--color-foreground);
+}
+.contact-button-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-surface-subtle);
+}
+.contact-button > span:not(.contact-button-surface) {
+  position: relative;
+}
+.contact-button-label {
+  grid-area: label;
+  font: var(--font-heading-index);
+  overflow-wrap: anywhere;
+}
+.contact-button-icon {
+  grid-area: icon;
+  margin-inline-end: var(--spacing-unit);
+  width: var(--layout-contact-icon-size);
+  height: var(--layout-contact-icon-size);
+  color: var(--color-tag-tone);
+}
+.contact-button-arrow {
+  grid-area: arrow;
+  align-self: end;
+  color: var(--color-muted);
+  width: var(--text-caption-size);
+  height: var(--text-caption-size);
+}
+.contact-button-caption {
+  grid-area: caption;
+  color: var(--color-muted);
+  font: var(--font-body);
+  overflow-wrap: anywhere;
+}
+.contact-button:not([aria-disabled]):is(:hover, :focus-visible) .contact-button-surface {
+  background: var(--color-media-placeholder);
+}
+.contact-button:not([aria-disabled]):is(:hover, :focus-visible)
+  :is(.contact-button-label, .contact-button-icon) {
+  color: var(--color-contact-hover);
+}
+.contact-button:not([aria-disabled]):is(:hover, :focus-visible) .contact-button-arrow {
+  color: var(--color-foreground);
+}
+.contact-button[aria-disabled] {
+  opacity: var(--color-muted-icon-opacity);
+}
+.contact-button[aria-disabled]
+  :is(.contact-button-label, .contact-button-icon, .contact-button-caption, .contact-button-arrow) {
+  color: var(--color-muted);
+}
+.contact-button[aria-disabled] .contact-button-arrow {
+  visibility: hidden;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .contact-button-surface {
+    background: var(--color-contact-surface-glass);
+    backdrop-filter: blur(var(--motion-text-blur-radius));
+  }
+  .contact-button:not([aria-disabled]):is(:hover, :focus-visible) .contact-button-surface {
+    background: var(--color-contact-surface-glass-hover);
+  }
+}
+
+@media (max-width: 680px) {
+  .contact-intro h2 {
+    font-size: var(--text-heading-compact-size);
+  }
+  .contact-button {
+    padding: var(--spacing-2);
+    column-gap: var(--spacing-unit);
+  }
+  .contact-button-label {
+    font-size: var(--text-contact-label-compact-size);
+    line-height: var(--text-body-line-height);
+  }
+}
+
+.contact-art {
+  position: relative;
+  min-width: 0;
+  min-height: var(--spacing-4);
+  max-height: var(--layout-contact-art-max-height);
+  margin-top: var(--spacing-4);
 }
 .skip {
   position: absolute;

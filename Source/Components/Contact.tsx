@@ -1,17 +1,37 @@
+import { lazy, Suspense } from 'react';
 import { SectionDivider } from './SectionDivider.tsx';
 import { ContactRays } from './ContactRays.tsx';
-import { Profile } from '../Content/Portfolio.ts';
+import { ContactButtons } from './ContactButtons.tsx';
+import { ContactArt } from './ContactArt.tsx';
 const contactLabel = 'Контакты';
 
+const ContactArtPreview = import.meta.env.DEV
+  ? lazy(async () => ({ default: (await import('../Debug/ContactArt.tsx')).ContactArt }))
+  : null;
+
+const productionArt = <ContactArt />;
+
 export function Contact() {
+  const preview =
+    ContactArtPreview &&
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).has('debug');
   return (
     <section id="contact" className="end section-start" data-timeline-label={contactLabel}>
       <ContactRays />
       <SectionDivider label={contactLabel} />
-      <h2 className="pixel-text">Сделаем вместе.</h2>
-      <a className="contact-link" href={Profile.github} target="_blank" rel="noopener noreferrer">
-        <span className="pixel-text">Мой профиль на GitHub</span> <span>↗</span>
-      </a>
+      <div className="contact-intro">
+        <h2>Открыт к предложениям.</h2>
+        <p>Ищу команду или проект, где смогу проектировать и создавать продукты.</p>
+      </div>
+      <ContactButtons />
+      {ContactArtPreview && preview ? (
+        <Suspense fallback={productionArt}>
+          <ContactArtPreview />
+        </Suspense>
+      ) : (
+        productionArt
+      )}
     </section>
   );
 }

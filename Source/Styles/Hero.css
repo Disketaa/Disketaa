@@ -1,5 +1,4 @@
 nav a:hover,
-.textlink:hover,
 summary:hover {
   color: var(--color-accent);
 }

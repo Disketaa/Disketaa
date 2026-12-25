@@ -22,6 +22,36 @@
   --primitive-color-sage-dust: #91a878;
   --primitive-color-teal-dust: #71a7a2;
   --primitive-color-blue-dust: #829dbd;
+  --primitive-color-blue-highlight: color-mix(
+    in srgb,
+    var(--primitive-color-blue-dust) 70%,
+    var(--primitive-color-cream)
+  );
+  --primitive-color-ochre-highlight: color-mix(
+    in srgb,
+    var(--primitive-color-ochre-muted) 70%,
+    var(--primitive-color-cream)
+  );
+  --primitive-color-violet-highlight: color-mix(
+    in srgb,
+    var(--primitive-color-violet-dust) 70%,
+    var(--primitive-color-cream)
+  );
+  --primitive-color-sage-highlight: color-mix(
+    in srgb,
+    var(--primitive-color-sage-dust) 70%,
+    var(--primitive-color-cream)
+  );
+  --primitive-color-charcoal-translucent: color-mix(
+    in srgb,
+    var(--primitive-color-charcoal) 40%,
+    transparent
+  );
+  --primitive-color-umber-translucent: color-mix(
+    in srgb,
+    var(--primitive-color-umber) 40%,
+    transparent
+  );
   --primitive-px-4: 4px;
   --primitive-px-8: 8px;
   --primitive-px-7: 7px;
@@ -44,7 +74,6 @@
   --primitive-px-120: 120px;
   --primitive-px-128: 128px;
   --primitive-px-144: 144px;
-  --primitive-px-160: 160px;
   --primitive-px-200: 200px;
   --primitive-px-240: 240px;
   --primitive-px-22: 22px;
@@ -58,6 +87,7 @@
   --primitive-vw-5-7: 5.7vw;
   --primitive-vw-30: 30vw;
   --primitive-px-420: 420px;
+  --primitive-px-480: 480px;
   --primitive-duration-4400ms: 4400ms;
   --primitive-ch-23: 23ch;
   --primitive-px-1: 1px;
@@ -99,6 +129,7 @@
   --primitive-number-0-5: 0.5;
   --primitive-number-0-75: 0.75;
   --primitive-normal: normal;
+  --primitive-none: none;
   --primitive-line-1-5: 1.5;
   --primitive-weight-400: 400;
   --primitive-weight-800: 800;
@@ -114,11 +145,7 @@
   --primitive-px-54: 54px;
   --primitive-px-150: 150px;
   --primitive-line-0-91: 0.91;
-  --primitive-vw-10-5: 10.5vw;
-  --primitive-px-170: 170px;
-  --primitive-line-0-92: 0.92;
   --primitive-vw-3-2: 3.2vw;
-  --primitive-px-46: 46px;
   --primitive-line-1-11: 1.11;
   --primitive-px-28: 28px;
   --primitive-px-40: 40px;
@@ -144,6 +171,13 @@
   --color-tone-blue: var(--primitive-color-blue-dust);
   --color-tone-violet: var(--primitive-color-violet-dust);
   --color-tag-tone: var(--color-muted);
+  --color-contact-hover: var(--color-muted);
+  --color-tone-blue-hover: var(--primitive-color-blue-highlight);
+  --color-tone-yellow-hover: var(--primitive-color-ochre-highlight);
+  --color-tone-violet-hover: var(--primitive-color-violet-highlight);
+  --color-tone-green-hover: var(--primitive-color-sage-highlight);
+  --color-contact-surface-glass: var(--primitive-color-charcoal-translucent);
+  --color-contact-surface-glass-hover: var(--primitive-color-umber-translucent);
   --color-accent-muted: var(--color-tone-yellow);
   --color-mask-opaque: var(--primitive-color-black);
   --color-media-placeholder: var(--primitive-color-charcoal);
@@ -174,6 +208,8 @@
   --layout-rail: clamp(var(--primitive-px-22), var(--primitive-vw-6-6), var(--primitive-px-112));
   --layout-edge: clamp(var(--primitive-px-16), var(--primitive-vw-4-4), var(--primitive-px-80));
   --layout-frame-max-width: var(--primitive-px-1840);
+  --layout-contact-icon-size: var(--primitive-px-22);
+  --layout-contact-art-max-height: var(--primitive-px-480);
   --layout-index-icon-size: var(--primitive-px-56);
   --layout-index-arrow-size: var(--primitive-px-28);
   --layout-index-max-width: var(--primitive-px-1180);
@@ -235,13 +271,6 @@
     var(--primitive-px-48),
     var(--primitive-vw-7),
     var(--primitive-px-128)
-  );
-
-  /* Preserve the approved bottom ray field when the service footer is removed. */
-  --layout-contact-rays-extension: calc(
-    clamp(var(--spacing-20), var(--primitive-vw-10), var(--primitive-px-160)) +
-      var(--spacing-module) + var(--layout-border-hairline) + var(--text-caption-size) *
-      var(--text-caption-line-height)
   );
 
   /* Pixel corner geometry: reusable opt-in shape dimensions */
@@ -326,6 +355,7 @@
   /* Typography / role variants */
   --text-timeline-family: var(--primitive-font-family-tinylorder);
   --text-timeline-weight: var(--primitive-weight-400);
+  --timeline-label-max: var(--primitive-none);
   --text-timeline-size: var(--primitive-px-14);
   --text-timeline-line-height: var(--primitive-number-1);
   --text-heading-index-size: round(
@@ -347,31 +377,11 @@
     var(--primitive-px-7)
   );
   --text-display-section-line-height: var(--primitive-line-0-91);
+  --text-contact-intro-size: calc(var(--text-display-section-size) * var(--primitive-number-0-5));
+  --text-contact-label-compact-size: calc(var(--text-heading-compact-size) - var(--spacing-unit));
   --font-display-section: var(--text-heading-weight)
     var(--text-display-section-size)/var(--text-display-section-line-height)
     var(--text-display-family);
-  --text-display-contact-size: round(
-    nearest,
-    calc(
-      clamp(var(--primitive-px-54), var(--primitive-vw-10-5), var(--primitive-px-170)) *
-        var(--primitive-number-0-75)
-    ),
-    var(--primitive-px-7)
-  );
-  --text-display-contact-line-height: var(--primitive-line-0-92);
-  --font-display-contact: var(--text-display-weight)
-    var(--text-display-contact-size)/var(--text-display-contact-line-height)
-    var(--text-display-family);
-  --text-heading-contact-size: round(
-    nearest,
-    calc(
-      clamp(var(--primitive-px-22), var(--primitive-vw-3-2), var(--primitive-px-46)) *
-        var(--primitive-number-0-75)
-    ),
-    var(--primitive-px-7)
-  );
-  --font-heading-contact: var(--text-heading-weight)
-    var(--text-heading-contact-size)/var(--text-body-line-height) var(--text-heading-family);
   --text-body-detail-size: max(
     var(--primitive-px-14),
     round(
@@ -411,11 +421,6 @@
       ),
       var(--primitive-px-7)
     )
-  );
-  --text-display-contact-compact-size: round(
-    nearest,
-    calc(var(--primitive-vw-14) * var(--primitive-number-0-75)),
-    var(--primitive-px-7)
   );
 }
 

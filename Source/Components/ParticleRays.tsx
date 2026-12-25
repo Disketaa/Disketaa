@@ -174,8 +174,7 @@ export default function ParticleRays({ settings }: { settings: ParticleRaysSetti
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const rotation = new Float32Array([-1, -Math.sin(Math.PI), Math.sin(Math.PI), -1]);
     const colors = getComputedStyle(document.documentElement);
-    const tint = semanticRgb('--color-divider', colors).map((n) => n / 255);
-    const particleColor = semanticRgb('--color-muted', colors).map((n) => n / 255);
+    const tint = semanticRgb('--color-surface-subtle', colors).map((n) => n / 255);
     let visible = false;
     let contextLost = false;
     let resizePending = true;
@@ -226,7 +225,7 @@ export default function ParticleRays({ settings }: { settings: ParticleRaysSetti
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (s.particleCount > 0) {
         bind(dust);
-        gl.uniform3fv(dust.uniforms.get('dustColor') ?? null, particleColor);
+        gl.uniform3fv(dust.uniforms.get('dustColor') ?? null, tint);
         gl.drawArraysInstanced(
           gl.TRIANGLE_STRIP,
           0,

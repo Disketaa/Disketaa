@@ -10,6 +10,7 @@ type Entry = {
   icon: string | undefined;
   link: HTMLAnchorElement;
   content: HTMLSpanElement;
+  text: HTMLSpanElement;
   start: number;
 };
 
@@ -59,6 +60,7 @@ function createEntry(item: ReturnType<typeof discover>[number]): Entry {
     ...item,
     link,
     content,
+    text,
     start: 0,
   };
 }
@@ -107,6 +109,7 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
 
   const resize = new ResizeObserver(invalidateLayout);
   resize.observe(main);
+  resize.observe(nav);
 
   function reconcile() {
     const discovered = discover(main);
@@ -151,7 +154,46 @@ export function attachScrollTimeline(nav: HTMLElement): () => void {
     active = -1;
   }
 
+  function fitLabels() {
+    const first = entries[0];
+    if (!first) return;
+    const gap = Number.parseFloat(style.getPropertyValue('--spacing-2')) || 0;
+    const compactGap = Number.parseFloat(style.getPropertyValue('--spacing-unit')) || 0;
+    const labelHeights = entries.map((entry) => entry.text.scrollHeight).sort((a, b) => a - b);
+    const chrome = entries.map((entry) => {
+      const contentStyle = getComputedStyle(entry.content);
+      const icon = entry.content.querySelector<HTMLElement>('.scroll-timeline-icon');
+      const padding =
+        Number.parseFloat(contentStyle.paddingTop) + Number.parseFloat(contentStyle.paddingBottom);
+      return padding + (icon ? icon.offsetHeight + gap : 0);
+    });
+    const available =
+      nav.clientHeight - gap * (entries.length - 1) - chrome.reduce((a, b) => a + b, 0);
+    // Water-fill: leave shorter labels intact and cap only the labels that need shrinking.
+    let remaining = Math.max(0, available);
+    let cap = remaining / entries.length;
+    for (let i = 0; i < labelHeights.length; i++) {
+      const natural = labelHeights[i] ?? 0;
+      if (natural > cap) break;
+      remaining -= natural;
+      const count = labelHeights.length - i - 1;
+      if (count > 0) cap = remaining / count;
+      else cap = natural;
+    }
+    const minimumReadable = Number.parseFloat(getComputedStyle(first.text).fontSize) * 2;
+    const iconOnly = cap < minimumReadable;
+    nav.style.setProperty('--timeline-label-max', String(Math.floor(Math.max(0, cap))) + 'px');
+    for (const entry of entries)
+      entry.link.toggleAttribute('data-icon-only', iconOnly && !!entry.icon);
+    const iconMinimum = chrome.reduce((a, b) => a + b - gap, 0) + gap * (entries.length - 1);
+    nav.toggleAttribute(
+      'data-compact-gap',
+      iconOnly && iconMinimum > nav.clientHeight && compactGap < gap,
+    );
+  }
+
   function measure() {
+    fitLabels();
     const height = page.scrollHeight;
     maxScroll = Math.max(0, height - page.clientHeight);
     const padding = Number.parseFloat(getComputedStyle(page).scrollPaddingTop) || 0;

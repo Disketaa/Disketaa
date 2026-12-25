@@ -124,13 +124,13 @@
   min-width: 0;
 }
 
-.activity-wave-art {
+.static-dither-art {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 
-.activity-wave-art canvas {
+.static-dither-art canvas {
   position: absolute;
   image-rendering: pixelated;
 }

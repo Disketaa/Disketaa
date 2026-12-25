@@ -1,23 +1,13 @@
 import { SectionDivider } from './SectionDivider.tsx';
 import { Projects } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
-import { clearHoverBlur, pulseHoverBlur } from './HoverMotion.ts';
-import type { PointerEvent, FocusEvent } from 'react';
+import { hoverBlurEvents } from './HoverMotion.ts';
 import { PixelTagList, PixelTagIcon } from './PixelTags.tsx';
 
 const tagIcons: Partial<Record<string, string>> = {
   Automation: 'Gear',
   'Party Game': 'Gamepad',
 };
-
-function pulse(event: PointerEvent<HTMLAnchorElement> | FocusEvent<HTMLAnchorElement>) {
-  if ('pointerType' in event && event.pointerType === 'touch') return;
-  pulseHoverBlur(event.currentTarget);
-}
-
-function clearPulse(event: PointerEvent<HTMLAnchorElement> | FocusEvent<HTMLAnchorElement>) {
-  clearHoverBlur(event.currentTarget);
-}
 
 export function WorkIndex() {
   return (
@@ -31,10 +21,7 @@ export function WorkIndex() {
             key={entry.id}
             data-project={entry.id}
             href={'#' + entry.id}
-            onPointerEnter={pulse}
-            onPointerLeave={clearPulse}
-            onFocus={pulse}
-            onBlur={clearPulse}
+            {...hoverBlurEvents}
           >
             <span
               aria-hidden="true"

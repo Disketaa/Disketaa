@@ -1,3 +1,5 @@
+import type { FocusEvent, PointerEvent } from 'react';
+
 const pulses = new WeakMap<HTMLElement, Animation>();
 
 /** One short, interruptible text pulse, sharing the site's motion tokens. */
@@ -30,3 +32,17 @@ export function clearHoverBlur(container: HTMLElement) {
     pulses.delete(element);
   }
 }
+
+function enter(event: PointerEvent<HTMLElement> | FocusEvent<HTMLElement>) {
+  if ('pointerType' in event && event.pointerType === 'touch') return;
+  pulseHoverBlur(event.currentTarget);
+}
+function leave(event: PointerEvent<HTMLElement> | FocusEvent<HTMLElement>) {
+  clearHoverBlur(event.currentTarget);
+}
+export const hoverBlurEvents = {
+  onPointerEnter: enter,
+  onPointerLeave: leave,
+  onFocus: enter,
+  onBlur: leave,
+};

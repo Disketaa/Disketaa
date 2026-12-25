@@ -112,3 +112,22 @@ export function observeScannerRaster(
     window.removeEventListener('resize', schedule);
   };
 }
+
+const images = new Map<string, Promise<HTMLImageElement>>();
+export function loadRasterImage(url: string) {
+  const cached = images.get(url);
+  if (cached) return cached;
+  const loaded = new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      resolve(img);
+    };
+    img.onerror = () => {
+      images.delete(url);
+      reject(new Error('Raster image unavailable'));
+    };
+    img.src = url;
+  });
+  images.set(url, loaded);
+  return loaded;
+}

@@ -14,6 +14,7 @@ import './Playground.css';
 import { usePlaygroundDrag } from './UsePlaygroundDrag.ts';
 import { ParticleRaysPanel } from './ParticleRaysPanel.tsx';
 import { useParticleRaysDebug } from './UseParticleRays.ts';
+import { ContactArtPanel } from './ContactArt.tsx';
 
 const ORIGINAL_WEIGHTS = [0, ...weights('Onest')];
 const PIXEL_ORIGINAL_WEIGHTS = [0, 400];
@@ -287,6 +288,7 @@ const designTools = [
   { id: 'colors', label: 'Colors', Component: Colors },
   { id: 'pixel-scanner', label: 'Pixel Scanner', Component: PixelScannerPanel },
   { id: 'particle-rays', label: 'Particle Rays', Component: ParticleRaysPanel },
+  { id: 'contact-art', label: 'Contact Art', Component: ContactArtPanel },
 ];
 
 export function Playground() {

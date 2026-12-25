@@ -26,20 +26,16 @@ const headingTokens = {
   size: [
     '--text-heading-size',
     '--text-heading-index-size',
-    '--text-heading-contact-size',
     '--text-heading-compact-size',
     '--text-display-size',
     '--text-display-section-size',
-    '--text-display-contact-size',
     '--text-display-compact-size',
-    '--text-display-contact-compact-size',
   ],
   tracking: ['--text-heading-letter-spacing', '--text-display-letter-spacing'],
   leading: [
     '--text-heading-line-height',
     '--text-display-line-height',
     '--text-display-section-line-height',
-    '--text-display-contact-line-height',
   ],
 } as const;
 
@@ -93,7 +89,6 @@ export function createTypographyTokens(): TypographyController {
     ...Object.values(bodyTokens).flat(),
     ...Object.values(wordmarkTokens).flat(),
     '--font-heading-index',
-    '--font-heading-contact',
   ];
   // CSSOM retains fluid custom-property expressions instead of freezing a pixel size.
   const baseline = new Map(names.map((name) => [name, computed.getPropertyValue(name).trim()]));
@@ -142,14 +137,9 @@ export function createTypographyTokens(): TypographyController {
     // Variants normally share body/wordmark values. Use the independent Heading choice
     // without changing the original relative typography rhythm.
     const headingLeading = scaled(read('--text-body-line-height'), selection.heading.leading);
-    const contactWeight = 'var(--text-heading-weight)';
     values.set(
       '--font-heading-index',
       `var(--text-heading-weight) var(--text-heading-index-size)/${headingLeading} var(--text-heading-family)`,
-    );
-    values.set(
-      '--font-heading-contact',
-      `${contactWeight} var(--text-heading-contact-size)/${headingLeading} var(--text-heading-family)`,
     );
     return values;
   }

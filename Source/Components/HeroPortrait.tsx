@@ -1,27 +1,13 @@
 import { useEffect, useRef } from 'react';
 import atlas from '../Assets/HeroPortrait.webp?url';
 import {
+  loadRasterImage,
   observeScannerRaster,
   scannerRasterGrid,
   portraitPalette,
   ditherPortrait,
 } from './PixelDitherRaster.ts';
 
-let loaded: Promise<HTMLImageElement> | undefined;
-function original() {
-  loaded ??= new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      resolve(img);
-    };
-    img.onerror = () => {
-      loaded = undefined;
-      reject(new Error('Portrait atlas unavailable'));
-    };
-    img.src = atlas;
-  });
-  return loaded;
-}
 export function HeroPortrait() {
   const host = useRef<HTMLDivElement>(null),
     raster = useRef<HTMLCanvasElement>(null);
@@ -85,7 +71,7 @@ export function HeroPortrait() {
       if (!disposed && !raf) raf = requestAnimationFrame(sync);
     }
     const stopRaster = observeScannerRaster(box, scanner, schedule);
-    void original()
+    void loadRasterImage(atlas)
       .then((img) => {
         if (!disposed) {
           input = img;

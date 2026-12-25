@@ -38,9 +38,6 @@
   .reversed .name {
     text-align: left;
   }
-  .end h2 {
-    font-size: var(--text-display-contact-compact-size);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

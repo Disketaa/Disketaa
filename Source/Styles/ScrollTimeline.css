@@ -17,6 +17,10 @@
     scrollbar-width: none;
   }
 
+  .scroll-timeline[data-compact-gap] {
+    gap: var(--spacing-unit);
+  }
+
   .scroll-timeline-segment {
     position: relative;
     display: flex;
@@ -60,6 +64,17 @@
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
+    max-inline-size: var(--timeline-label-max);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scroll-timeline-segment[data-icon-only] .scroll-timeline-content {
+    gap: 0;
+  }
+  .scroll-timeline-segment[data-icon-only] .scroll-timeline-label {
+    visibility: hidden;
+    max-inline-size: 0;
   }
 
   .scroll-timeline-icon {
