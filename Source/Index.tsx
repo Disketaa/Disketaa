@@ -1,11 +1,13 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Portfolio } from './Components/Portfolio.tsx';
+import { startAnalytics } from './Components/Analytics.ts';
 const debug = import.meta.env.DEV && new URLSearchParams(location.search).has('debug');
 if (debug) document.documentElement.setAttribute('data-debug-boot-pending', '');
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing portfolio root.');
 if (root.hasChildNodes()) hydrateRoot(root, <Portfolio />);
 else createRoot(root).render(<Portfolio />);
+if (import.meta.env.PROD) startAnalytics();
 
 if (debug) {
   let disposed = false;

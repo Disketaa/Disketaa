@@ -43,7 +43,7 @@ export function ContactButtons() {
   }, []);
   return (
     <div className="contact-buttons" ref={gridRef}>
-      {ContactChannels.map(({ label, caption, icon, tone, href }) => {
+      {ContactChannels.map(({ id, label, caption, icon, tone, href }) => {
         const body = (
           <>
             <span
@@ -74,11 +74,12 @@ export function ContactButtons() {
         const className = 'contact-button motion-color';
         return href ? (
           <a
-            key={label}
+            key={id}
             className={className}
             style={style}
             {...hoverBlurEvents}
             href={href}
+            data-analytics-contact={id}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
           >
@@ -86,7 +87,7 @@ export function ContactButtons() {
           </a>
         ) : (
           <div
-            key={label}
+            key={id}
             className={className}
             style={style}
             aria-disabled="true"
