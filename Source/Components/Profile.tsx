@@ -5,6 +5,8 @@ import { ProfileSteps } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
 import { PixelTagList } from './PixelTags.tsx';
 
+import { ProfileGallery } from './ProfileGallery.tsx';
+
 const profileLabel = 'Профиль';
 
 export function ProfileSection() {
@@ -56,6 +58,7 @@ export function ProfileSection() {
           </li>
         ))}
       </ol>
+      <ProfileGallery />
     </section>
   );
 }

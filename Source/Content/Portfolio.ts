@@ -119,3 +119,46 @@ export const ProfileSteps = [
     ],
   },
 ] as const;
+
+export const ProfileServices = [
+  { title: 'Портфолио', icon: 'Profile', id: 1, tags: [{ label: 'CASES' }] },
+  { title: 'Сайт', icon: 'Web', id: 2, tags: [{ label: 'RESPONSIVE' }] },
+  { title: 'Автоматизация', icon: 'Gear', id: 3, tags: [{ label: 'WORKFLOW' }] },
+  {
+    title: 'Браузерное расширение',
+    icon: 'Extension',
+    id: 4,
+    tags: [{ label: 'INTEGRATION' }],
+  },
+  {
+    title: 'Десктопное приложение',
+    icon: 'Desktop',
+    id: 5,
+    tags: [{ label: 'UTILITY' }],
+  },
+  {
+    title: 'Мобильное приложение',
+    icon: 'Mobile',
+    id: 6,
+    tags: [{ label: 'TOUCH' }],
+  },
+  { title: 'Интерфейс', icon: 'Interface', id: 7, tags: [{ label: 'UX' }] },
+  { title: 'Дизайн-система', icon: 'Modular', id: 8, tags: [{ label: 'TOKENS' }] },
+  { title: 'Прототип', icon: 'Bulb', id: 9, tags: [{ label: 'INTERACTIVE' }] },
+  { title: 'Редизайн', icon: 'Palette', id: 10, tags: [{ label: 'AUDIT' }] },
+  { title: 'Веб-приложение', icon: 'Code', id: 11, tags: [{ label: 'DYNAMIC' }] },
+  {
+    title: 'Внутренний инструмент',
+    icon: 'Tool',
+    id: 12,
+    tags: [{ label: 'OPS' }],
+  },
+  { title: 'SaaS-платформа', icon: 'Cloud', id: 13, tags: [{ label: 'SERVICE' }] },
+  { title: 'Дашборд', icon: 'Benchmark', id: 14, tags: [{ label: 'METRICS' }] },
+  { title: 'Интерактивная игра', icon: 'Gamepad', id: 15, tags: [{ label: 'GAMEPLAY' }] },
+  { title: 'Образовательный сервис', icon: 'Book', id: 16, tags: [{ label: 'LEARNING' }] },
+  { title: 'Медиаплатформа', icon: 'Media', id: 17, tags: [{ label: 'DISCOVERY' }] },
+  { title: 'ИИ-инструмент', icon: 'Robot', id: 18, tags: [{ label: 'AGENTS' }] },
+  { title: 'Лендинг', icon: 'LinkArrow', id: 19, tags: [{ label: 'CONVERSION' }] },
+  { title: 'MVP продукта', icon: 'Rocket', id: 20, tags: [{ label: 'LAUNCH' }] },
+] as const;

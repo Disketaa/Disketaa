@@ -184,6 +184,23 @@
   --color-project-bezdna-icon: var(--color-tone-violet);
   --color-project-bezdna-icon-hover: var(--primitive-color-violet-light);
 
+  /* Approved gallery dimensions and motion. */
+  --primitive-px-180: 180px;
+  --primitive-px-224: 224px;
+  --primitive-px-264: 264px;
+  --primitive-px-280: 280px;
+  --primitive-px-300: 300px;
+  --primitive-px-304: 304px;
+  --primitive-px-752: 752px;
+  --primitive-px-800: 800px;
+  --primitive-vw-34: 34vw;
+  --primitive-vw-50: 50vw;
+  --primitive-number-8: 8;
+  --primitive-angle-8deg: 8deg;
+  --primitive-angle-10deg: 10deg;
+  --primitive-duration-1000ms: 1s;
+  --primitive-line-1-1: 1.1;
+
   /* Spacing / 4px modular scale */
   --spacing-unit: var(--primitive-px-4);
   --spacing-2: var(--primitive-px-8);
@@ -266,6 +283,32 @@
     var(--primitive-vw-7),
     var(--primitive-px-128)
   );
+
+  /* Profile gallery: fixed 8-column wall, proportional compact cells. */
+  --layout-gallery-columns: var(--primitive-number-8);
+  --layout-gallery-row-count: var(--primitive-number-8);
+  --layout-gallery-tile-width: var(--primitive-px-280);
+  --layout-gallery-tile-height: var(--primitive-px-180);
+  --layout-gallery-height: clamp(
+    var(--primitive-px-264),
+    var(--primitive-vw-34),
+    var(--primitive-px-480)
+  );
+  --layout-gallery-perspective: var(--primitive-px-800);
+  --layout-gallery-roll: var(--primitive-angle-10deg);
+  --layout-gallery-art-width: var(--primitive-px-752);
+  --layout-gallery-art-height: var(--primitive-px-304);
+  --layout-gallery-icon-size: calc(var(--text-caption-size) * var(--primitive-line-1-5));
+  --layout-gallery-padding: var(--spacing-4);
+  --layout-gallery-period: calc(
+    (var(--layout-gallery-tile-height) + var(--spacing-2)) * var(--layout-gallery-row-count)
+  );
+  --motion-gallery-duration: calc(
+    var(--layout-gallery-period) / var(--primitive-px-10) * var(--primitive-duration-1000ms)
+  );
+  --text-gallery-card-size: var(--layout-gallery-icon-size);
+  --text-gallery-card-line-height: var(--primitive-line-1-1);
+  --text-gallery-meta-line-height: var(--text-label-line-height);
 
   /* Pixel corner geometry: reusable opt-in shape dimensions */
   --pixel-corner-block: var(--spacing-unit);
@@ -371,7 +414,7 @@
     var(--primitive-px-7)
   );
   --text-display-section-line-height: var(--primitive-line-0-91);
-  --text-contact-intro-size: calc(var(--text-display-section-size) * var(--primitive-number-0-5));
+  --text-section-intro-size: calc(var(--text-display-section-size) * var(--primitive-number-0-5));
   --text-contact-label-compact-size: calc(var(--text-heading-compact-size) - var(--spacing-unit));
   --font-display-section: var(--text-heading-weight)
     var(--text-display-section-size)/var(--text-display-section-line-height)
@@ -420,6 +463,21 @@
 
 @media (max-width: 680px) {
   :root {
+    --layout-gallery-tile-width: round(
+      down,
+      clamp(var(--primitive-px-180), var(--primitive-vw-50), var(--primitive-px-224)),
+      var(--spacing-unit)
+    );
+    --layout-gallery-tile-height: round(
+      nearest,
+      calc(var(--layout-gallery-tile-width) * var(--primitive-px-180) / var(--primitive-px-280)),
+      var(--spacing-unit)
+    );
+    --layout-gallery-height: var(--primitive-px-300);
+    --layout-gallery-roll: var(--primitive-angle-8deg);
+    --layout-gallery-padding: var(--spacing-2);
+    --text-gallery-card-size: var(--text-caption-size);
+    --text-gallery-meta-line-height: var(--primitive-number-1);
     --layout-index-icon-size: var(--primitive-px-28);
     --layout-index-arrow-size: var(--primitive-px-14);
     --layout-rail: var(--spacing-5);

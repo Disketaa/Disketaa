@@ -1,0 +1,226 @@
+.profile-gallery-section {
+  margin-block-start: var(--spacing-14);
+}
+.profile-gallery-section > .section-divider {
+  margin-block-end: var(--spacing-6);
+}
+.profile-gallery-window {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: var(--layout-gallery-height);
+  perspective: var(--layout-gallery-perspective);
+  background: var(--color-background);
+}
+.profile-gallery-perspective {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.profile-gallery-wall {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  height: var(--layout-gallery-period);
+  transform: translate(-50%, -50%) rotateZ(var(--layout-gallery-roll));
+  transform-style: preserve-3d;
+}
+.profile-gallery-track {
+  position: relative;
+  animation: profile-gallery-flow var(--motion-gallery-duration) linear infinite paused;
+}
+.profile-gallery-track[data-gallery-running] {
+  animation-play-state: running;
+}
+.profile-gallery-group {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-gallery-columns), var(--layout-gallery-tile-width));
+  grid-auto-rows: var(--layout-gallery-tile-height);
+  gap: var(--spacing-2);
+  padding-block-end: var(--spacing-2);
+}
+.profile-gallery-card {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  text-align: center;
+  padding: var(--layout-gallery-padding);
+  color: var(--color-foreground);
+  font: var(--font-body);
+  font-size: var(--text-gallery-card-size);
+  line-height: var(--text-gallery-card-line-height);
+  overflow-wrap: anywhere;
+  background: var(--color-surface-subtle);
+}
+.profile-gallery-card[data-drift-row='1'] {
+  translate: var(--spacing-4) 0;
+}
+.profile-gallery-card[data-drift-row='2'] {
+  translate: calc(-1 * var(--spacing-4)) 0;
+}
+.profile-gallery-card[data-drift-surface='media'] {
+  background: var(--color-media-placeholder);
+}
+.profile-gallery-icon {
+  width: var(--layout-gallery-icon-size);
+  height: var(--layout-gallery-icon-size);
+  color: var(--color-muted);
+  flex: none;
+}
+.profile-gallery-card[data-drift-art] {
+  grid-column: span 2;
+}
+.profile-gallery-art {
+  position: absolute;
+  inset-inline-start: round(
+    down,
+    calc((100% - var(--layout-gallery-art-width)) / 2),
+    var(--spacing-unit)
+  );
+  inset-block-start: round(
+    down,
+    calc((100% - var(--layout-gallery-art-height)) / 2),
+    var(--spacing-unit)
+  );
+  width: var(--layout-gallery-art-width);
+  height: var(--layout-gallery-art-height);
+  background-size: calc(var(--layout-gallery-art-width) * 2)
+    calc(var(--layout-gallery-art-height) * 2);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.profile-gallery-art[data-drift-atlas='vase'] {
+  background-size: var(--layout-gallery-art-width) calc(var(--layout-gallery-art-height) * 4);
+}
+.profile-gallery-card[data-drift-art]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast);
+}
+.profile-gallery-card[data-drift-art]:hover::after {
+  opacity: 1;
+}
+.profile-gallery-tag {
+  flex: none;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--color-muted);
+  font: var(--font-label);
+}
+.profile-gallery-tag .pixel-tag {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--color-background);
+}
+.profile-gallery-tag .pixel-tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-gallery-card:hover .profile-gallery-tag {
+  color: var(--color-accent);
+}
+.profile-gallery-number {
+  position: absolute;
+  inset-inline-end: var(--layout-gallery-padding);
+  font: var(--font-label);
+  inset-block-end: var(--layout-gallery-padding);
+  color: var(--color-muted);
+}
+.profile-gallery-card:hover :is(.profile-gallery-icon, .profile-gallery-number, [data-hover-blur]) {
+  color: var(--color-background);
+}
+.profile-gallery-card:not([data-drift-art]):hover {
+  background-color: var(--color-accent);
+}
+.profile-gallery-static {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.profile-gallery-static .profile-gallery-card {
+  min-height: var(--layout-gallery-tile-height);
+  padding-block-end: var(--spacing-6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-gallery-window[data-gallery-mounted] .profile-gallery-static {
+    display: block;
+    position: absolute;
+    width: var(--layout-border-hairline);
+    height: var(--layout-border-hairline);
+    margin: calc(-1 * var(--layout-border-hairline));
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 681px) {
+  .profile-gallery-static
+    .profile-gallery-card:where(
+      :nth-child(8n + 2),
+      :nth-child(8n + 4),
+      :nth-child(8n + 5),
+      :nth-child(8n + 7)
+    ) {
+    background: var(--color-media-placeholder);
+  }
+}
+
+@keyframes profile-gallery-flow {
+  from {
+    transform: translateY(calc(-1 * var(--layout-gallery-period)));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .profile-gallery-section {
+    margin-block-start: var(--spacing-4);
+  }
+  .profile-gallery-section > .section-divider {
+    margin-block-end: var(--spacing-4);
+  }
+  .profile-gallery-card {
+    gap: var(--spacing-unit);
+  }
+  .profile-gallery-static {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-gallery-static .profile-gallery-card:where(:nth-child(4n + 2), :nth-child(4n + 3)) {
+    background: var(--color-media-placeholder);
+  }
+  .profile-gallery-tag .pixel-tag {
+    padding-inline: var(--spacing-unit);
+  }
+  .profile-gallery-tag,
+  .profile-gallery-number {
+    line-height: var(--text-gallery-meta-line-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .profile-gallery-window {
+    height: auto;
+    background: none;
+  }
+  .profile-gallery-perspective {
+    display: none;
+  }
+}

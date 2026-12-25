@@ -14,7 +14,7 @@
     "lint:css": "stylelint \"Source/**/*.css\" --max-warnings 0",
     "lint:names": "node Tools/PascalCheck.mjs",
     "lint:design": "node Tools/CheckDesign.mjs",
-    "test": "node --test Tools/CheckDesign.test.mjs Tools/CheckCommitMessage.test.mjs Tools/PascalCheck.test.mjs Tools/Fonts.test.mjs Tools/Media.test.mjs Tools/Check.test.mjs Tools/Playground.test.mjs Tools/CaseStudy.test.mjs Tools/PixelCorner.test.mjs",
+    "test": "node --test Tools/CheckDesign.test.mjs Tools/CheckCommitMessage.test.mjs Tools/PascalCheck.test.mjs Tools/Fonts.test.mjs Tools/Media.test.mjs Tools/Check.test.mjs Tools/Playground.test.mjs Tools/CaseStudy.test.mjs Tools/PixelCorner.test.mjs Tools/ProfileGallery.test.mjs",
     "test:design": "node --test Tools/CheckDesign.test.mjs Tools/CheckCommitMessage.test.mjs Tools/PascalCheck.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

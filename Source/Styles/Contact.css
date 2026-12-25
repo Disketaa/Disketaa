@@ -17,20 +17,6 @@
   pointer-events: none;
 }
 
-.contact-intro {
-  display: grid;
-  gap: var(--spacing-2);
-  margin-block-end: var(--spacing-6);
-}
-.contact-intro h2 {
-  font: var(--font-display-section);
-  font-size: var(--text-contact-intro-size);
-  line-height: var(--text-body-detail-line-height);
-  letter-spacing: var(--text-heading-letter-spacing);
-}
-.contact-intro p {
-  color: var(--color-text-secondary);
-}
 .contact-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -114,9 +100,6 @@
 }
 
 @media (max-width: 680px) {
-  .contact-intro h2 {
-    font-size: var(--text-heading-compact-size);
-  }
   .contact-button {
     padding: var(--spacing-2);
     column-gap: var(--spacing-unit);

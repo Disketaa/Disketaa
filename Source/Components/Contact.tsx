@@ -20,7 +20,7 @@ export function Contact() {
     <section id="contact" className="end section-start" data-timeline-label={contactLabel}>
       <ContactRays />
       <SectionDivider label={contactLabel} />
-      <div className="contact-intro">
+      <div className="section-intro">
         <h2>Открыт к предложениям.</h2>
         <p>Ищу команду или проект, где смогу проектировать и создавать продукты.</p>
       </div>

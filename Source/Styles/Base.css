@@ -58,8 +58,27 @@ summary {
   border-top: var(--layout-section-divider);
 }
 
+.section-divider:empty::after {
+  display: none;
+}
+
 .section-start > .section-divider {
   margin-bottom: var(--spacing-6);
+}
+
+.section-intro {
+  display: grid;
+  gap: var(--spacing-2);
+  margin-block-end: var(--spacing-6);
+}
+.section-intro h2 {
+  font: var(--font-display-section);
+  font-size: var(--text-section-intro-size);
+  line-height: var(--text-body-detail-line-height);
+  letter-spacing: var(--text-heading-letter-spacing);
+}
+.section-intro p {
+  color: var(--color-text-secondary);
 }
 
 .section-title {
@@ -79,6 +98,10 @@ summary {
 }
 
 @media (max-width: 680px) {
+  .section-intro h2 {
+    font-size: var(--text-heading-compact-size);
+  }
+
   .section-title-compact {
     font-size: var(--text-display-compact-size);
   }
