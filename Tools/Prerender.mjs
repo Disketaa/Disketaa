@@ -31,6 +31,17 @@ try {
   const temporary = new URL('../dist/PrerenderEntry.tmp', import.meta.url);
   await rename(path, temporary);
   await rename(temporary, new URL('../dist/index.html', import.meta.url));
+  // Stable crawler-facing files are deliberately not imported by the application.
+  for (const [source, output] of [
+    ['Assets/SocialPreview.png', 'SocialPreview.png'],
+    ['Content/Robots.txt', 'robots.txt'],
+    ['Content/Sitemap.xml', 'sitemap.xml'],
+  ]) {
+    await copyFile(
+      new URL('../Source/' + source, import.meta.url),
+      new URL('../dist/' + output, import.meta.url),
+    );
+  }
   const licenses = new URL('../dist/licenses/', import.meta.url);
   await mkdir(licenses, { recursive: true });
   for (const name of ['LICENSES.md', 'OnestOFL.txt']) {

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://disketaa.github.io/Portfolio/sitemap.xml
