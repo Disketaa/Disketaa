@@ -178,6 +178,25 @@ function dayLabel(day: ActivityDay) {
 
 export function ActivityCalendar({ days }: ChartProps) {
   const chartRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scroll = scrollRef.current;
+    if (!scroll) return;
+    const extent = () => scroll.scrollWidth - scroll.clientWidth;
+    let previousEnd = extent();
+    scroll.scrollLeft = previousEnd;
+    const resize = new ResizeObserver(() => {
+      const end = extent();
+      // Follow the latest date on resize only if the reader was already at the end.
+      if (scroll.scrollLeft >= Math.min(previousEnd, end) - 1) scroll.scrollLeft = end;
+      previousEnd = end;
+    });
+    resize.observe(scroll);
+    if (scroll.firstElementChild) resize.observe(scroll.firstElementChild);
+    return () => {
+      resize.disconnect();
+    };
+  }, [days]);
   useEffect(() => {
     const chart = chartRef.current;
     if (!chart) return;
@@ -219,7 +238,7 @@ export function ActivityCalendar({ days }: ChartProps) {
   if (!weeks.length) return <EmptyChart />;
   return (
     <div className="activity-chart" ref={chartRef}>
-      <div className="activity-chart-scroll">
+      <div className="activity-chart-scroll" ref={scrollRef}>
         <div className="activity-calendar-track">
           <CalendarMonths weeks={weeks} />
           <div

@@ -15,16 +15,3 @@ const toneStyles = {
 export function getTagToneStyle(tone?: TagTone): ToneStyle | undefined {
   return tone ? toneStyles[tone] : undefined;
 }
-
-const contactToneStyles = {
-  blue: { ...toneStyles.blue, '--color-contact-hover': 'var(--color-tone-blue-hover)' },
-  yellow: { ...toneStyles.yellow, '--color-contact-hover': 'var(--color-tone-yellow-hover)' },
-  violet: { ...toneStyles.violet, '--color-contact-hover': 'var(--color-tone-violet-hover)' },
-  green: { ...toneStyles.green, '--color-contact-hover': 'var(--color-tone-green-hover)' },
-} satisfies Record<string, ToneStyle & { '--color-contact-hover': string }>;
-export type ContactTone = keyof typeof contactToneStyles;
-export function getContactToneStyle(
-  tone: ContactTone,
-): ToneStyle & { '--color-contact-hover': string } {
-  return contactToneStyles[tone];
-}

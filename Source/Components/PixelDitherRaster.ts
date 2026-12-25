@@ -14,13 +14,17 @@ const portraitDitherDefaults: PortraitDitherSettings = {
   threshold: 0.42,
   dither: 1,
 };
-export function scannerRasterGrid(bounds: DOMRect, scanner: HTMLCanvasElement | null) {
+export function scannerRasterGrid(
+  bounds: DOMRect,
+  scanner: HTMLCanvasElement | null,
+  local = false,
+) {
   const view = scanner?.getBoundingClientRect();
   const pitch = getPixelScannerSettings().props.pixelSize;
   const rx = scanner && view?.width ? scanner.width / view.width : 1;
   const ry = scanner && view?.height ? scanner.height / view.height : 1;
-  const stepX = Math.max(1, Math.round(pitch * rx)) / rx;
-  const stepY = Math.max(1, Math.round(pitch * ry)) / ry;
+  const stepX = local ? pitch : Math.max(1, Math.round(pitch * rx)) / rx;
+  const stepY = local ? pitch : Math.max(1, Math.round(pitch * ry)) / ry;
   const left = view?.left ?? 0;
   const bottom = view?.bottom ?? window.innerHeight;
   const col = Math.ceil((bounds.left - left) / stepX);
@@ -28,11 +32,17 @@ export function scannerRasterGrid(bounds: DOMRect, scanner: HTMLCanvasElement | 
   return {
     stepX,
     stepY,
-    width: Math.max(1, Math.floor(bounds.width / stepX) - 1),
-    height: Math.max(1, Math.floor(bounds.height / stepY) - 1),
-    phase: mod(-row - 1, 4) * 4 + mod(col, 4),
-    left: left + col * stepX - bounds.left,
-    top: bottom + row * stepY - bounds.top,
+    width: Math.max(
+      1,
+      local ? Math.ceil(bounds.width / stepX) : Math.floor(bounds.width / stepX) - 1,
+    ),
+    height: Math.max(
+      1,
+      local ? Math.ceil(bounds.height / stepY) : Math.floor(bounds.height / stepY) - 1,
+    ),
+    phase: local ? 0 : mod(-row - 1, 4) * 4 + mod(col, 4),
+    left: local ? 0 : left + col * stepX - bounds.left,
+    top: local ? 0 : bottom + row * stepY - bounds.top,
   };
 }
 

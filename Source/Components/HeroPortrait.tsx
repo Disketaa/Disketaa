@@ -31,7 +31,8 @@ export function HeroPortrait() {
       if (!input || !box || !canvas || !context || !sample || disposed) return;
       const bounds = box.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight || !bounds.width) return;
-      const grid = scannerRasterGrid(bounds, scanner);
+      // Mobile browser chrome changes the viewport grid while scrolling. Keep art in its own cell grid.
+      const grid = scannerRasterGrid(bounds, scanner, matchMedia('(max-width:680px)').matches);
       const { width, height, stepX, stepY } = grid;
       const phase = (stablePhase ??= grid.phase);
       // Keep the Bayer pattern anchored to the portrait while the clip stays grid-aligned.

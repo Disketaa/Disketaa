@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ContactChannels } from '../Content/Contact.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
-import { getContactToneStyle } from './TagTone.ts';
+import { getTagToneStyle } from './TagTone.ts';
 import { hoverBlurEvents } from './HoverMotion.ts';
 
 export function ContactButtons() {
@@ -63,10 +63,13 @@ export function ContactButtons() {
               aria-hidden="true"
               style={getIconMaskStyle('LinkArrow')}
             />
-            <span className="contact-button-caption">{caption}</span>
+            <span className="contact-button-caption motion-color">
+              {caption[0]} <br />
+              {caption[1]}
+            </span>
           </>
         );
-        const style = getContactToneStyle(tone);
+        const style = getTagToneStyle(tone);
         const external = href?.startsWith('https:');
         const className = 'contact-button motion-color';
         return href ? (

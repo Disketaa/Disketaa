@@ -42,7 +42,12 @@ export function StaticDitherArt({
       if (!box || !canvas || !context || !sample || !source || disposed) return;
       const bounds = box.getBoundingClientRect();
       if (!bounds.width || bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-      const grid = scannerRasterGrid(bounds, scanner);
+      // Mobile browser chrome changes the viewport grid while scrolling. Keep art in its own cell grid.
+      const local = matchMedia('(max-width:680px)').matches;
+      const grid = scannerRasterGrid(bounds, scanner, local);
+      // On mobile, the host clips the last partial cell and owns its exact corner mask.
+      box.classList.toggle('pixel-corner-mask-1', local);
+      canvas.classList.toggle('pixel-corner-mask-1', !local);
       const { width, height, stepX, stepY } = grid;
       phase ??= grid.phase;
       canvas.style.width = String(width * stepX) + 'px';

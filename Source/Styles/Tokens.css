@@ -22,34 +22,9 @@
   --primitive-color-sage-dust: #91a878;
   --primitive-color-teal-dust: #71a7a2;
   --primitive-color-blue-dust: #829dbd;
-  --primitive-color-blue-highlight: color-mix(
-    in srgb,
-    var(--primitive-color-blue-dust) 70%,
-    var(--primitive-color-cream)
-  );
-  --primitive-color-ochre-highlight: color-mix(
-    in srgb,
-    var(--primitive-color-ochre-muted) 70%,
-    var(--primitive-color-cream)
-  );
-  --primitive-color-violet-highlight: color-mix(
-    in srgb,
-    var(--primitive-color-violet-dust) 70%,
-    var(--primitive-color-cream)
-  );
-  --primitive-color-sage-highlight: color-mix(
-    in srgb,
-    var(--primitive-color-sage-dust) 70%,
-    var(--primitive-color-cream)
-  );
   --primitive-color-charcoal-translucent: color-mix(
     in srgb,
     var(--primitive-color-charcoal) 40%,
-    transparent
-  );
-  --primitive-color-umber-translucent: color-mix(
-    in srgb,
-    var(--primitive-color-umber) 40%,
     transparent
   );
   --primitive-px-4: 4px;
@@ -168,13 +143,7 @@
   --color-tone-blue: var(--primitive-color-blue-dust);
   --color-tone-violet: var(--primitive-color-violet-dust);
   --color-tag-tone: var(--color-muted);
-  --color-contact-hover: var(--color-muted);
-  --color-tone-blue-hover: var(--primitive-color-blue-highlight);
-  --color-tone-yellow-hover: var(--primitive-color-ochre-highlight);
-  --color-tone-violet-hover: var(--primitive-color-violet-highlight);
-  --color-tone-green-hover: var(--primitive-color-sage-highlight);
   --color-contact-surface-glass: var(--primitive-color-charcoal-translucent);
-  --color-contact-surface-glass-hover: var(--primitive-color-umber-translucent);
   --color-accent-muted: var(--color-tone-yellow);
   --color-mask-opaque: var(--primitive-color-black);
   --color-media-placeholder: var(--primitive-color-charcoal);

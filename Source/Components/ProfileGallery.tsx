@@ -89,64 +89,11 @@ export function ProfileGallery() {
     if (!mounted) return;
     const element = host.current;
     if (!element) return;
-    const trackElement = element.querySelector<HTMLElement>('.profile-gallery-track');
-    if (!trackElement) return;
-    const track = trackElement;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let rate = 1;
-    let previous: Animation | undefined;
-    function changeRate(target: number) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      if (reduced.matches || !track.hasAttribute('data-gallery-running')) return;
-      const animation = track.getAnimations()[0];
-      if (!animation) return;
-      if (animation !== previous) {
-        rate = animation.playbackRate;
-        previous = animation;
-      }
-      const from = rate;
-      if (from === target) return;
-      const started = performance.now();
-      const duration = 360;
-      function tick(now: number) {
-        const progress = Math.min(1, (now - started) / duration);
-        const eased = progress * progress * (3 - 2 * progress);
-        rate = from + (target - from) * eased;
-        animation?.updatePlaybackRate(rate);
-        frame = progress < 1 ? requestAnimationFrame(tick) : 0;
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    const enter = (event: PointerEvent) => {
-      if (event.pointerType !== 'touch' && !reduced.matches) changeRate(0);
-    };
-    const leave = () => {
-      changeRate(1);
-    };
-    const updateReducedMotion = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      if (!reduced.matches) changeRate(element.matches(':hover') ? 0 : 1);
-    };
-    reduced.addEventListener('change', updateReducedMotion);
-    element.addEventListener('pointerenter', enter);
-    element.addEventListener('pointerleave', leave);
-    const stop = observeStepMotion(element, (_visible, running) => {
+    const track = element.querySelector<HTMLElement>('.profile-gallery-track');
+    if (!track) return;
+    return observeStepMotion(element, (_visible, running) => {
       track.toggleAttribute('data-gallery-running', running);
-      if (!running) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      } else changeRate(element.matches(':hover') ? 0 : 1);
     });
-    return () => {
-      stop();
-      cancelAnimationFrame(frame);
-      reduced.removeEventListener('change', updateReducedMotion);
-      element.removeEventListener('pointerenter', enter);
-      element.removeEventListener('pointerleave', leave);
-    };
   }, [mounted]);
   return (
     <div className="profile-gallery-section">

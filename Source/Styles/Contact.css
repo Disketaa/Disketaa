@@ -68,15 +68,8 @@
   font: var(--font-body);
   overflow-wrap: anywhere;
 }
-.contact-button:not([aria-disabled]):is(:hover, :focus-visible) .contact-button-surface {
-  background: var(--color-media-placeholder);
-}
-.contact-button:not([aria-disabled]):is(:hover, :focus-visible)
-  :is(.contact-button-label, .contact-button-icon) {
-  color: var(--color-contact-hover);
-}
-.contact-button:not([aria-disabled]):is(:hover, :focus-visible) .contact-button-arrow {
-  color: var(--color-foreground);
+.contact-button-caption br {
+  display: none;
 }
 .contact-button[aria-disabled] {
   opacity: var(--color-muted-icon-opacity);
@@ -94,8 +87,23 @@
     background: var(--color-contact-surface-glass);
     backdrop-filter: blur(var(--motion-text-blur-radius));
   }
-  .contact-button:not([aria-disabled]):is(:hover, :focus-visible) .contact-button-surface {
-    background: var(--color-contact-surface-glass-hover);
+}
+
+.contact-button:not([aria-disabled]):focus-visible .contact-button-surface {
+  background: var(--color-tag-tone);
+}
+.contact-button:not([aria-disabled]):focus-visible
+  :is(.contact-button-icon, .contact-button-caption, .contact-button-arrow) {
+  color: var(--color-foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-button:not([aria-disabled]):hover .contact-button-surface {
+    background: var(--color-tag-tone);
+  }
+  .contact-button:not([aria-disabled]):hover
+    :is(.contact-button-icon, .contact-button-caption, .contact-button-arrow) {
+    color: var(--color-foreground);
   }
 }
 
@@ -108,6 +116,9 @@
     font-size: var(--text-contact-label-compact-size);
     line-height: var(--text-body-line-height);
   }
+  .contact-button-caption br {
+    display: initial;
+  }
 }
 
 .contact-art {
@@ -116,6 +127,13 @@
   min-height: var(--spacing-4);
   max-height: var(--layout-contact-art-max-height);
   margin-top: var(--spacing-4);
+}
+
+@media (max-width: 680px) {
+  .contact-art {
+    width: 100%;
+    min-height: var(--spacing-32);
+  }
 }
 .skip {
   position: absolute;
