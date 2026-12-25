@@ -900,7 +900,6 @@
     "Source/Styles/Tokens.css": [],
     "Source/Styles/Index.css": [],
     "Source/Styles/Activity.css": [
-      ".activity-animated-count > span | grid-area | 1 1",
       ".activity-editorial | grid-template-columns | 0.9fr 1.1fr",
       ".activity-editorial-detail | grid-row | 2",
       ".activity-metrics | grid-template-columns | 100% 1fr",
@@ -1247,7 +1246,7 @@
     ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | SELECTOR",
     ".pixel-corner[data-effective-radius='1'] > .pixel-corner-outer, .pixel-corner[data-effective-radius='1'] > .pixel-corner-outer > .pixel-corner-surface, .pixel-corner-mask-1 | clip-path"
   ],
-  "$frozenStyleFingerprint": "037c60c1ffd539baaf95410c6182c56911a4e2147c894214734ed2ac06e67a48",
+  "$frozenStyleFingerprint": "04649542f3d04bfe529ef0149c4d496f0426c34cdacde165b83285dd70b3fedc",
   "Source/Styles/Profile.css": [
     ".profile | SELECTOR",
     ".profile | margin-bottom",
@@ -1417,11 +1416,14 @@
     "@media (prefers-reduced-motion: no-preference) / .profile[data-profile-motion] .profile-step:nth-child(4) | animation-delay"
   ],
   "Source/Styles/Activity.css": [
-    ".activity-animated-count > span | SELECTOR",
-    ".activity-animated-count > span | grid-area",
+    ".activity-animated-count > span:last-child | SELECTOR",
+    ".activity-animated-count > span:last-child | contain",
+    ".activity-animated-count > span:last-child | inset",
+    ".activity-animated-count > span:last-child | position",
     ".activity-animated-count | SELECTOR",
     ".activity-animated-count | display",
     ".activity-animated-count | font-variant-numeric",
+    ".activity-animated-count | position",
     ".activity-art-slot | SELECTOR",
     ".activity-art-slot | min-width",
     ".activity-art-slot | position",

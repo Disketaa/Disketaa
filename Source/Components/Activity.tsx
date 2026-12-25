@@ -83,13 +83,29 @@ function useActivityCountUp(sectionRef: RefObject<HTMLElement | null>) {
       return;
     const counters = Array.from(
       section.querySelectorAll<HTMLElement>('[data-activity-count]'),
-      (element) => ({ element, value: Number(element.dataset.activityCount) }),
+      (element) => {
+        const value = Number(element.dataset.activityCount);
+        return {
+          element,
+          value,
+          text: element.firstChild instanceof Text ? element.firstChild : null,
+          displayed: value,
+        };
+      },
     );
     const styles = getComputedStyle(document.documentElement);
     const durationToken = styles.getPropertyValue('--motion-wordmark-duration').trim();
     const duration =
       2 * Number.parseFloat(durationToken) * (durationToken.endsWith('ms') ? 1 : 1000);
     if (!Number.isFinite(duration) || duration <= 0 || !counters.length) return;
+    type Counter = (typeof counters)[number];
+    const show = (counter: Counter, value: number) => {
+      if (counter.displayed === value) return;
+      counter.displayed = value;
+      const formatted = formatActivityNumber(value);
+      if (counter.text) counter.text.data = formatted;
+      else counter.element.textContent = formatted;
+    };
     let played = false;
     let frame = 0;
     let previous: number | undefined;
@@ -98,7 +114,7 @@ function useActivityCountUp(sectionRef: RefObject<HTMLElement | null>) {
     const finish = () => {
       cancelAnimationFrame(frame);
       for (const blur of blurs) blur.cancel();
-      for (const { element, value } of counters) element.textContent = formatActivityNumber(value);
+      for (const counter of counters) show(counter, counter.value);
     };
     const tick = (now: number) => {
       // Keep late frames from jumping over the visible final deceleration.
@@ -107,10 +123,8 @@ function useActivityCountUp(sectionRef: RefObject<HTMLElement | null>) {
       const progress = elapsed / duration;
       for (const blur of blurs) blur.currentTime = elapsed;
       const eased = 1 - (1 - progress) ** 2.5;
-      for (const { element, value } of counters)
-        element.textContent = formatActivityNumber(
-          progress === 1 ? value : Math.floor(value * eased),
-        );
+      for (const counter of counters)
+        show(counter, progress === 1 ? counter.value : Math.floor(counter.value * eased));
       if (progress < 1) frame = requestAnimationFrame(tick);
       else finish();
     };
@@ -122,8 +136,9 @@ function useActivityCountUp(sectionRef: RefObject<HTMLElement | null>) {
       if (played) return;
       played = true;
       section.setAttribute('data-count-played', '');
-      blurs = counters.map(({ element }) => {
-        element.textContent = formatActivityNumber(0);
+      blurs = counters.map((counter) => {
+        show(counter, 0);
+        const { element } = counter;
         const blur = element.animate(
           [
             { filter: 'blur(var(--motion-text-blur-radius))', opacity: 0.5 },
