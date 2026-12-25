@@ -42,7 +42,7 @@ GitHub branch protection for `main` now requires one approving pull request revi
 
 ## Deployment
 
-See [GitHub Pages deployment](Docs/Deployment.md) for the manual release workflow and the owner-approved publishing steps.
+See [GitHub Pages deployment](Docs/Deployment.md) for the release workflow and publishing steps.
 
 ## Performance regression testing
 
