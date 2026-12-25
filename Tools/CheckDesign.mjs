@@ -30,6 +30,7 @@ const fontSheet = 'Source/Styles/Fonts.css';
 const approvedFaces = [
   ['Tinylorder', '400', 'Tinylorder.woff2', 'block'],
   ['Onest', '100 900', 'Onest.woff2', 'block'],
+  ['Great Vibes', '400', 'GreatVibes.woff2', 'swap'],
 ];
 
 function faceIdentity(rule, source) {

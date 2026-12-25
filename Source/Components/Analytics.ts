@@ -7,6 +7,20 @@ const hostname = 'disketaa.github.io';
 const path = '/Portfolio/';
 type EventData = Record<string, string | number>;
 type Tracker = { track: (payload: (base: Record<string, unknown>) => object) => unknown };
+type FontPrankAction = 'shown' | 'changed' | 'restored' | 'dismissed';
+const pendingFontPrank = new Set<FontPrankAction>();
+let sendFontPrank: ((action: FontPrankAction) => void) | undefined;
+
+export function recordFontPrank(action: FontPrankAction) {
+  if (
+    !import.meta.env.PROD ||
+    document.hidden ||
+    !analyticsAllowed(new URL(window.location.href), optedOut(), privacySignal())
+  )
+    return;
+  if (sendFontPrank) sendFontPrank(action);
+  else pendingFontPrank.add(action);
+}
 
 export function analyticsAllowed(url: URL, optedOut: boolean, privacySignal: boolean) {
   return (
@@ -85,6 +99,11 @@ function collect(tracker: Tracker, initialUrl: URL) {
     };
     document.addEventListener('visibilitychange', firstView);
   } else send();
+  sendFontPrank = (action) => {
+    sendOnce('font-prank:' + action, 'font_prank', { action });
+  };
+  for (const action of pendingFontPrank) sendFontPrank(action);
+  pendingFontPrank.clear();
   const seen = new Map<Element, number>();
   const visible = new Set<Element>();
   const observeCase = (element: Element) => {

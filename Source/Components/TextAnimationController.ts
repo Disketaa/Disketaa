@@ -1,3 +1,5 @@
+import { milliseconds } from './MotionTokens.ts';
+
 type Role = 'pixel' | 'onest';
 
 type Timing = { duration: number; stagger: number; distance: number; blur: number };
@@ -29,13 +31,6 @@ function roleFor(element: HTMLElement): Role {
     (!family && element.classList.contains('pixel-text'))
     ? 'pixel'
     : 'onest';
-}
-
-function milliseconds(value: string): number {
-  const normalized = value.trim();
-  if (normalized.endsWith('ms')) return Number.parseFloat(normalized);
-  if (normalized.endsWith('s')) return Number.parseFloat(normalized) * 1000;
-  return 0;
 }
 
 function pixels(value: string): number {
@@ -196,7 +191,6 @@ function keyframes(record: AnimationRecord): Keyframe[] {
 
 export type TextAnimationController = {
   apply(): void;
-  replay(): void;
   destroy(): void;
 };
 
@@ -313,7 +307,6 @@ export function createTextAnimationController(): TextAnimationController {
 
   return {
     apply,
-    replay: apply,
     destroy() {
       clearRecords();
     },

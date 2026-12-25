@@ -1,4 +1,5 @@
 import type { FocusEvent, PointerEvent } from 'react';
+import { milliseconds } from './MotionTokens.ts';
 
 const pulses = new WeakMap<HTMLElement, Animation>();
 
@@ -6,8 +7,7 @@ const pulses = new WeakMap<HTMLElement, Animation>();
 export function pulseHoverBlur(container: HTMLElement) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const styles = getComputedStyle(document.documentElement);
-  const durationToken = styles.getPropertyValue('--motion-text-blur-duration').trim();
-  const duration = Number.parseFloat(durationToken) * (durationToken.endsWith('ms') ? 1 : 1000);
+  const duration = milliseconds(styles.getPropertyValue('--motion-text-blur-duration'));
   const radius = Number.parseFloat(styles.getPropertyValue('--motion-text-blur-radius')) / 2;
   if (!Number.isFinite(duration) || !Number.isFinite(radius) || duration <= 0) return;
   for (const element of container.querySelectorAll<HTMLElement>('[data-hover-blur]')) {

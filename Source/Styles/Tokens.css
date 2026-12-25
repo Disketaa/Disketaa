@@ -22,6 +22,11 @@
   --primitive-color-sage-dust: #91a878;
   --primitive-color-teal-dust: #71a7a2;
   --primitive-color-blue-dust: #829dbd;
+  --primitive-color-near-coal-translucent: color-mix(
+    in srgb,
+    var(--primitive-color-near-coal) 60%,
+    transparent
+  );
   --primitive-color-charcoal-translucent: color-mix(
     in srgb,
     var(--primitive-color-charcoal) 40%,
@@ -98,6 +103,7 @@
   --primitive-curve-smooth: cubic-bezier(0.45, 0, 0.2, 1);
   --primitive-font-family-tinylorder: 'Tinylorder', 'Onest', sans-serif;
   --primitive-font-family-onest: 'Onest', sans-serif;
+  --primitive-font-family-great-vibes: 'Great Vibes', cursive;
   --primitive-number-0-5: 0.5;
   --primitive-number-0-75: 0.75;
   --primitive-normal: normal;
@@ -119,6 +125,7 @@
   --primitive-line-0-91: 0.91;
   --primitive-vw-3-2: 3.2vw;
   --primitive-line-1-11: 1.11;
+  --primitive-line-1-15: 1.15;
   --primitive-px-28: 28px;
   --primitive-px-40: 40px;
   --primitive-px-58: 58px;
@@ -144,6 +151,7 @@
   --color-tone-violet: var(--primitive-color-violet-dust);
   --color-tag-tone: var(--color-muted);
   --color-contact-surface-glass: var(--primitive-color-charcoal-translucent);
+  --color-toast-surface-glass: var(--primitive-color-near-coal-translucent);
   --color-accent-muted: var(--color-tone-yellow);
   --color-mask-opaque: var(--primitive-color-black);
   --color-media-placeholder: var(--primitive-color-charcoal);
@@ -286,6 +294,9 @@
 
   /* Motion */
   --motion-duration-fast: var(--primitive-duration-180ms);
+  --layout-toast-width: var(--primitive-px-264);
+  --motion-veil-duration: var(--primitive-duration-600ms);
+  --motion-veil-blur-radius: var(--primitive-px-12);
   --motion-text-split-duration: var(--primitive-duration-600ms);
   --motion-text-split-stagger: var(--primitive-duration-32ms);
   --motion-text-blur-duration: var(--primitive-duration-400ms);
@@ -454,4 +465,20 @@
     --layout-rail: var(--spacing-5);
     --layout-edge: var(--spacing-4);
   }
+}
+
+/* Owner-approved alternate type mode; never persisted. */
+:root[data-font-prank] {
+  --text-body-family: var(--primitive-font-family-great-vibes);
+  --text-body-letter-spacing: var(--primitive-px-0);
+  --text-caption-letter-spacing: var(--text-body-letter-spacing);
+  --text-timeline-family: var(--text-body-family);
+  --text-wordmark-family: var(--primitive-font-family-onest);
+  --text-display-family: var(--text-body-family);
+  --text-heading-family: var(--text-body-family);
+  --text-display-weight: var(--text-body-weight);
+  --text-heading-weight: var(--text-body-weight);
+  --text-display-line-height: var(--primitive-line-1-15);
+  --text-display-section-line-height: var(--primitive-line-1-15);
+  --text-heading-line-height: var(--primitive-line-1-15);
 }

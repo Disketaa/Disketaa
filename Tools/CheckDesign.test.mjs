@@ -186,15 +186,18 @@ test('allows token-based round for pixel sizes but rejects raw strides', () => {
 
 test('approved @font-face descriptors remain exact and local', () => {
   const fontSheet = 'Source/Styles/Fonts.css';
-  const face = (family, weight, asset) =>
-    `@font-face {font-family: '${family}'; font-weight: ${weight}; font-style: normal; src: url('../Assets/Fonts/Prepared/${asset}.woff2') format('woff2'); font-display: block;}`;
-  const css = face('Tinylorder', '400', 'Tinylorder') + face('Onest', '100 900', 'Onest');
+  const face = (family, weight, asset, display = 'block') =>
+    `@font-face {font-family: '${family}'; font-weight: ${weight}; font-style: normal; src: url('../Assets/Fonts/Prepared/${asset}.woff2') format('woff2'); font-display: ${display};}`;
+  const css =
+    face('Tinylorder', '400', 'Tinylorder') +
+    face('Onest', '100 900', 'Onest') +
+    face('Great Vibes', '400', 'GreatVibes', 'swap');
   assert.deepEqual(violations(css, fontSheet), []);
   for (const invalid of [
     css.replace('100 900', '100 800'),
     css.replace('Tinylorder.woff2', 'Onest.woff2'),
     css.replace('../Assets/Fonts/Prepared/', 'https://example.com/'),
-    css.replace(/font-display: block;\}$/u, 'font-display: swap;}'),
+    css.replace(/font-display: swap;\}$/u, 'font-display: block;}'),
     css.replace('font-display: block;', 'font-display: swap;'),
     css.replace('font-style: normal;', 'font-style: normal; font-style: normal;'),
     css + face('Tinylorder', '400', 'Tinylorder'),

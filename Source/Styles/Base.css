@@ -194,7 +194,7 @@ summary {
 
 /* Keep the alpha threshold on pixel text, not Onest headings, media or containers. */
 :root[data-debug-heading-pixel] .pixel-text,
-:root:not([data-debug-body-plain]) main p {
+:root:not([data-debug-body-plain], [data-font-prank]) main p {
   filter: url('#pixel-crisp');
 }
 

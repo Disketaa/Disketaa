@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const textExtensions = new Set(['.css', '.html', '.json', '.svg', '.ts', '.tsx']);
@@ -72,7 +72,10 @@ function ensureFontEnvironment(root) {
 export async function main() {
   const root = resolve(import.meta.dirname, '..');
   const source = join(root, 'Source');
-  const files = [...sourceFiles(source), join(root, 'Index.html')];
+  const files = [
+    ...sourceFiles(source).filter((path) => !path.startsWith(join(source, 'Debug') + sep)),
+    join(root, 'Index.html'),
+  ];
   const characters = usedCharacters(files.map((path) => readFileSync(path, 'utf8')));
   const report = join(root, '.reports/fonts');
   mkdirSync(report, { recursive: true });
@@ -87,7 +90,9 @@ export async function main() {
     return;
   }
   // Prepare only the explicitly approved active faces.
-  const inputs = ['Onest.ttf', 'Tinylorder.ttf'].map((name) => join(originals, name));
+  const inputs = ['Onest.ttf', 'Tinylorder.ttf', 'GreatVibes.ttf'].map((name) =>
+    join(originals, name),
+  );
   for (const input of inputs) {
     if (!existsSync(input)) throw new Error('Missing active font original: ' + input);
   }
