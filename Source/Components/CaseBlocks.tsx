@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import type { CaseBlock, CaseStudy, ImageBlock } from '../Content/CaseStudies.ts';
 
 // Native media must fit narrow viewports without stretching or changing the approved plate.
@@ -134,7 +135,9 @@ export function CaseSections({ sections }: { sections: CaseStudy['sections'] }) 
     const blocks = sections[id];
     return blocks?.length ? (
       <section key={id}>
-        <h3>{label}</h3>
+        <h3>
+          <HeadingText>{label}</HeadingText>
+        </h3>
         {blocks.map((block, index) => (
           <CaseBlockView key={index} block={block} />
         ))}

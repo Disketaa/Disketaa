@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import { lazy, Suspense } from 'react';
 import { SectionBookend } from './SectionBookend.tsx';
 import { ContactRays } from './ContactRays.tsx';
@@ -21,7 +22,9 @@ export function Contact() {
       <ContactRays />
       <SectionBookend label={'02 / ' + contactLabel} />
       <div className="section-intro">
-        <h2>Открыт к предложениям.</h2>
+        <h2>
+          <HeadingText>Открыт к предложениям.</HeadingText>
+        </h2>
         <p>Ищу команду или проект, где смогу проектировать и создавать продукты.</p>
       </div>
       <ContactButtons />

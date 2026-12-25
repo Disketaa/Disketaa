@@ -140,6 +140,9 @@
 .profile-gallery-card:hover :is(.profile-gallery-icon, .profile-gallery-number, [data-hover-blur]) {
   color: var(--color-background);
 }
+.profile-gallery-card:hover .heading-punctuation {
+  color: inherit;
+}
 .profile-gallery-card:not([data-drift-art]):hover {
   background-color: var(--color-accent);
 }
@@ -199,12 +202,16 @@
   }
   .profile-gallery-card {
     gap: var(--spacing-unit);
+    padding-block-end: var(--spacing-5);
   }
   .profile-gallery-static {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .profile-gallery-static .profile-gallery-card:where(:nth-child(4n + 2), :nth-child(4n + 3)) {
     background: var(--color-media-placeholder);
+  }
+  .profile-gallery-track .profile-gallery-tag {
+    display: none;
   }
   .profile-gallery-tag .pixel-tag {
     padding-inline: var(--spacing-unit);
@@ -222,5 +229,64 @@
   }
   .profile-gallery-perspective {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-gallery-window[data-gallery-mounted] {
+    touch-action: pan-y pinch-zoom;
+    cursor: crosshair;
+    user-select: none;
+  }
+}
+
+.profile-gallery-scrollbar {
+  display: none;
+}
+
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  .profile-gallery-scrollbar {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: var(--spacing-6);
+    margin: 0;
+    background: transparent;
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  .profile-gallery-scrollbar::-webkit-slider-runnable-track {
+    height: var(--spacing-2);
+    background: var(--color-surface-subtle);
+  }
+
+  .profile-gallery-scrollbar::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--spacing-module);
+    height: var(--spacing-2);
+    background: var(--color-divider);
+    border-radius: 0;
+  }
+
+  .profile-gallery-scrollbar::-moz-range-track {
+    height: var(--spacing-2);
+    background: var(--color-surface-subtle);
+  }
+
+  .profile-gallery-scrollbar::-moz-range-thumb {
+    width: var(--spacing-module);
+    height: var(--spacing-2);
+    background: var(--color-divider);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .profile-gallery-scrollbar:active::-webkit-slider-thumb {
+    background: var(--color-muted);
+  }
+
+  .profile-gallery-scrollbar:active::-moz-range-thumb {
+    background: var(--color-muted);
   }
 }

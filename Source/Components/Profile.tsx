@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import { SectionDivider } from './SectionDivider.tsx';
 import { useEffect, useRef } from 'react';
 import { observeStepMotion } from './StepMotion.ts';
@@ -35,7 +36,7 @@ export function ProfileSection() {
         <h2 id="profile-title" className="section-title" data-shelves-reveal="">
           Не в один
           <br />
-          промпт.
+          <HeadingText>промпт.</HeadingText>
         </h2>
         <span className="mono">Рабочий метод / 01-04</span>
       </div>
@@ -52,7 +53,9 @@ export function ProfileSection() {
                 style={getIconMaskStyle(icon)}
               />
             </span>
-            <h3>{title}</h3>
+            <h3>
+              <HeadingText>{title}</HeadingText>
+            </h3>
             <p>{detail}</p>
             <PixelTagList items={tags} tone={tone} className="mono" />
           </li>

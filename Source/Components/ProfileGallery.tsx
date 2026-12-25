@@ -1,6 +1,7 @@
+import { HeadingText } from './HeadingText.tsx';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { observeStepMotion } from './StepMotion.ts';
+import { observeGalleryDrag } from './ProfileGalleryDrag.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
 import { PixelTagList } from './PixelTags.tsx';
 import { hoverBlurEvents } from './HoverMotion.ts';
@@ -42,7 +43,7 @@ function ServiceContent({ service }: { service: Service }) {
         />
       )}
       <span className="motion-color" data-hover-blur>
-        {service.title}
+        <HeadingText>{service.title}</HeadingText>
       </span>
       <PixelTagList
         className="profile-gallery-tag motion-color"
@@ -58,6 +59,7 @@ function ServiceContent({ service }: { service: Service }) {
 
 export function ProfileGallery() {
   const host = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLInputElement>(null);
   const [mounted, setMounted] = useState(false);
   // Keep the cold document free of hidden repeated cards. Prepare once before entry.
   useEffect(() => {
@@ -90,16 +92,16 @@ export function ProfileGallery() {
     const element = host.current;
     if (!element) return;
     const track = element.querySelector<HTMLElement>('.profile-gallery-track');
-    if (!track) return;
-    return observeStepMotion(element, (_visible, running) => {
-      track.toggleAttribute('data-gallery-running', running);
-    });
+    if (!track || !slider.current) return;
+    return observeGalleryDrag(element, track, slider.current);
   }, [mounted]);
   return (
     <div className="profile-gallery-section">
       <SectionDivider />
       <div className="section-intro">
-        <h2>Что могу создать.</h2>
+        <h2>
+          <HeadingText>Что могу создать.</HeadingText>
+        </h2>
         <p>От интерфейса до работающего цифрового продукта.</p>
       </div>
       <div
@@ -147,7 +149,7 @@ export function ProfileGallery() {
           {ProfileServices.map((service) => (
             <li
               className="profile-gallery-card pixel-corner-mask-1 motion-color"
-              key={service.title}
+              key={service.id}
               {...hoverBlurEvents}
             >
               <ServiceContent service={service} />
@@ -155,6 +157,17 @@ export function ProfileGallery() {
           ))}
         </ul>
       </div>
+      {mounted && (
+        <input
+          ref={slider}
+          className="profile-gallery-scrollbar"
+          type="range"
+          min={0}
+          max={1000}
+          defaultValue={0}
+          aria-label="Прокрутка галереи"
+        />
+      )}
     </div>
   );
 }

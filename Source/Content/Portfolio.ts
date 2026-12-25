@@ -109,7 +109,7 @@ export const ProfileSteps = [
   {
     label: 'Проверить',
     title: 'Проверяю сам',
-    detail: 'Тестирую сценарии, измеряю производительность и проверяю регрессии.',
+    detail: 'Тестирую сценарии, замеряю скорость и проверяю регрессии.',
     icon: 'Check',
     tone: 'violet',
     tags: [
@@ -123,7 +123,7 @@ export const ProfileSteps = [
 export const ProfileServices = [
   { title: 'Портфолио', icon: 'Profile', id: 1, tags: [{ label: 'CASES' }] },
   { title: 'Сайт', icon: 'Web', id: 2, tags: [{ label: 'RESPONSIVE' }] },
-  { title: 'Автоматизация', icon: 'Gear', id: 3, tags: [{ label: 'WORKFLOW' }] },
+  { title: 'Авто\u00adматизация', icon: 'Gear', id: 3, tags: [{ label: 'WORKFLOW' }] },
   {
     title: 'Браузерное расширение',
     icon: 'Extension',
@@ -155,9 +155,9 @@ export const ProfileServices = [
   },
   { title: 'SaaS-платформа', icon: 'Cloud', id: 13, tags: [{ label: 'SERVICE' }] },
   { title: 'Дашборд', icon: 'Benchmark', id: 14, tags: [{ label: 'METRICS' }] },
-  { title: 'Интерактивная игра', icon: 'Gamepad', id: 15, tags: [{ label: 'GAMEPLAY' }] },
-  { title: 'Образовательный сервис', icon: 'Book', id: 16, tags: [{ label: 'LEARNING' }] },
-  { title: 'Медиаплатформа', icon: 'Media', id: 17, tags: [{ label: 'DISCOVERY' }] },
+  { title: 'Интерак\u00adтивная игра', icon: 'Gamepad', id: 15, tags: [{ label: 'GAMEPLAY' }] },
+  { title: 'Образова\u00adтельный сервис', icon: 'Book', id: 16, tags: [{ label: 'LEARNING' }] },
+  { title: 'Медиа\u00adплатформа', icon: 'Media', id: 17, tags: [{ label: 'DISCOVERY' }] },
   { title: 'ИИ-инструмент', icon: 'Robot', id: 18, tags: [{ label: 'AGENTS' }] },
   { title: 'Лендинг', icon: 'LinkArrow', id: 19, tags: [{ label: 'CONVERSION' }] },
   { title: 'MVP продукта', icon: 'Rocket', id: 20, tags: [{ label: 'LAUNCH' }] },

@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import { SectionDivider } from './SectionDivider.tsx';
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
@@ -171,7 +172,9 @@ function CommitCount() {
         <AnimatedCount value={value} />
       </span>
       <br />
-      <span>коммитов за год.</span>
+      <span>
+        <HeadingText>коммитов за год.</HeadingText>
+      </span>
     </h2>
   );
 }

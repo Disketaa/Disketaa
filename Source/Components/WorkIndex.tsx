@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import { SectionDivider } from './SectionDivider.tsx';
 import { Projects } from '../Content/Portfolio.ts';
 import { getIconMaskStyle } from './IconAssets.ts';
@@ -29,7 +30,9 @@ export function WorkIndex() {
               style={getIconMaskStyle(entry.overview.icon)}
             />
             <span className="index-copy" data-hover-blur>
-              <span className="index-title pixel-text">{entry.title}</span>
+              <span className="index-title pixel-text">
+                <HeadingText>{entry.title}</HeadingText>
+              </span>
               <span className="index-description motion-color">{entry.overview.description}</span>
             </span>
             <span className="index-meta mono motion-color" data-hover-blur>

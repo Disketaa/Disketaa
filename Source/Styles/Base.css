@@ -94,6 +94,14 @@ summary {
   color: var(--color-text-secondary);
 }
 
+.heading-punctuation {
+  color: var(--color-muted);
+}
+
+[data-shelves-hidden] > .heading-punctuation {
+  color: transparent;
+}
+
 .section-title {
   font: var(--font-display-section);
   letter-spacing: var(--text-display-letter-spacing);

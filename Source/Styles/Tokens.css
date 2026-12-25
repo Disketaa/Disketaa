@@ -155,7 +155,6 @@
 
   /* Approved gallery dimensions and motion. */
   --primitive-px-180: 180px;
-  --primitive-px-224: 224px;
   --primitive-px-264: 264px;
   --primitive-px-280: 280px;
   --primitive-px-300: 300px;
@@ -163,7 +162,6 @@
   --primitive-px-752: 752px;
   --primitive-px-800: 800px;
   --primitive-vw-34: 34vw;
-  --primitive-vw-50: 50vw;
   --primitive-number-8: 8;
   --primitive-angle-8deg: 8deg;
   --primitive-angle-10deg: 10deg;
@@ -434,17 +432,21 @@
   :root {
     --layout-gallery-tile-width: round(
       down,
-      clamp(var(--primitive-px-180), var(--primitive-vw-50), var(--primitive-px-224)),
+      clamp(var(--primitive-px-112), var(--primitive-vw-30), var(--primitive-px-180)),
       var(--spacing-unit)
     );
     --layout-gallery-tile-height: round(
       nearest,
-      calc(var(--layout-gallery-tile-width) * var(--primitive-px-180) / var(--primitive-px-280)),
+      max(
+        var(--primitive-px-88),
+        calc(var(--layout-gallery-tile-width) * var(--primitive-px-180) / var(--primitive-px-280))
+      ),
       var(--spacing-unit)
     );
     --layout-gallery-height: var(--primitive-px-300);
     --layout-gallery-roll: var(--primitive-angle-8deg);
-    --layout-gallery-padding: var(--spacing-2);
+    --layout-gallery-padding: var(--spacing-unit);
+    --layout-gallery-icon-size: var(--text-caption-size);
     --text-gallery-card-size: var(--text-caption-size);
     --text-gallery-meta-line-height: var(--primitive-number-1);
     --layout-index-icon-size: var(--primitive-px-28);

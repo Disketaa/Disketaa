@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import { SectionDivider } from './SectionDivider.tsx';
 import type { Project } from '../Content/Portfolio.ts';
 import { caseStudies } from '../Content/CaseStudies.ts';
@@ -8,7 +9,9 @@ export function Chapter({ project }: { project: Project }) {
     <section className={['chapter', project.variant].filter(Boolean).join(' ')} id={project.id}>
       <span className="serial mono">DK / РАЗДЕЛ {project.number}</span>
       <SectionDivider label={project.category} />
-      <h2 className="name pixel-text">{project.title}</h2>
+      <h2 className="name pixel-text">
+        <HeadingText>{project.title}</HeadingText>
+      </h2>
       {project.blocks.map((block, index) => (
         <CaseBlockView key={block.kind + String(index)} block={block} />
       ))}

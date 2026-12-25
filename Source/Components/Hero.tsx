@@ -1,3 +1,4 @@
+import { HeadingText } from './HeadingText.tsx';
 import { Profile } from '../Content/Portfolio.ts';
 import { Wordmark } from './Wordmark.tsx';
 import { HeroPortrait } from './HeroPortrait.tsx';
@@ -17,7 +18,7 @@ export function Hero() {
             <span className="hero-study-muted">Продуктовый</span> дизайнер
             <br />
             <span className="hero-study-muted">и</span> разработчик
-            <span className="hero-study-muted">.</span>
+            <HeadingText>.</HeadingText>
           </h2>
           <figure className="hero-study-art">
             <div className="hero-study-images">
