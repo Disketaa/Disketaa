@@ -1,3 +1,4 @@
+import { useUnorthodoxPalette } from './UseUnorthodoxPalette.ts';
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { families, weights } from './Fonts.ts';
@@ -10,6 +11,7 @@ import { useTypography } from './UseTypography.ts';
 import { Metric } from './Metric.tsx';
 import { PixelScannerPanel } from './PixelScannerPanel.tsx';
 import { usePixelScannerDebug } from './UsePixelScanner.ts';
+import { UnorthodoxPreview, UnorthodoxControl } from './UnorthodoxCase.tsx';
 import './Playground.css';
 import { usePlaygroundDrag } from './UsePlaygroundDrag.ts';
 import { ParticleRaysPanel } from './ParticleRaysPanel.tsx';
@@ -293,10 +295,13 @@ const designTools = [
 
 export function Playground() {
   usePixelScannerDebug();
+  const experiment = useUnorthodoxPalette();
   const drag = usePlaygroundDrag();
   useParticleRaysDebug();
   const [expanded, setExpanded] = useState(false);
-  const [toolId, setToolId] = useState('typography');
+  const [toolId, setToolId] = useState(
+    location.hash === '#unorthodox' ? 'unorthodox' : 'typography',
+  );
   const activeTool = designTools.find((tool) => tool.id === toolId);
 
   function toggle() {
@@ -309,6 +314,7 @@ export function Playground() {
 
   return (
     <aside ref={drag.panel} className="debug-playground" aria-label="Design Playground">
+      <UnorthodoxPreview color={experiment.color} />
       <header className="debug-playground-header">
         <span
           className="debug-playground-drag"
@@ -327,6 +333,7 @@ export function Playground() {
           Design Playground / DEV ⠿
         </span>
         <select aria-label="Design tool" value={toolId} onChange={changeTool}>
+          <option value="unorthodox">Unorthodox / Background</option>
           {designTools.map((tool) => (
             <option key={tool.id} value={tool.id}>
               {tool.label}
@@ -343,6 +350,7 @@ export function Playground() {
         </button>
       </header>
       <div id="debug-playground-panel" className="debug-playground-panel" hidden={!expanded}>
+        {toolId === 'unorthodox' && <UnorthodoxControl {...experiment} />}
         {activeTool?.Component && <activeTool.Component />}
       </div>
     </aside>

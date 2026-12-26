@@ -43,15 +43,17 @@ export function resolveColor(
   throw new Error(`Could not resolve color token: ${name}`);
 }
 
-export function createColorTokens() {
-  const root = document.documentElement;
+export function createColorTokenScope<Token extends string>(
+  root: HTMLElement,
+  names: readonly Token[],
+) {
   const style = root.style;
   const computed = getComputedStyle(root);
   const baseline = new Map<string, string>();
   const current = new Map<string, string>();
   const original = new Map<string, { value: string; priority: string }>();
 
-  for (const { name } of colorTokens) {
+  for (const name of names) {
     const value = resolveColor(computed, name);
     baseline.set(name, value);
     current.set(name, value);
@@ -68,14 +70,14 @@ export function createColorTokens() {
     else style.removeProperty(name);
   }
 
-  function values(): ColorValues {
+  function values(): Record<Token, string> {
     return Object.fromEntries(
-      colorTokens.map(({ name }) => [name, current.get(name) ?? baseline.get(name) ?? '']),
-    ) as ColorValues;
+      names.map((name) => [name, current.get(name) ?? baseline.get(name) ?? '']),
+    ) as Record<Token, string>;
   }
 
-  function apply(selection: ColorSelection) {
-    for (const { name } of colorTokens) {
+  function apply(selection: Partial<Record<Token, string>>) {
+    for (const name of names) {
       const value = selection[name];
       if (value) {
         const normalized = normalizeColor(value);
@@ -89,7 +91,7 @@ export function createColorTokens() {
   }
 
   function reset() {
-    for (const { name } of colorTokens) {
+    for (const name of names) {
       restore(name);
       current.set(name, baseline.get(name) ?? '');
     }
@@ -99,12 +101,19 @@ export function createColorTokens() {
     values,
     apply,
     reset,
-    css(selection: ColorSelection) {
-      const properties = colorTokens.flatMap(({ name }) => {
+    css(selection: Partial<Record<Token, string>>) {
+      const properties = names.flatMap((name) => {
         const value = selection[name];
         return value ? [`  ${name}: ${normalizeColor(value)};`] : [];
       });
       return [':root {', ...properties, '}'].join('\n');
     },
   };
+}
+
+export function createColorTokens() {
+  return createColorTokenScope(
+    document.documentElement,
+    colorTokens.map(({ name }) => name),
+  );
 }

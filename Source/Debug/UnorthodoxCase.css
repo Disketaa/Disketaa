@@ -1,0 +1,156 @@
+/* Static, isolated paper backing. It extends into the existing inter-section whitespace. */
+.uq-static {
+  isolation: isolate;
+  color: var(--color-foreground);
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.uq-static::before {
+  display: none;
+}
+
+.uq-static > .serial {
+  inset-inline-start: 0;
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+
+.uq-paper {
+  position: absolute;
+  inset-block: calc(-1 * var(--spacing-module));
+  z-index: -1;
+  pointer-events: none;
+}
+
+.uq-paper-surface {
+  position: absolute;
+  inset: 0;
+  background-image: url('./Unorthodox/Paper.webp');
+  background-repeat: repeat;
+}
+
+/* Leave symmetric rails around the paper and the existing desktop timeline. */
+@media (min-width: 1000px) {
+  .uq-paper {
+    inset-block: calc(-1 * var(--spacing-16));
+  }
+
+  .uq-paper-surface {
+    inset-inline: var(--spacing-module);
+  }
+}
+
+.uq-static.uq-light .pixel-tag-icon {
+  opacity: 1;
+}
+
+.uq-case {
+  display: grid;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+.uq-case h3,
+.uq-case h4,
+.uq-case p {
+  margin: 0;
+}
+.uq-case .uq-lead {
+  font: var(--font-display-section);
+  font-size: var(--text-display-section-size);
+  letter-spacing: var(--text-heading-letter-spacing);
+  line-height: var(--text-heading-line-height);
+  max-width: var(--layout-detail-measure);
+  text-wrap: balance;
+}
+.uq-case h4 {
+  font: var(--font-heading);
+  font-size: var(--text-heading-index-size);
+  line-height: var(--text-heading-line-height);
+  letter-spacing: var(--text-heading-letter-spacing);
+}
+.uq-case .uq-kicker {
+  color: var(--color-muted);
+}
+.uq-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-12);
+}
+.uq-film {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--color-media-placeholder);
+}
+.uq-example {
+  display: grid;
+  gap: var(--spacing-3);
+  align-content: start;
+}
+.uq-spread .uq-example {
+  margin-top: var(--spacing-12);
+}
+.uq-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-4);
+}
+.uq-answer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-width: 0;
+}
+.uq-answer img {
+  width: var(--spacing-16);
+  height: auto;
+  flex: none;
+}
+.uq-answer s,
+.uq-answer strong {
+  font: var(--font-heading);
+  font-size: var(--text-heading-index-size);
+}
+.uq-answer s {
+  color: var(--color-text-secondary);
+}
+.uq-answer small {
+  display: block;
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-unit);
+}
+.uq-narrative {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-module);
+}
+.uq-note {
+  border-top: var(--layout-section-divider);
+  padding-top: var(--spacing-4);
+}
+.uq-note p {
+  margin-top: var(--spacing-3);
+  color: var(--color-text-secondary);
+  max-width: var(--layout-intro-measure);
+}
+
+@media (max-width: 750px) {
+  .uq-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .uq-narrative {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-5);
+  }
+  .uq-film {
+    max-width: var(--layout-index-max-width);
+  }
+  .uq-answer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .uq-case {
+    gap: var(--spacing-module);
+  }
+}

@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { families, weights, loadFont } from '../Source/Debug/Fonts.ts';
-import { normalizeColor, resolveColor } from '../Source/Debug/ColorTokens.ts';
+import {
+  createColorTokenScope,
+  normalizeColor,
+  resolveColor,
+} from '../Source/Debug/ColorTokens.ts';
+import { caseColorNames, previewColors } from '../Source/Debug/UseUnorthodoxPalette.ts';
 import { validColorSelection } from '../Source/Debug/UseColors.ts';
 import { defaultRole } from '../Source/Debug/TypographyTokens.ts';
 import { parseTypographySelection } from '../Source/Debug/UseTypography.ts';
@@ -105,6 +110,55 @@ test('color preview resolves semantic variables and validates hex selections', (
   assert.equal(validColorSelection({ '--color-accent': '#12abef' }), true);
   assert.equal(validColorSelection({ '--color-unknown': '#12abef' }), false);
   assert.equal(validColorSelection({ '--color-accent': 'red' }), false);
+});
+
+test('case preview palette is local and restores prior scoped inline colors', (t) => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'getComputedStyle');
+  t.after(() => {
+    if (descriptor) Object.defineProperty(globalThis, 'getComputedStyle', descriptor);
+    else Reflect.deleteProperty(globalThis, 'getComputedStyle');
+  });
+  const inherited = new Map(caseColorNames.map((name) => [name, '#917f5f']));
+  for (const [name, value] of [
+    ['--color-background', '#111110'],
+    ['--color-foreground', '#f7e9ca'],
+    ['--color-surface-subtle', '#1b1a18'],
+    ['--color-media-placeholder', '#272623'],
+    ['--color-divider', '#2d2b25'],
+    ['--color-accent', '#ffd22e'],
+    ['--color-text-secondary', '#b5a484'],
+  ])
+    inherited.set(name, value);
+  const inline = new Map([['--color-muted', { value: '#917f5f', priority: 'important' }]]);
+  const style = {
+    getPropertyValue: (name) => inline.get(name)?.value ?? '',
+    getPropertyPriority: (name) => inline.get(name)?.priority ?? '',
+    setProperty: (name, value, priority = '') => inline.set(name, { value, priority }),
+    removeProperty: (name) => inline.delete(name),
+  };
+  const scope = { style };
+  Object.defineProperty(globalThis, 'getComputedStyle', {
+    configurable: true,
+    value: (element) => {
+      assert.equal(element, scope);
+      return {
+        getPropertyValue: (name) => style.getPropertyValue(name) || inherited.get(name) || '',
+      };
+    },
+  });
+  const controller = createColorTokenScope(scope, caseColorNames);
+  const preview = previewColors('#f9f1dc', controller.values());
+  assert.equal(preview.light, true);
+  assert.equal(preview.roles['--color-background'], '#f9f1dc');
+  assert.equal(preview.roles['--color-foreground'], '#212121');
+  controller.apply(preview.roles);
+  assert.equal(style.getPropertyValue('--color-background'), '#f9f1dc');
+  assert.equal(inherited.get('--color-background'), '#111110');
+  assert.equal(style.getPropertyValue('--color-mask-opaque'), '');
+  controller.reset();
+  assert.equal(style.getPropertyValue('--color-background'), '');
+  assert.equal(style.getPropertyValue('--color-muted'), '#917f5f');
+  assert.equal(style.getPropertyPriority('--color-muted'), 'important');
 });
 
 function mockDesignTokens(t) {
